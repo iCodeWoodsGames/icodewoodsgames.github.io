@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://icodewoodsgames.github.io/sitemap.xml
