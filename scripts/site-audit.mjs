@@ -24,6 +24,11 @@ const required = [
     pattern: /<meta name="google-site-verification" content="[\w-]+"/,
     why: 'Google Search Console verification tag; removing it unverifies the site (L-0016)',
   },
+  {
+    page: 'privacy.html',
+    pattern: /<strong>Umami<\/strong>[\s\S]*<strong>Umami<\/strong>/,
+    why: 'the games send Umami funnel events (fate-legion#67, mini-mart-rush#146); both languages must name Umami',
+  },
 ];
 
 const failures = [];
