@@ -2,4 +2,5 @@ User-agent: *
 Allow: /
 # The Mini Mart Rush copy at /mini-mart-rush/ is linked only from the Heybox trial post (mini-mart-rush#177): keep search traffic out so its Umami counts measure that post.
 Disallow: /mini-mart-rush/
+Disallow: /press/
 Sitemap: https://icodewoodsgames.github.io/sitemap.xml
