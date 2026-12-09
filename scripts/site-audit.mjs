@@ -53,6 +53,22 @@ for (const [, href] of wechat.matchAll(/<a class="play" href="([^"]+)"/g)) {
   if (!/[?&]ref=wechat\b/.test(href)) failures.push(`wechat/index.html: play link ${href} is missing ref=wechat`);
 }
 
+// Home page game cards: data-status follows portfolio.yaml (live once any portal lists the game) and must match what the card shows (#4).
+for (const [card] of read('index.html').matchAll(/<article class="game-card[\s\S]*?<\/article>/g)) {
+  const tag = card.slice(0, card.indexOf('>') + 1);
+  const status = tag.match(/data-game="([a-z0-9-]+)" data-status="(live|soon)"/);
+  if (!status) {
+    failures.push(`index.html: ${tag} needs data-game and data-status="live|soon"`);
+    continue;
+  }
+  const [, game, state] = status;
+  const live = card.includes('class="chip live"');
+  const soon = card.includes('class="chip soon"');
+  const play = /<a class="btn btn-primary[^"]*" href="https:\/\//.test(card);
+  if (state === 'live' && (!live || soon || !play)) failures.push(`index.html: ${game} is live but its card lacks a live chip or a play link, or still says soon`);
+  if (state === 'soon' && (live || play)) failures.push(`index.html: ${game} is soon but its card shows a live chip or a play link`);
+}
+
 if (failures.length) {
   console.error(`site-audit: ${failures.length} problem(s)\n${failures.join('\n')}`);
   process.exit(1);
