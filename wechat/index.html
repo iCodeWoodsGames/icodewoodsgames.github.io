@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+  <!-- WeChat landing page (阅读原文). Each card: data-game = the id in ~/StudioHQ/portfolio.yaml, data-status playable|soon.
+       When a game becomes playable from mainland China, move its card to 现在就能玩 with a play link tagged ref=wechat (StudioHQ playbooks/archetypes/web-game.md, After launch). -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
@@ -40,7 +42,7 @@
     <p class="tip">如果游戏加载慢，或者想保存进度，点右上角「···」，选「在浏览器打开」。</p>
 
     <h2>现在就能玩</h2>
-    <article class="card">
+    <article class="card" data-game="mini-mart-rush" data-status="playable">
       <img src="../assets/mini-mart-rush-cover.jpg" alt="迷你超市大亨" loading="eager" />
       <div class="card-body">
         <h3>🛒 迷你超市大亨</h3>
@@ -48,7 +50,7 @@
         <a class="play" href="../mini-mart-rush/?ref=wechat">直接玩，不用下载</a>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-game="oops-only-guy" data-status="playable">
       <img src="../assets/oops-wifi-cover-zh.jpg" alt="糟了！我只是来恋综修网线的" loading="lazy" />
       <div class="card-body">
         <h3>💘 糟了！我只是来恋综修网线的</h3>
@@ -58,14 +60,14 @@
     </article>
 
     <h2>正在做</h2>
-    <article class="card soon">
+    <article class="card soon" data-game="sanguo-grand-stratagem" data-status="soon">
       <img src="../assets/sanguo-cover-zh.jpg" alt="三国·天下弈" loading="lazy" />
       <div class="card-body">
         <h3>🏯 三国·天下弈</h3>
         <p>36 城九州沙盘、74 位名将、5 个史实剧本，大战略加实时会战。上线后公众号第一时间告诉你。</p>
       </div>
     </article>
-    <article class="card soon">
+    <article class="card soon" data-game="fate-legion" data-status="soon">
       <img src="../assets/fate-legion-cover.jpg" alt="命运军团" loading="lazy" />
       <div class="card-body">
         <h3>⚔️ 命运军团</h3>

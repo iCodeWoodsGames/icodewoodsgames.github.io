@@ -46,6 +46,15 @@ for (const { page, pattern, why } of required) {
   if (!pattern.test(read(page))) failures.push(`${page} is missing ${pattern} — ${why}`);
 }
 
+// The WeChat landing page (阅读原文): every game card names its portfolio id and status, and every play link is tagged ref=wechat.
+const wechat = read('wechat/index.html');
+for (const [card] of wechat.matchAll(/<article class="card[^>]*>/g)) {
+  if (!/data-game="[a-z0-9-]+" data-status="(playable|soon)"/.test(card)) failures.push(`wechat/index.html: ${card} needs data-game and data-status="playable|soon"`);
+}
+for (const [, href] of wechat.matchAll(/<a class="play" href="([^"]+)"/g)) {
+  if (!/[?&]ref=wechat\b/.test(href)) failures.push(`wechat/index.html: play link ${href} is missing ref=wechat`);
+}
+
 if (failures.length) {
   console.error(`site-audit: ${failures.length} problem(s)\n${failures.join('\n')}`);
   process.exit(1);
