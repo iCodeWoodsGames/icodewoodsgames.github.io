@@ -3,7 +3,7 @@
 // Keep the lists in step with ~/StudioHQ/portfolio.yaml whenever a listing goes live, dies or moves (L-0039).
 import { readFileSync } from 'node:fs';
 
-const pages = ['index.html', 'privacy.html'];
+const pages = ['index.html', 'privacy.html', 'wechat/index.html'];
 const read = (page) => readFileSync(new URL(`../${page}`, import.meta.url), 'utf8');
 
 // Listings and platforms that are gone or out of scope; the site must not mention them.

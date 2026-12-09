@@ -91,6 +91,10 @@
       cursor: pointer;
     }
     .lang-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+    @media (max-width: 640px) {
+      .nav-links { flex-wrap: nowrap; }
+      .nav-a { display: none; }
+    }
 
     /* Hero */
     .hero { padding: 54px 0 34px; text-align: center; }
