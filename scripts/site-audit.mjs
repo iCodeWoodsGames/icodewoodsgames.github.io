@@ -14,9 +14,7 @@ const denied = [
 ];
 
 // Listing pages that exist but are not public yet (password pages); link them only once they are public.
-const notPublic = [
-  { url: 'icodewoods.itch.io/fate-legion', why: 'Fate Legion itch.io page is password-protected (#2)' },
-];
+const notPublic = [];
 
 const required = [
   {
