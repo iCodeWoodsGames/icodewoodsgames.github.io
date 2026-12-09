@@ -11,6 +11,7 @@ const denied = [
   { pattern: /newgrounds\.com/i, why: 'Newgrounds unpublished oops on 2026-12-05 (L-0032)' },
   { pattern: /playhop|yandex/i, why: 'Yandex Games / Playhop is out of scope (D-009)' },
   { pattern: /\bpoki\b/i, why: 'no game is on Poki: early access declined on 2026-12-07 (D-002)' },
+  { pattern: /indie\s*db/i, why: 'IndieDB banned our account and listing on 2026-12-07; dropped studio-wide (L-0080, #5)' },
 ];
 
 // Listing pages that exist but are not public yet (password pages); link them only once they are public.
