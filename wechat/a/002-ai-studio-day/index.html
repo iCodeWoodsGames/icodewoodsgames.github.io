@@ -1,89 +1,93 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公众号：一个人加一群 AI 员工：工作室的一天是怎么过的</title></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公众号：图解 AI 游戏工作室的一天：最多一天烧掉 35 亿 token</title></head>
 <body style="margin:0;background:#eef1f4;">
 <div style="max-width:720px;margin:0 auto;padding:16px;font-family:-apple-system,'PingFang SC',sans-serif;">
 <div style="background:#fff8e1;border:1px solid #f5d77a;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:14px;line-height:1.7;color:#5c4a00;">
 <b>用法：</b>点下面白色正文区域任意位置 → 按 <b>⌘A</b> 全选正文 → <b>⌘C</b> 复制 → 到公众号编辑器正文区 <b>⌘V</b> 粘贴（图片会自动转存，等它们都显示出来再保存）。标题、摘要、封面和阅读原文单独填（见本页最下方）。</div>
-<div id="article" contenteditable="true" style="background:#fff;border-radius:8px;padding:20px 16px;outline:none;"><section style="max-width:677px;margin:0 auto;padding:8px 4px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;"><p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">12 月 8 日，AI 员工把《三国·天下弈》在 itch.io 上的草稿链接贴进任务单，请我用 iPhone 试玩 2 分钟。我玩了一会儿，回了一句：「手机屏幕太小不太适合玩这个游戏，我们可以降低 mobile 端的优先级，先把 web 端上线。」</p>
+<div id="article" contenteditable="true" style="background:#fff;border-radius:8px;padding:20px 16px;outline:none;"><section style="max-width:677px;margin:0 auto;padding:8px 4px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;"><p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">12 月 6 日，我的 AI 员工一天用掉了 35 亿个 token。按 GitHub 公布的价格折算，是 1,237 美元。</p>
 
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">在这之前，AI 已经替手机做了不少准备：抵消微信里最大能放大到 1.65 倍的字体缩放；在 iPhone 上去掉弹窗背后的毛玻璃模糊，因为每一层模糊都要多占显存，显存吃紧时 iPhone 会直接杀掉网页进程；还把 iPhone Safari 和微信环境的压力测试放进了每次推送都跑的自动检查。这些都是在没有界面的浏览器里模拟出来的。真机一试，结论是这款游戏不该先上手机。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">那天工作室没有一个真人在写代码。我同时开着十来个 AI 会话，在 10 个产品之间来回切：这个在修三国的地图，那个在给恋综游戏补测试，还有一个在准备平台提交材料。到了晚上一看用量，我才意识到：再这么干下去，AI 员工比真人员工还贵。</p>
 
-<section style="margin:0 0 22px;text-align:center;"><img src="https://icodewoodsgames.github.io/wechat/a/002-ai-studio-day/media/sanguo-desktop-vs-phone.jpg" alt="同一局《三国·天下弈》，左边是电脑浏览器，右边是 iPhone 的屏幕尺寸。手机上地图只剩一角，按钮挤成了好几行。" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;"><p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#888;text-align:center;">同一局《三国·天下弈》，左边是电脑浏览器，右边是 iPhone 的屏幕尺寸。手机上地图只剩一角，按钮挤成了好几行。</p></section>
+<section style="margin:0 0 22px;text-align:center;"><img src="https://icodewoodsgames.github.io/wechat/a/002-ai-studio-day/media/tokens-by-day.png" alt="工作室每天用掉的 AI 用量，红色是最多的一天（12 月 6 日）。11 月 27、28 日是恋综游戏集中开发的两天，光这一个仓库两天就提交了 700 多次。黄色是「中枢」上线以后。" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;"><p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#888;text-align:center;">工作室每天用掉的 AI 用量，红色是最多的一天（12 月 6 日）。11 月 27、28 日是恋综游戏集中开发的两天，光这一个仓库两天就提交了 700 多次。黄色是「中枢」上线以后。</p></section>
 
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">AI 随即把这个决定写进任务单和产品档案：iPhone 和微信的检查不再挡上线，itch.io 上关掉「适配手机」，各平台问到设备时一律填「仅电脑」。不到两个小时，1.0.0 就在 itch.io 和 Game Jolt 公开了。工作室的教训本里也多了一条：第一个能玩的版本出来时，我就用手机玩一次，当场定下先做手机还是先做电脑，别等到上线那天。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">这篇讲两件事：钱是怎么烧掉的，以及我为此搭的那套「中枢」，现在一个人加一群 AI 员工，一天是怎么过的。</p>
 
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">上一篇说好要写这个「一个人加一群 AI 员工」的工作室怎么运转，三国这件事就是平时的分工：活是 AI 干的，我只在几个节点上拍板。</p>
+<h2 style="margin:34px 0 16px;padding:2px 0 2px 12px;border-left:4px solid #0f9d6b;font-size:18px;font-weight:bold;line-height:1.5;color:#1f2d3d;">一、35 亿 token 是怎么烧掉的</h2>
 
-<h2 style="margin:34px 0 16px;padding:2px 0 2px 12px;border-left:4px solid #0f9d6b;font-size:18px;font-weight:bold;line-height:1.5;color:#1f2d3d;">一、AI 员工：每 30 分钟派一次活</h2>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">先说结论：真正干活的 token 很少，绝大部分是在「重读」。</p>
 
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">我的电脑上有一个调度程序，每 30 分钟醒一次，看哪些产品有排好队的任务，就启动一个 AI 员工去做。AI 员工是 GitHub Copilot 的命令行版，跑在全自动模式下，没人盯着，也不会停下来问我。同时最多 4 个，每个最多干 90 分钟，每天的 AI 用量设了上限。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">AI 写代码的会话，每走一步都要把前面的整段对话重新读一遍：读过的文件、跑过的测试输出、之前的讨论，一个字不落。会话越长，每一步越贵。那天 97% 的 token 都是这种重复读取，单次调用最多一口气读进去将近 80 万 token。我们有个负责统筹的会话一路聊到了 140 万 token 的上下文，每走一步要 15 到 18 个 AI credit；换一个新会话，同样一步大约 6 个。</p>
+
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">还有一个更隐蔽的坑：缓存。重读的内容如果命中缓存，价格很便宜；可缓存只保留 5 分钟。AI 等一个构建、等一次 CI，一等就是六七分钟，缓存过期，下一步就要按 25 倍的价格把整段上下文重新写一遍。后来我们统计过，AI 员工大约四分之一的花费，就是这么等没的。</p>
+
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">钱之外，人也累。10 个产品，每个开一个会话，我得记住每个会话聊到哪了。更难受的是，很多坑是共通的：一款游戏踩过的平台审核问题，另一款游戏的会话完全不知道，又踩一遍。</p>
+
+<h2 style="margin:34px 0 16px;padding:2px 0 2px 12px;border-left:4px solid #0f9d6b;font-size:18px;font-weight:bold;line-height:1.5;color:#1f2d3d;">二、所以我搭了一个「中枢」</h2>
+
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">12 月 7 日开始，工作室换了一种跑法：</p>
+
+<ul style="margin:0 0 18px;padding-left:22px;">
+<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">我只跟一个会话说话。</strong>它叫「中枢」，我说想要什么，它拆成任务单、排好优先级。中枢每天换一个新会话：旧的写一份不超过 3 KB 的交接，新的只读这份交接，不背昨天的上下文。</li>
+<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">活交给短命的 AI 员工。</strong>电脑上有个调度程序，每 30 分钟醒一次，给排好队的任务启动一个全新的 AI 员工（GitHub Copilot 的命令行版，全自动模式）。一个员工只做一张任务单，做完就退出，上下文从零开始，不会越聊越贵。</li>
+<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">给员工设预算。</strong>同时最多 4 个，每个最多干 90 分钟；员工每天合计最多 3 万个 credit，也就是 300 美元。员工的说明书里写着：任何一步都不许干等超过 270 秒，免得缓存过期。</li>
+<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">经验只写一次。</strong>每踩一个坑，规则写进全工作室共用的手册，比如「第一个能玩的版本出来，就用手机玩一次，当场定下先做手机还是先做电脑」，写进网页游戏手册后，每款游戏的员工开工前都会读到，不用各踩一遍。</li>
+</ul>
+
+<section style="margin:0 0 22px;text-align:center;"><img src="https://icodewoodsgames.github.io/wechat/a/002-ai-studio-day/media/cost-vs-commits.png" alt="中枢上线前后，每天的 AI 花费（柱子）和代码提交次数（绿色）。12 月 8 日花了 500 美元，提交 202 次；12 月 6 日是 1,237 美元、148 次。" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;"><p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#888;text-align:center;">中枢上线前后，每天的 AI 花费（柱子）和代码提交次数（绿色）。12 月 8 日花了 500 美元，提交 202 次；12 月 6 日是 1,237 美元、148 次。</p></section>
+
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">效果是：12 月 8 日一整天花了 500 美元，不到 12 月 6 日的一半，代码提交反而从 148 次涨到了 202 次。每天的活不一样，这么比只能看个大概，但方向是对的。</p>
 
 <section style="margin:0 0 22px;text-align:center;"><img src="https://icodewoodsgames.github.io/wechat/a/002-ai-studio-day/media/dashboard-workers.jpg" alt="12 月 9 日下午的工作室看板：3 个 AI 员工同时在干活，一个跑 iOS 模拟器测试，一个修微信小游戏在真机上的画面问题，一个去查平台审核进度。" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;"><p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#888;text-align:center;">12 月 9 日下午的工作室看板：3 个 AI 员工同时在干活，一个跑 iOS 模拟器测试，一个修微信小游戏在真机上的画面问题，一个去查平台审核进度。</p></section>
 
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">12 月 8 日这一天，它们在 9 个产品上一共跑了 52 次任务。员工分两种：</p>
+<h2 style="margin:34px 0 16px;padding:2px 0 2px 12px;border-left:4px solid #0f9d6b;font-size:18px;font-weight:bold;line-height:1.5;color:#1f2d3d;">三、图解 AI 员工的一天</h2>
 
-<ul style="margin:0 0 18px;padding-left:22px;">
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">干活的</strong>：领一张任务单，改代码、跑测试、推送，再把结果写回任务单。</li>
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">找活的</strong>：只找问题，不改代码。试玩员把游戏从头玩一遍，把发现的 bug 写成任务单，每次最多 5 条，免得把队列塞满；增长员给已经上线的产品提实验，每个实验要写清假设、看哪个指标、哪天复盘。</li>
-</ul>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">员工分两种。<strong style="color:#0b7a53;font-weight:bold;">干活的</strong>领一张任务单，改代码、跑测试、推送，再把结果写回任务单。<strong style="color:#0b7a53;font-weight:bold;">找活的</strong>只找问题，不改代码：试玩员把游戏从头玩一遍，把 bug 写成任务单，每次最多 5 条，免得把队列塞满；增长员给已上线的产品提实验，写清假设、看哪个指标、哪天复盘。</p>
 
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">12 月 9 日的记录里，《命运军团》的员工修好了游戏商店界面里英雄名在俄语、英语等语言下从单词中间断行的问题，复测通过后把 1.0.0 发到了 itch.io 和 Game Jolt，顺手更新了官网；《迷你超市大亨》的员工把新版本提交给 GamePix 审核；恋综游戏的员工连跑三次补单元测试，把分支覆盖率从 97.6% 补到了 98.6%。</p>
+<section style="margin:0 0 22px;text-align:center;"><img src="https://icodewoodsgames.github.io/wechat/a/002-ai-studio-day/media/dashboard-queue.jpg" alt="看板上的待办顺序：我标了「优先」的排最前，然后是紧急缺陷，再按产品级别排。第 2 行带着还没公开的玩家数据，打了码。" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;"><p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#888;text-align:center;">看板上的待办顺序：我标了「优先」的排最前，然后是紧急缺陷，再按产品级别排。第 2 行带着还没公开的玩家数据，打了码。</p></section>
+
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">12 月 9 日这一天，《命运军团》的员工修好了商店里英雄名在俄语、英语下从单词中间断行的问题，复测通过后把 1.0.0 发到了 itch.io 和 Game Jolt，顺手更新了官网；《迷你超市大亨》的员工把新版本提交给 GamePix，当天就过审上线；恋综游戏的员工连跑三次补单元测试，把分支覆盖率从 97.6% 补到了 98.6%。</p>
 
 <section style="margin:0 0 22px;text-align:center;"><img src="https://icodewoodsgames.github.io/wechat/a/002-ai-studio-day/media/fate-legion-battle.gif" alt="《命运军团》的战斗画面，截自它的预告片。12 月 9 日它在 itch.io 和 Game Jolt 上线。" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;"><p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#888;text-align:center;">《命运军团》的战斗画面，截自它的预告片。12 月 9 日它在 itch.io 和 Game Jolt 上线。</p></section>
 
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">也有空转的时候。《三国·天下弈》只差 CrazyGames 没提交：这个平台一个账号同一时间只能有一款游戏在审，名额被《迷你超市大亨》占着。12 月 9 日，三国的员工醒来好几次，查一遍还是提交不了，留下一句「本次空跑」就收工。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">也有空转的时候。《三国·天下弈》只差 CrazyGames 没提交：这个平台一个账号同一时间只能有一款游戏在审，名额被《迷你超市大亨》占着。三国的员工醒来好几次，查一遍还是提交不了，留下一句「本次空跑」就收工。空跑也花钱，这是我们还在想办法省的地方。</p>
 
 <section style="margin:0 0 22px;text-align:center;"><img src="https://icodewoodsgames.github.io/wechat/a/002-ai-studio-day/media/mini-mart-bakery.jpg" alt="《迷你超市大亨》提交给 CrazyGames 的截图之一。它在审核的这段时间，三国只能排在后面。" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;"><p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#888;text-align:center;">《迷你超市大亨》提交给 CrazyGames 的截图之一。它在审核的这段时间，三国只能排在后面。</p></section>
 
-<h2 style="margin:34px 0 16px;padding:2px 0 2px 12px;border-left:4px solid #0f9d6b;font-size:18px;font-weight:bold;line-height:1.5;color:#1f2d3d;">二、我：只做 AI 不能替我做的事</h2>
+<h2 style="margin:34px 0 16px;padding:2px 0 2px 12px;border-left:4px solid #0f9d6b;font-size:18px;font-weight:bold;line-height:1.5;color:#1f2d3d;">四、我的一天：只做 AI 替不了的事</h2>
 
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">哪些事归我，工作室有一条写下来的规矩：</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">工作室有一条写下来的规矩，只有五类事归我：花钱；注册、实名、签约这类身份和法律的事；第一次授权和躲不开的重新登录；留给我拍板的决定；必须以我本人身份发的帖子。其余的 AI 自己做，连各平台最后那个「提交」按钮，12 月 7 日起也交给了它。</p>
+
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">还有一件 AI 做不了：真机试玩。12 月 8 日，AI 员工请我用 iPhone 试玩三国 2 分钟。在这之前它已经替手机做了不少准备，抵消微信最大 1.65 倍的字体放大，压测 iPhone Safari 和微信环境。我玩了一会儿，回了一句：「手机屏幕太小不太适合玩这个游戏，我们可以降低 mobile 端的优先级，先把 web 端上线。」</p>
+
+<section style="margin:0 0 22px;text-align:center;"><img src="https://icodewoodsgames.github.io/wechat/a/002-ai-studio-day/media/sanguo-desktop-vs-phone.jpg" alt="同一局《三国·天下弈》，左边是电脑浏览器，右边是 iPhone 的屏幕尺寸。手机上地图只剩一角，按钮挤成了好几行。" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;"><p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#888;text-align:center;">同一局《三国·天下弈》，左边是电脑浏览器，右边是 iPhone 的屏幕尺寸。手机上地图只剩一角，按钮挤成了好几行。</p></section>
+
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">AI 随即改了任务单和产品档案，不到两个小时，1.0.0 就在 itch.io 和 Game Jolt 公开了。这类拍板就是我一天里最主要的工作，加起来通常不到一个小时。需要我做的事，AI 都写成任务单，每天早上 8:30 的日报收在一起，不会随时打断我。</p>
+
+<h2 style="margin:34px 0 16px;padding:2px 0 2px 12px;border-left:4px solid #0f9d6b;font-size:18px;font-weight:bold;line-height:1.5;color:#1f2d3d;">五、想自己试的话，这几条最省钱</h2>
 
 <ol style="margin:0 0 18px;padding-left:22px;">
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;">花钱，任何费用和付款；</li>
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;">身份和法律相关的事：注册账号、实名和税务验证、签合同、接受条款；</li>
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;">第一次授权，和躲不开的重新登录；</li>
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;">规矩里写明留给我拍板的决定；</li>
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;">必须以我本人身份发的帖子，比如禁止自动发帖或 AI 代写的社区。</li>
+<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">会话别聊太长。</strong>一件事做完就开新会话，让旧会话写一段交接，比背着几十万 token 的上下文继续聊便宜得多。</li>
+<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">别让 AI 干等。</strong>等构建、等 CI 超过 5 分钟，缓存就过期了。让它先去干别的，或者每隔四五分钟看一次。</li>
+<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">输出要短。</strong>测试日志、构建输出只留最后几十行。AI 读到的每个字，后面每一步都要再付一次钱。</li>
+<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">给自动化的部分设日上限。</strong>上限到了就排到明天，比月底看账单心疼强。</li>
+<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">经验写进共用的文件。</strong>同一个坑只踩一次。</li>
 </ol>
 
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">其余的 AI 自己做，不问我。12 月 7 日起，各平台最后那个「提交」按钮也交给了 AI，它用我登录过的独立浏览器会话去点；新的合同、分成和独家协议还是我来定。登录也尽量一次做完：AI 打开一个单独的浏览器，我只输密码和两步验证码，密钥由它来创建、保存和检查。</p>
-
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">这五类之外，我还做两件 AI 做不了的事。一是真机试玩：AI 的测试都在没有界面的浏览器里跑，看不出手机拿在手里是什么感觉，三国就是例子。二是发这个公众号：个人号没有发布接口，AI 写好文章、做好封面，我复制粘贴，再点发表。</p>
-
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">这些事不会随时打断我。需要我做的，AI 都写成任务单，顶上用三句话写清要我做什么、在哪做、大概几分钟，不做会怎样。每天早上 8:30 的日报把它们收在一起，只有新出现的才推送提醒。每周六的日报换成周报，顺带调整各个产品的优先级。</p>
-
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">平时我只跟一个叫「中枢」的会话说话，不用给每个产品单开一个。我说想要什么，它拆成任务单、排好优先级，交给调度程序。中枢每天换一个新会话：旧的写一份交接，新的接着干。</p>
-
-<section style="margin:0 0 22px;text-align:center;"><img src="https://icodewoodsgames.github.io/wechat/a/002-ai-studio-day/media/dashboard-queue.jpg" alt="看板上的待办顺序：标了「中枢优先」的排最前，然后是紧急缺陷，再按产品级别排。第 2 行带着还没公开的玩家数据，打了码。" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;"><p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#888;text-align:center;">看板上的待办顺序：标了「中枢优先」的排最前，然后是紧急缺陷，再按产品级别排。第 2 行带着还没公开的玩家数据，打了码。</p></section>
-
-<h2 style="margin:34px 0 16px;padding:2px 0 2px 12px;border-left:4px solid #0f9d6b;font-size:18px;font-weight:bold;line-height:1.5;color:#1f2d3d;">三、让它不乱的几条规矩</h2>
-
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">我们踩过的坑里，有两个 AI 会话往同一个文件夹里写、互相把对方的改动冲掉的，也有推上去的代码过不了检查的。下面这几条都是这样加上的。</p>
+<h2 style="margin:34px 0 16px;padding:2px 0 2px 12px;border-left:4px solid #0f9d6b;font-size:18px;font-weight:bold;line-height:1.5;color:#1f2d3d;">六、还没解决的</h2>
 
 <ul style="margin:0 0 18px;padding-left:22px;">
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">推送前过门禁。</strong>每个代码仓库都装了推送前检查，推往主分支的代码要先跑完这个仓库的测试，不过就推不上去，也不许跳过。</li>
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">各改各的。</strong>每个员工在自己的工作副本里改，改完再合回去。动手前先看过去 48 小时里别的会话在这个产品上做什么，我亲自开的会话说了算。</li>
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">教训变成规矩。</strong>每踩一次坑记一条教训，编号现在到了 L-0124。每周复盘把教训并进各平台的手册和自动检查，再归档。开头那条「先定手机还是电脑」，已经写进了网页游戏的手册。</li>
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">每个产品有一页纸。</strong>写清它为什么存在、不做什么、什么情况下砍掉，员工挑任务之前先读。</li>
-</ul>
-
-<h2 style="margin:34px 0 16px;padding:2px 0 2px 12px;border-left:4px solid #0f9d6b;font-size:18px;font-weight:bold;line-height:1.5;color:#1f2d3d;">四、还没解决的</h2>
-
-<ul style="margin:0 0 18px;padding-left:22px;">
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">模拟测试替代不了真机。</strong>三国在手机上下的功夫，最后是我用 iPhone 玩了一次，才知道不该先做。《命运军团》在 iPhone Safari 和微信里的真机检查，现在还在我的待办里。</li>
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">平台的节奏 AI 催不动。</strong>CrazyGames 一个账号一次只审一款，Y8 说审核最多要 10 天，GamePix 最多两周。这段时间员工只能等，等的时候还会空跑，空跑也耗 AI 用量。</li>
+<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">模拟测试替代不了真机。</strong>《命运军团》在 iPhone Safari 和微信里的真机检查，还在我的待办里。</li>
+<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">平台的节奏 AI 催不动。</strong>CrazyGames 一个账号一次只审一款，Y8 说审核最多要 10 天，GamePix 最多两周。</li>
 <li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">有些平台规矩只能撞上才知道。</strong>GamePix 的游戏标题不收冒号，三国的英文名只好把冒号换成短横线再提交。</li>
-<li style="margin:0 0 8px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;"><strong style="color:#0b7a53;font-weight:bold;">花了多少钱。</strong>每天的 AI 用量设了上限，具体数字这篇先不写。</li>
 </ul>
 
-<p style="margin:28px 0 22px;padding:14px 16px;background:#fff8e6;border:2px solid #f5b301;border-radius:8px;font-size:16px;line-height:1.8;color:#5a3d00;">文中提到的几款游戏：<strong style="color:#0b7a53;font-weight:bold;">《三国·天下弈》</strong>是 36 城九州沙盘的大战略，带实时会战，目前只有电脑浏览器版，已在 itch.io 和 Game Jolt 上线，Y8 和 GamePix 还在审；<strong style="color:#0b7a53;font-weight:bold;">《命运军团》</strong>是奇幻肉鸽自走棋，12 月 9 日刚在 itch.io 和 Game Jolt 上线；<strong style="color:#0b7a53;font-weight:bold;">《迷你超市大亨》</strong>从生鲜小店一路扩建出 6 个主题馆，正在等 CrazyGames 审核；<strong style="color:#0b7a53;font-weight:bold;">《糟了！我只是来恋综修网线的》</strong>是恋综题材的剧情游戏，被裁的程序员去片场修网线，却被抓去当男嘉宾。itch.io 在国内网络下打不开；Game Jolt 的页面国内一般能打开，游戏文件不一定加载得出来。想看看它们长什么样，点文末左下角的「阅读原文」。</p>
+<p style="margin:28px 0 22px;padding:14px 16px;background:#fff8e6;border:2px solid #f5b301;border-radius:8px;font-size:16px;line-height:1.8;color:#5a3d00;">文中提到的几款游戏：<strong style="color:#0b7a53;font-weight:bold;">《三国·天下弈》</strong>是 36 城九州沙盘的大战略，带实时会战，目前只有电脑浏览器版，已在 itch.io 和 Game Jolt 上线，Y8 和 GamePix 还在审；<strong style="color:#0b7a53;font-weight:bold;">《命运军团》</strong>是奇幻肉鸽自走棋，12 月 9 日刚在 itch.io 和 Game Jolt 上线；<strong style="color:#0b7a53;font-weight:bold;">《迷你超市大亨》</strong>从生鲜小店一路扩建出 6 个主题馆，正在等 CrazyGames 审核；<strong style="color:#0b7a53;font-weight:bold;">《糟了！我只是来恋综修网线的》</strong>是恋综题材的剧情游戏，被裁的程序员去片场修网线，却被抓去当男嘉宾，下一篇专门讲它的画面、配音和推广是怎么用 AI 做的。itch.io 在国内网络下打不开；Game Jolt 的页面国内一般能打开，游戏文件不一定加载得出来。想看看它们长什么样，点文末左下角的「阅读原文」。</p>
 
-<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">你也在用 AI 做独立开发吗？你会把哪些事交给 AI，哪些留给自己？欢迎给公众号发消息聊聊。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">你用 AI 写代码，一天花多少？有什么省钱的办法？欢迎给公众号发消息聊聊。</p>
 
 <p style="margin:28px 0 18px;text-align:right;font-size:16px;color:#333;">—— 码林</p>
 
-<p style="margin:0 0 18px;padding:12px 14px;background:#f6f7f9;border-radius:4px;font-size:13px;line-height:1.7;color:#888;">说明：本文由我的 AI 员工根据工作室的真实记录整理初稿，我审核后发布。工作室的运行数据来自 2026 年 12 月 8 日至 9 日的调度记录；各平台的审核规则以 2026 年 12 月 9 日为准。</p>
+<p style="margin:0 0 18px;padding:12px 14px;background:#f6f7f9;border-radius:4px;font-size:13px;line-height:1.7;color:#888;">说明：本文由我的 AI 员工根据工作室的真实记录整理初稿，我审核后发布。AI 用量来自本机 Copilot 会话记录，只算工作室的会话，金额按 GitHub Copilot 公布的价格（1 AI credit = 0.01 美元）折算；提交次数是本机工作室各代码仓库的提交；各平台的审核规则以 2026 年 12 月 9 日为准。</p>
 </section></div>
 <div style="margin-top:16px;font-size:13px;color:#555;line-height:1.8;background:#fff;border-radius:8px;padding:12px 16px;">
-<b>标题：</b>一个人加一群 AI 员工：工作室的一天是怎么过的<br><b>作者：</b>码林<br><b>摘要：</b>12 月 8 日，AI 员工在 9 个产品上跑了 52 次任务；我做的是用手机试玩三国，然后拍板「先上电脑版」。这篇讲 AI 每天干什么、我每天干什么，还有它们卡在哪。<br><b>封面：</b><a href="cover.png">cover.png</a>（2.35:1）和 <a href="cover-square.png">cover-square.png</a>（1:1）<br><b>阅读原文：</b>https://icodewoodsgames.github.io/wechat/?ref=wechat</div>
+<b>标题：</b>图解 AI 游戏工作室的一天：最多一天烧掉 35 亿 token<br><b>作者：</b>码林<br><b>摘要：</b>12 月 6 日，我的 AI 员工一天用掉 35 亿 token，按 GitHub 公布的价格约 1,237 美元。账单逼我搭了个「中枢」：两天后花费降到 500 美元，代码提交反而多了。<br><b>封面：</b><a href="cover.png">cover.png</a>（2.35:1）和 <a href="cover-square.png">cover-square.png</a>（1:1）<br><b>阅读原文：</b>https://icodewoodsgames.github.io/wechat/?ref=wechat</div>
 </div></body></html>
