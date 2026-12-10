@@ -2,7 +2,11 @@
 <body style="margin:0;background:#eef1f4;">
 <div style="max-width:720px;margin:0 auto;padding:16px;font-family:-apple-system,'PingFang SC',sans-serif;">
 <div style="background:#fff8e1;border:1px solid #f5d77a;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:14px;line-height:1.7;color:#5c4a00;">
-<b>用法：</b>点下面白色正文区域任意位置 → 按 <b>⌘A</b> 全选正文 → <b>⌘C</b> 复制 → 到公众号编辑器正文区 <b>⌘V</b> 粘贴（图片会自动转存，等它们都显示出来再保存）。标题、摘要、封面和阅读原文单独填（见本页最下方）。</div>
+<b>① 文章</b>：公众号后台「新的创作 → 文章」，点<button data-copy="article" style="font-size:13px;padding:2px 10px;margin-left:6px;border:1px solid #07c160;border-radius:4px;background:#fff;color:#07c160;cursor:pointer;">复制正文</button>，到正文区 <b>⌘V</b>，等图片都显示出来（按钮不灵就点下面白色正文，⌘A、⌘C）。
+<div style="margin:6px 0;"><b>标题：</b><span id="f-title">图解 AI 游戏工作室的一天</span><button data-copy="f-title" style="font-size:13px;padding:2px 10px;margin-left:6px;border:1px solid #07c160;border-radius:4px;background:#fff;color:#07c160;cursor:pointer;">复制</button></div><div style="margin:6px 0;"><b>作者：</b><span id="f-author">码林</span><button data-copy="f-author" style="font-size:13px;padding:2px 10px;margin-left:6px;border:1px solid #07c160;border-radius:4px;background:#fff;color:#07c160;cursor:pointer;">复制</button></div><div style="margin:6px 0;"><b>摘要：</b><span id="f-digest">一天 983 次代码提交，AI 员工的工钱比我的工资还贵。一张图看懂一人 AI 游戏工作室的 24 小时：谁几点上班、干什么，我只管什么。</span><button data-copy="f-digest" style="font-size:13px;padding:2px 10px;margin-left:6px;border:1px solid #07c160;border-radius:4px;background:#fff;color:#07c160;cursor:pointer;">复制</button></div><div style="margin:6px 0;"><b>阅读原文：</b><span id="f-more">https://icodewoodsgames.github.io/wechat/?ref=wechat</span><button data-copy="f-more" style="font-size:13px;padding:2px 10px;margin-left:6px;border:1px solid #07c160;border-radius:4px;background:#fff;color:#07c160;cursor:pointer;">复制</button></div><div style="margin:6px 0;"><b>封面：</b>下载 <a href="cover.png" download>cover.png</a>（2.35:1）和 <a href="cover-square.png" download>cover-square.png</a>（1:1）</div>
+<div style="margin:6px 0;">「创作来源」选「内容由 AI 生成」，再点「发表」。</div>
+<b>② 贴图</b>：发完后台会自动生成「贴图」草稿，把正文换成下面这段<button data-copy="f-post" style="font-size:13px;padding:2px 10px;margin-left:6px;border:1px solid #07c160;border-radius:4px;background:#fff;color:#07c160;cursor:pointer;">复制贴图文字</button>，「创作来源」同样选「内容由 AI 生成」，再点「发表」。
+<div id="f-post" style="margin-top:6px;background:#fff;border-radius:6px;padding:8px 10px;color:#333;">11 月 26 日，我的 GitHub 主页记下了 983 次代码提交，一天。提交的不是我，是一群 AI 员工，最贵的一天工钱折合 1,284 美元，比我的工资还贵。这篇用一张图讲清一人 AI 游戏工作室的 24 小时：凌晨 3 点巡店员上班，4 点半写稿员写稿，7 点中枢晨检，8 点半日报，调度员每 30 分钟派活，我只管拍板和真机试玩。还有 AI 员工摸鱼空跑的那些时刻。</div></div>
 <div id="article" contenteditable="true" style="background:#fff;border-radius:8px;padding:20px 16px;outline:none;"><section style="max-width:677px;margin:0 auto;padding:8px 4px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;"><p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">我的 AI 游戏工作室一天就提交了 983 次。</p>
 
 <p style="margin:0 0 18px;font-size:16px;line-height:1.8;letter-spacing:0.5px;color:#333;text-align:justify;">提交的不是我，是一群 AI 员工。有天晚上我顺手看了眼 AI 用量：一天 35 亿 token，按 GitHub 公布的价格折算是 1,284 美元。我盯着这个数愣了半天：AI 员工一天的工钱，比我的工资还贵 😂</p>
@@ -70,6 +74,27 @@
 
 <p style="margin:28px 0 18px;text-align:right;font-size:16px;color:#333;">—— 码林</p>
 </section></div>
-<div style="margin-top:16px;font-size:13px;color:#555;line-height:1.8;background:#fff;border-radius:8px;padding:12px 16px;">
-<b>标题：</b>图解 AI 游戏工作室的一天<br><b>作者：</b>码林<br><b>摘要：</b>一天 983 次代码提交，AI 员工的工钱比我的工资还贵。一张图看懂一人 AI 游戏工作室的 24 小时：谁几点上班、干什么，我只管什么。<br><b>封面：</b><a href="cover.png">cover.png</a>（2.35:1）和 <a href="cover-square.png">cover-square.png</a>（1:1）<br><b>阅读原文：</b>https://icodewoodsgames.github.io/wechat/?ref=wechat</div>
-</div></body></html>
+</div>
+<script>
+function grab(el, rich) {
+  var html = '';
+  if (rich) { var c = el.cloneNode(true), src = el.querySelectorAll('img'); c.querySelectorAll('img').forEach(function (i, k) { i.setAttribute('src', src[k].src); }); html = c.innerHTML; }
+  var text = el.innerText, done = false;
+  function on(e) { if (html) e.clipboardData.setData('text/html', html); e.clipboardData.setData('text/plain', text); e.preventDefault(); done = true; }
+  var s = getSelection(), r = document.createRange(); r.selectNodeContents(el); s.removeAllRanges(); s.addRange(r);
+  document.addEventListener('copy', on, true);
+  try { document.execCommand('copy'); } catch (err) {}
+  document.removeEventListener('copy', on, true); s.removeAllRanges();
+  if (done) return Promise.resolve();
+  return navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject(new Error('no clipboard'));
+}
+document.querySelectorAll('button[data-copy]').forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener('click', function () {
+    var id = b.getAttribute('data-copy');
+    grab(document.getElementById(id), id === 'article').then(function () { b.textContent = '✅ 已复制，去公众号 ⌘V'; }, function () { b.textContent = '复制失败：手动选中后 ⌘C'; });
+    setTimeout(function () { b.textContent = label; }, 4000);
+  });
+});
+</script>
+</body></html>
