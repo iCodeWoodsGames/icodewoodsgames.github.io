@@ -5,6 +5,8 @@ Allow: /
 Disallow: /mini-mart-rush/
 # The Three Kingdoms copy at /sanguo-grand-stratagem/ (the itch build, sanguo#231) is for mainland players: one entry file per door (wx.html, 1c7.html, hb.html for Heybox, sanguo#232), so Umami's url tells the doors apart.
 Disallow: /sanguo-grand-stratagem/
+# The Fate Legion copy at /fate-legion/ (the itch build, fate-legion#109) is for mainland players: index.html from the studio card, wx.html from /wechat/, so Umami's url tells the doors apart.
+Disallow: /fate-legion/
 Disallow: /press/
 Disallow: /wechat/
 Sitemap: https://icodewoodsgames.github.io/sitemap.xml
