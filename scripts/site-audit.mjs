@@ -54,6 +54,7 @@ for (const [, href] of wechat.matchAll(/<a class="play" href="([^"]+)"/g)) {
   if (!/[?&]ref=wechat\b/.test(href)) failures.push(`wechat/index.html: play link ${href} is missing ref=wechat`);
 }
 
+const portals = [['itch.io', 'icodewoods.itch.io/'], ['Game Jolt', 'gamejolt.com/'], ['GamePix', 'www.gamepix.com/'], ['CrazyGames', 'www.crazygames.com/'], ['Y8', 'www.y8.com/']];
 // Home page game cards: data-status follows portfolio.yaml (live once any portal lists the game) and must match what the card shows (#4).
 for (const [card] of read('index.html').matchAll(/<article class="game-card[\s\S]*?<\/article>/g)) {
   const tag = card.slice(0, card.indexOf('>') + 1);
@@ -68,6 +69,12 @@ for (const [card] of read('index.html').matchAll(/<article class="game-card[\s\S
   const play = /<a class="btn btn-primary[^"]*" href="https:\/\//.test(card);
   if (state === 'live' && (!live || soon || !play)) failures.push(`index.html: ${game} is live but its card lacks a live chip or a play link, or still says soon`);
   if (state === 'soon' && (live || play)) failures.push(`index.html: ${game} is soon but its card shows a live chip or a play link`);
+  // A portal named in the card's platform tags must be linked from the card, so a rejected or in-review listing is never advertised.
+  for (const [, tags] of card.matchAll(/<span class="tag">([^<]*)<\/span>/g)) {
+    for (const [name, host] of portals) {
+      if (tags.split(' · ').includes(name) && !card.includes(`https://${host}`)) failures.push(`index.html: ${game} names ${name} in its tags but does not link ${host} (list only live listings, portfolio.yaml)`);
+    }
+  }
 }
 
 if (failures.length) {
