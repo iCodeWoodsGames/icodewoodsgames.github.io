@@ -3,7 +3,7 @@ Allow: /
 # The Mini Mart Rush copy at /mini-mart-rush/ is linked only from the Heybox trial post (ref=heybox, mini-mart-rush#177) and the WeChat landing page /wechat/ (ref=wechat): keep search traffic out so its Umami counts measure those two.
 # /wechat/ is the landing page for WeChat Official Account readers (阅读原文).
 Disallow: /mini-mart-rush/
-# The Three Kingdoms copy at /sanguo-grand-stratagem/ (the itch build, sanguo#231) is for mainland players: one entry file per door (wx.html, 1c7.html, hb.html for Heybox, sanguo#232), so Umami's url tells the doors apart.
+# The Three Kingdoms copy at /sanguo-grand-stratagem/ (the itch build, sanguo#231) is for mainland players: one entry file per door (wx.html, 1c7.html, hb.html for Heybox, sanguo#232, bili.html from the Bilibili video, sanguo#282), so Umami's url tells the doors apart.
 Disallow: /sanguo-grand-stratagem/
 # The Fate Legion copy at /fate-legion/ (the itch build, fate-legion#109) is for mainland players: index.html from the studio card, wx.html from /wechat/, hb.html from the Heybox post (fate-legion#147), bili.html from the Bilibili video (fate-legion#149), so Umami's url tells the doors apart.
 Disallow: /fate-legion/
