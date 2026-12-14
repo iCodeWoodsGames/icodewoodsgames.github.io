@@ -77,6 +77,22 @@ for (const [card] of read('index.html').matchAll(/<article class="game-card[\s\S
   }
 }
 
+// D-039: an ad-funded game (portfolio archetype iaa-web-game) is promoted only through a build that shows ads, so no page
+// links its ad-free builds: the studio-site copy (it stays up only for links already out there), itch.io or Game Jolt.
+const adFunded = [
+  { game: 'mini-mart-rush', adFree: ['mini-mart-rush/', 'icodewoods.itch.io/mini-mart-rush', 'gamejolt.com/games/mini-mart-rush'] },
+  { game: 'fate-legion', adFree: ['fate-legion/', 'icodewoods.itch.io/fate-legion', 'gamejolt.com/games/fate-legion'] },
+  { game: 'sanguo-grand-stratagem', adFree: ['sanguo-grand-stratagem/', 'icodewoods.itch.io/three-kingdoms-grand-stratagem', 'gamejolt.com/games/three-kingdoms-grand-stratagem'] },
+];
+for (const page of pages) {
+  for (const [, href] of read(page).matchAll(/href="([^"]+)"/g)) {
+    const target = href.replace(/^(https?:\/\/icodewoodsgames\.github\.io\/|\.\.?\/)+/, '').replace(/^https?:\/\/(www\.)?/, '');
+    for (const { game, adFree } of adFunded) {
+      if (adFree.some((url) => target.startsWith(url))) failures.push(`${page} links ${href}, an ad-free build of the ad-funded ${game} (D-039)`);
+    }
+  }
+}
+
 if (failures.length) {
   console.error(`site-audit: ${failures.length} problem(s)\n${failures.join('\n')}`);
   process.exit(1);
