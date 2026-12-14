@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-# The Mini Mart Rush copy at /mini-mart-rush/ is linked only from the Heybox trial post (ref=heybox, mini-mart-rush#177) and the WeChat landing page /wechat/ (ref=wechat): keep search traffic out so its Umami counts measure those two.
+# The Mini Mart Rush copy at /mini-mart-rush/ is linked only from the Heybox trial post (ref=heybox, mini-mart-rush#177), the WeChat landing page /wechat/ (ref=wechat) and the studio card (ref=site); appinn.html is the door from the Appinn (小众软件) 发现频道 post (mini-mart-rush#288): keep search traffic out so its Umami counts measure those doors.
 # /wechat/ is the landing page for WeChat Official Account readers (阅读原文).
 Disallow: /mini-mart-rush/
 # The Three Kingdoms copy at /sanguo-grand-stratagem/ (the itch build, sanguo#231) is for mainland players: one entry file per door (wx.html, 1c7.html, hb.html for Heybox, sanguo#232, bili.html from the Bilibili video, sanguo#282), so Umami's url tells the doors apart.
