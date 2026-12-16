@@ -2170,7 +2170,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     return duo(en, cn);
   }
   const chapters = [
-    ["lobby", "20:00", "The Missing Suitcase/消失的行李箱", "Grand Hotel/格兰特酒店", "Ben hired you and Emma to check an old interview before tonight’s broadcast. He missed your meeting. A suitcase sits by the elevator. Start with his last known movements./本委托你和 Emma 在今晚重播前核查旧访谈。他失约了。电梯旁留着一只行李箱。先查他最后的行踪。", "Two bags, one entry/两只箱子，一条登记", "Another guest claimed the bag with the blue cord. Ben left his suitcase behind and took the walkway. Emma asks Daniel Scott, the sponsor named on the program, if he has seen Ben./另一位旅客领走蓝绳箱。本留下行李走向连廊。Emma 联系了节目单上的赞助人 Daniel Scott，问他是否见过本。"],
+    ["lobby", "20:00", "The Missing Suitcase/消失的行李箱", "Grand Hotel/格兰特酒店", "Ben hired you and your partner, Detective Emma Bennett, to check an old interview before tonight’s broadcast. It’s 8 PM. You’re at the hotel, but Ben hasn’t shown up./Ben 委托你和你的搭档 Emma Bennett 侦探在今晚播出前核查一段旧采访。到了约定的晚上八点，你们在酒店等着，Ben 却没来。", "Two bags, one entry/两只箱子，一条登记", "Another guest claimed the bag with the blue cord. Ben left his suitcase behind and took the walkway. Emma asks Daniel Scott, the sponsor named on the program, if he has seen Ben./另一位旅客领走蓝绳箱。本留下行李走向连廊。Emma 联系了节目单上的赞助人 Daniel Scott，问他是否见过本。"],
     ["station", "20:05", "The Last Train/最后一班地铁", "Harbor Point line/港湾支线", "Daniel sends a voice message. With the line closed for repairs, the attendant lets you replay the final departure announcements. Did Ben board?/Daniel 转来一段语音。支线停运检修，工作人员让你重听最后的发车广播。本上车了吗？", "A face in the glass/玻璃上的脸", "The blue bag left on the train. Ben stayed on the platform. Lucy’s photos put him on the street across from the station. Why does his message say otherwise?/蓝包随车远去，本却留在站台。Lucy 拍到他走向车站对街。留言里为何另有说法？"],
     ["cafe", "20:10", "The Man at Table Six/六号桌的陌生人", "Crescent Café/新月咖啡馆", "A man in gray is still at the café. Find out what changed hands and where the original recording went./灰西装男人还在咖啡馆。弄清他和本交换了什么，找到录音原件的去向。", "A copy for sale?/交易的是副本吗？", "Daniel tried to buy the master. He got a short copy instead. The studio upstairs signed for the reel. Daniel shows you the sender of Ben’s message. Lucy looks away./Daniel 求购母带，却只得到短版副本。楼上录音室已签收母带。Daniel 亮出消息来源，Lucy 移开了目光。"],
     ["studio", "20:16", "The Missing Seconds/消失的几秒", "Sound studio/录音室", "Behind the café, the stairs lead to a closed door. Call Ben and ask Lucy for the uncut message. Listen for who is telling whom to say what./咖啡馆后门的楼梯通向一扇紧闭的门。拨通本的电话，向 Lucy 索取完整留言，听清谁让谁说什么。", "Found behind the glass/隔音玻璃后的人", "Ben is safe. Lucy cropped his message to protect Nora. Ben wants you to test the same trick on the broadcast that cost Nora her reputation./本平安无事。Lucy 为保护诺拉截短了留言。本想请你核查让诺拉名誉受损的那次广播里有没有同样的剪辑。"],
@@ -2264,8 +2264,9 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     const [pic, time, title, place, opening] = chapter();
     root.innerHTML = `<div class="casebody">${topbar()}<section class="arrival">
  <div class="panorama" data-set="${pic}"><div class="establish" aria-hidden="true"></div>${locationSlate(time, place)}${sceneMixer()}</div><div class="mission"><div class="goldline">CASE ${seq(current + 1)}　/　${dual(volumes[book])}</div>
- <h2>${dual(title)}</h2>${priorLead()}${dispatchCard()}<p>${dual(opening)}</p>
- ${current % 5 === 0 ? "<p>" + dual("Listen to three clips. Replay any line or use Subs. Choose one answer to file a clue in Notes./听三段对话，可点按重听或用 Subs 看字幕。选一个答案，线索会存进侦探笔记。") + "</p>" : ""}
+ <h2>${dual(title)}</h2>${priorLead()}<p class="caseOpening">${dual(opening)}</p>
+ ${dispatchCard()}
+ ${current % 5 === 0 ? "<p>" + dual("During the investigation, listen to three clips and choose one answer. Replay any line or use Subs./开始调查后，听三段对话，选出一个答案。可重听任意一句或点 Subs 查看字幕。") + "</p>" : ""}
  <button class="primary" data-act="begin">${dual("Investigate →/开始调查")}</button>
  <button data-act="menu">${dual("Case files/案件目录")}</button></div></section></div>`;
   }
@@ -3234,7 +3235,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
   }
   function dispatchCard() {
     const note = introNotes[current];
-    return '<div class="noteStrip"><button id="playDispatch" data-act="dispatch" aria-pressed="false"><b>▶</b>' + dual("Emma’s note/Emma 的语音") + "</button>" + modeButton() + '</div><details class="dispatchText"><summary>' + dual("Transcript/查看原文") + "</summary>" + duo(note.en, note.zh) + "</details>";
+    return '<div class="noteStrip"><button id="playDispatch" data-act="dispatch" aria-pressed="false"><b>▶</b>' + dual(current === 0 ? "Emma’s hint (optional)/Emma 的提示（选听）" : "Emma’s note/Emma 的语音") + "</button>" + modeButton() + '</div><details class="dispatchText"><summary>' + dual("Transcript/查看原文") + "</summary>" + duo(note.en, note.zh) + "</details>";
   }
   ;
   function rehearsal() {
