@@ -54,7 +54,7 @@ for (const [, href] of wechat.matchAll(/<a class="play" href="([^"]+)"/g)) {
   if (!/[?&]ref=wechat\b/.test(href)) failures.push(`wechat/index.html: play link ${href} is missing ref=wechat`);
 }
 
-const portals = [['itch.io', 'icodewoods.itch.io/'], ['Game Jolt', 'gamejolt.com/'], ['GamePix', 'www.gamepix.com/'], ['CrazyGames', 'www.crazygames.com/'], ['Y8', 'www.y8.com/']];
+const portals = [['itch.io', 'icodewoods.itch.io/'], ['Game Jolt', 'gamejolt.com/'], ['GamePix', 'www.gamepix.com/'], ['CrazyGames', 'www.crazygames.com/'], ['Y8', 'www.y8.com/'], ['Playgama', 'playgama.ai/play/']];
 // Home page game cards: data-status follows portfolio.yaml (live once any portal lists the game) and must match what the card shows (#4).
 for (const [card] of read('index.html').matchAll(/<article class="game-card[\s\S]*?<\/article>/g)) {
   const tag = card.slice(0, card.indexOf('>') + 1);
