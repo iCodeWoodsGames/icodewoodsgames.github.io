@@ -1463,6 +1463,36 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
  #casefile .titleActions button{font-size:14px;padding:6px 10px;min-height:44px}
  .openingText{margin-left:43%;background:#07141ce6;padding:18px}
 }
+
+/* A clip's origin is visible even when it isn't the active line. */
+.sourceIcon{display:inline-block;vertical-align:-.2em;width:1.2em;height:1.2em;margin-right:4px;color:#87d9cb}
+.sourceIcon.tape,.sourceIcon.message{color:#ffc47b}
+.sourceIcon.pa{color:#a5d3f6}
+#casefile .voiceShelf{margin:12px 0;padding:0 12px;border:1px solid #38565d;border-radius:8px;background:#0d2029}
+#casefile .voiceShelf summary{cursor:pointer;color:#ffcf88;padding:13px 0;font-size:15px}
+.voiceRoster{display:flex;flex-wrap:wrap;gap:6px}
+#casefile .voiceShelf button{float:none;border:1px solid #39545c;border-radius:6px;min-height:44px;min-width:44px;color:#cde1df}
+#casefile .voiceRoster button{display:grid;justify-items:center;gap:5px;font-size:12px;padding:7px;min-width:60px}
+.voiceRoster img,.voiceRoster span{display:grid;place-items:center;width:38px;height:38px;border:1px solid #739093;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#183a44}
+#casefile .voiceShelf button[aria-pressed=true],#casefile .voicePlayback [data-vplay]{background:#25363a;border-color:#edb96c;color:#ffcf88}
+.voiceDetail{margin-top:14px;border-top:1px solid #38565d;padding-top:14px}
+.voiceDetail strong{font:600 20px Georgia,serif}
+.voiceDetail small{display:block;color:#9aced0;margin:3px 0}
+.voiceSource{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin:10px 0;color:#c4d7d8;font-size:13px}
+.sourceLabel{display:inline-block;margin-left:5px}
+.sourceLabel:first-child{margin-left:0}
+.voiceDetail mark{background:#47371f;color:#ffdb97;border-bottom:1px solid #d69e56}
+@media(max-width:380px){
+ .voiceRoster{gap:4px}
+ #casefile .voiceRoster button{padding:5px 2px;min-width:51px;font-size:11px}
+ .voiceSource{font-size:12px}
+}
+.voicePlayback{display:grid;grid-template-columns:44px 1fr 44px;gap:6px}
+#casefile .voicePlayback button{font-size:24px}
+#casefile .voicePlayback [data-vplay]{display:flex;align-items:center;justify-content:center;gap:9px;font:600 14px monospace}
+#casefile .voicePlayback button:disabled{opacity:.35}
+.voiceDetail p{margin:0 0 14px}
+.bilingual #casefile .voiceShelf :is(summary,.voiceSource,small) .cn{display:inline!important;margin-left:5px}
 </style>
 <div id="studio"><header><div class="brand"><svg width="42" height="36" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 15v6m6-12v18m6-23v28m6-20v12m6-18v24m6-20v16m6-11v6"/></svg>ECHO FILES</div><button id="enterGame">Play →<span class="cn" lang="zh-CN">进入游戏</span></button><div class="actions"><button class="language" data-lang></button><span id="count"></span><input hidden id="source" type="file" accept=".json,application/json"><button id="importBtn">Import<span class="cn">导入</span></button><button id="exportBtn">Export ↓<span class="cn">导出</span></button></div></header>
 <main>
@@ -3722,7 +3752,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
   function panelName(n, main) {
     const guest = sceneGuest(n), tag = stageLabel(n);
     const glyph = main ? '<span class="liveBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' : "";
-    return '<div class="shotName">' + (tag ? "<small>" + dual(tag) + "</small>" : "") + "<b>" + glyph + guest.name + "</b></div>";
+    return '<div class="shotName">' + (tag ? "<small>" + sourceIcon(n) + dual(tag) + "</small>" : "") + "<b>" + glyph + guest.name + "</b></div>";
   }
   const reactionBeats = { 10: 0.64, 29: 0.46, 107: 0.64, 154: 0.58, 508: 0.6, 712: 0.52, 832: 0.38, 845: 0.54, 851: 0.68, 853: 0.38, 854: 0.5, 994: 0.48 };
   let listeningFace;
@@ -5217,6 +5247,118 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
  ${story ? opening : title}</div>`;
   }
   ;
+  function sourceIcon(i) {
+    const tag = sourceTag(i);
+    if (!tag) return "";
+    const kind = lines[i].r === 7 ? "pa" : /^(Archive|Original|Track|Engineer)/.test(tag) ? "tape" : tag.includes("message/") ? "message" : "call";
+    const paths = {
+      pa: "M3 9h4l11-5v16L7 15H3z M7 9v6l2 5H6l-2-5 M21 9v6",
+      tape: "M2 5h20v14H2z M6 19l2-4h8l2 4 M10 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M18 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0",
+      message: "M3 4h18v13H10l-5 4v-4H3z M7 10v2m3-5v7m4-6v5m3-4v3",
+      call: "M6 3h3l2 5-3 2q2 4 6 6l2-3 5 2v3q0 3-4 3C10 20 4 14 3 7q0-4 3-4z"
+    };
+    return `<svg aria-hidden="true" class="sourceIcon ${kind}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[kind]}"/></svg>`;
+  }
+  function voiceIndex() {
+    const groups = /* @__PURE__ */ new Map();
+    const inScene = !!root.querySelector(".cues");
+    for (const lead of caseLeads()) {
+      if (inScene && (lead > index || lead === index && !answered)) continue;
+      for (const id of trio(lead)) {
+        const r = lines[id].r;
+        if (!groups.has(r)) groups.set(r, []);
+        groups.get(r).push(id);
+      }
+    }
+    return [...groups.values()].sort((a, b) => b[b.length - 1] - a[a.length - 1]);
+  }
+  function voiceShelf(groups) {
+    if (!groups.length) return "";
+    return `<details class="voiceShelf"><summary>${dual("Voices/本案声音档案")} · ${groups.length}</summary>
+ <div class="voiceRoster">${groups.map((ids, n) => {
+      const p = who(ids[0]);
+      const portrait = p.symbol ? "<span>" + p.symbol + "</span>" : '<img src="' + media("art/" + p.key + ".png") + '" alt="">';
+      return `<button data-voice-person="${n}" aria-pressed="${n === 0}" aria-label="${p.name}">${portrait}${p.name.split(" ")[0]}</button>`;
+    }).join("")}</div><div class="voiceDetail"></div></details>`;
+  }
+  function bindVoices(d, groups) {
+    if (!groups.length) return;
+    const shelf = d.querySelector(".voiceShelf");
+    const detail = shelf.querySelector(".voiceDetail");
+    let ids = groups[0], pos = ids.length - 1;
+    let voice2;
+    function stop() {
+      if (!voice2) return;
+      voice2.pause();
+      voice2.removeAttribute("src");
+      voice2.load();
+    }
+    function draw() {
+      const id = ids[pos], p = who(id), source = sourceTag(id);
+      detail.innerHTML = `<strong>${p.name}</strong><small>${dual(speakerRole(id))}</small>
+  <div class="voiceSource"><span>${dual("Lead/线索")} ${seq(Math.floor(id / 3) % 12 + 1)} · ${seq(id % 3 + 1)}</span>${source ? "<span>" + sourceIcon(id) + dual(source) + "</span>" : ""}</div>
+  <div class="voicePlayback">
+  <button data-vstep="-1" aria-label="Previous line" ${pos ? "" : "disabled"}>‹</button>
+  <button data-vplay aria-label="Play voice" aria-pressed="false"><span>${playbackIcon("play")}</span>${pos + 1} / ${ids.length}</button>
+  <button data-vstep="1" aria-label="Next line" ${pos === ids.length - 1 ? "disabled" : ""}>›</button>
+  </div><details><summary>${dual("Transcript/查看原文")}</summary><p>${phraseText(id)}</p></details>
+  <div role="status"></div>`;
+    }
+    function sync() {
+      const b = detail.querySelector("[data-vplay]");
+      b.setAttribute("aria-pressed", String(!voice2.paused));
+      b.setAttribute("aria-label", voice2.paused ? "Play voice" : "Pause voice");
+      paintPlayback(b.querySelector("span"), !voice2.paused, voice2.ended);
+    }
+    function play2() {
+      if (!voice2) {
+        voice2 = new Audio();
+        voice2.onplay = voice2.onpause = voice2.onended = sync;
+      }
+      if (!voice2.hasAttribute("src")) voice2.src = media(clipFor(ids[pos]).file);
+      detail.querySelector("[role=status]").textContent = "";
+      voice2.playbackRate = baseRate();
+      voice2.play().catch((e) => {
+        if (e.name !== "AbortError") detail.querySelector("[role=status]").innerHTML = dual("Could not play. Try again./播放失败，请重试。");
+      });
+    }
+    shelf.onclick = (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.hasAttribute("data-vplay")) {
+        if (!voice2 || voice2.paused) play2();
+        else voice2.pause();
+        return;
+      }
+      stop();
+      if (b.dataset.voicePerson !== void 0) {
+        ids = groups[Number(b.dataset.voicePerson)];
+        pos = ids.length - 1;
+        shelf.querySelectorAll("[data-voice-person]").forEach((el) => el.setAttribute("aria-pressed", String(el === b)));
+        draw();
+      } else if (b.dataset.vstep) {
+        pos += Number(b.dataset.vstep);
+        draw();
+        play2();
+      }
+    };
+    shelf.ontoggle = () => {
+      if (!shelf.open) stop();
+    };
+    d.addEventListener("click", (e) => {
+      if (!shelf.contains(e.target)) voice2?.pause();
+    }, true);
+    document.addEventListener("visibilitychange", pauseHidden);
+    function pauseHidden() {
+      if (document.hidden) voice2?.pause();
+    }
+    d.addEventListener("close", () => {
+      stop();
+      document.removeEventListener("visibilitychange", pauseHidden);
+    }, { once: true });
+    draw();
+  }
+  ;
   const actor = $("portrait"), portraitHost = actor.parentElement;
   const sound = new Audio();
   sound.preload = "auto";
@@ -5355,6 +5497,8 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
   let part = 0, chain = true;
   const trio = (i) => [i * 3, i * 3 + 1, i * 3 + 2];
   function sourceTag(i) {
+    if ([3, 5, 15, 24, 25, 27, 28, 32, 165, 166, 168].includes(i)) return "Live call/通话中";
+    if (lines[i].r === 7) return "Station announcement/车站广播";
     if (i >= 900) {
       if (lines[i].r === 14) return "On the record/电话访谈";
       if (lines[i].r === 9) return "Nora · Live/诺拉连线";
@@ -5388,7 +5532,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     return `<div class="turn ${right ? "other" : ""}">${image}<div class="messageBody">
   <button class="voiceNote" data-act="cue" data-j="${j}" aria-label="${j + 1}. ${p.name}${labels.map((label) => ", " + label.split("/")[0]).join("")}, play or pause">
   <span class="byline">${p.name}<small>${clip.duration.toFixed(1)}s</small></span>
-  ${labels.length ? '<span class="recorded">' + labels.map(dual).join(" · ") + "</span>" : ""}
+  ${labels.length ? '<span class="recorded">' + labels.map((v) => v === sourceTag(i) ? '<span class="sourceLabel">' + sourceIcon(i) + dual(v) + "</span>" : dual(v)).join(" ") + "</span>" : ""}
   <span class="audioLine"><span class="playGlyph">${playbackIcon("play")}</span><span class="bars">${clip.peaks.map((v) => '<i style="height:' + Math.max(3, v * 0.33) + 'px"></i>').join("")}</span></span></button>
   <div class="transcript" hidden>${duo(lines[i].en, lines[i].zh)}</div></div>${starLine(i)}</div>`;
   }
@@ -5525,7 +5669,9 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     }).join("");
   }
   function notes() {
-    modal("<h2>" + duo("Detective notes", "侦探笔记") + "</h2>" + roleEntry() + wallEntry() + libraryEntry() + board() + storageUI() + "<ol>" + (list() || duo("Find your first clue in the lobby.", "在大堂找出第一条线索。")) + "</ol>");
+    const groups = voiceIndex();
+    const d = modal("<h2>" + duo("Detective notes", "侦探笔记") + "</h2>" + voiceShelf(groups) + roleEntry() + wallEntry() + libraryEntry() + board() + storageUI() + "<ol>" + (list() || duo("Find your first clue in the lobby.", "在大堂找出第一条线索。")) + "</ol>");
+    bindVoices(d, groups);
   }
   $("enterGame").onclick = () => showView("home");
   document.addEventListener("click", (e) => {
