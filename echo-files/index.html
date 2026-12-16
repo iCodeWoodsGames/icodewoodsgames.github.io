@@ -1493,6 +1493,20 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
 #casefile .voicePlayback button:disabled{opacity:.35}
 .voiceDetail p{margin:0 0 14px}
 .bilingual #casefile .voiceShelf :is(summary,.voiceSource,small) .cn{display:inline!important;margin-left:5px}
+
+/* Keep the listening question and its replay together on narrow screens. */
+#casefile .retryCoach{display:grid;gap:9px;padding:12px;background:#10262e;border:1px solid #30515a;border-radius:9px}
+.retryPrompt{font-size:16px;line-height:1.45;color:#f5eedc}
+.retryPrompt .cn{margin-top:4px;color:#bed8da}
+.retryActions{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+#casefile .retryActions .retryLine{justify-self:stretch;min-height:44px;padding:4px;font-size:14px}
+#casefile .retryActions button.whyLine{padding:6px 9px;line-height:1.32;justify-content:center;flex-wrap:wrap;gap:3px;font-size:14px}
+#casefile .retryActions .whyLine>span:last-child{margin:0}
+.bilingual #casefile .retryActions .whyLine>span:last-child{display:none}
+@media(max-width:480px){
+ .bilingual #casefile .retryCoach .hearAnchor span.cn{display:block!important;margin:0}
+ .retryCoach .hearAnchor small{max-width:36%}
+}
 </style>
 <div id="studio"><header><div class="brand"><svg width="42" height="36" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 15v6m6-12v18m6-23v28m6-20v12m6-18v24m6-20v16m6-11v6"/></svg>ECHO FILES</div><button id="enterGame">Play →<span class="cn" lang="zh-CN">进入游戏</span></button><div class="actions"><button class="language" data-lang></button><span id="count"></span><input hidden id="source" type="file" accept=".json,application/json"><button id="importBtn">Import<span class="cn">导入</span></button><button id="exportBtn">Export ↓<span class="cn">导出</span></button></div></header>
 <main>
@@ -3505,12 +3519,10 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     const [, time, title, detail] = row;
     return '<div class="fileLine"><b>' + time + "　" + dual(title) + "</b><div>" + dual(detail) + "</div></div>";
   }
-  function anchorButton(i) {
-    const id = anchorId(i);
-    return '<button class="hearAnchor" data-act="anchor" aria-pressed="false"><b>▶</b><span>' + dual("Replay line/重听这句") + " · " + seq(id % 3 + 1) + "</span><small>" + who(id).name + "</small></button>";
+  function anchorButton(i, id = anchorId(i)) {
+    return '<button class="hearAnchor" data-act="anchor" data-turn="' + id % 3 + '" aria-pressed="false"><b>▶</b><span>' + duo("Replay line " + seq(id % 3 + 1), "重听第" + (id % 3 + 1) + "句") + "</span><small>" + sceneGuest(id).name + "</small></button>";
   }
-  function playAnchor() {
-    const n = anchorId(index) % 3;
+  function playAnchor(n) {
     if (n === part && !sound.paused) {
       sound.pause();
       return;
@@ -3521,7 +3533,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
   function paintAnchor() {
     const btn = root.querySelector(".hearAnchor");
     if (!btn) return;
-    const on = part === anchorId(index) % 3 && !sound.paused;
+    const on = part === Number(btn.dataset.turn) && !sound.paused;
     btn.setAttribute("aria-pressed", String(on));
     btn.querySelector("b").textContent = on ? "Ⅱ" : "▶";
   }
@@ -5167,18 +5179,19 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     return `<button class="whyLine" data-act="contrast" data-round-id="${i}" data-wrong="${k}">${duo("Why not " + abc[k] + "?", "为什么不选 " + abc[k] + "？")} <span>↗</span></button>`;
   }
   function explainChoice(i, k) {
-    const s = scenes[i], anchor = anchorId(i);
-    const sources = chapterSources[i]?.map((j) => i * 3 + j) || trio(i);
+    const s = scenes[i], { id: anchor, phrase: focus } = retryTarget(i, k);
+    const sources = trio(i).filter((id) => id === anchor || !chapterSources[i] || chapterSources[i].includes(id % 3));
     const d = modal(`<section class="desk contrast"><div class="goldline">CASE ${seq(Math.floor(i / 12) + 1)} · ${seq(i % 12 + 1)}</div>
  <h2>${s.q}</h2><div class="discard">×　${abc[k]}　${answerLabel(i, k)}</div>
  <p>${choiceReasons[i] ? dual(choiceReasons[i][k]) : s.hint}</p>
  <div class="tools"><button data-compare>▶ ${dual("Play in order/按顺序听")}</button><button data-rate aria-pressed="false">1.0×</button></div>
  ${sources.map((id) => {
-      const [phrase, title, tip] = earTip(id), en = lines[id].en;
+      const [soundCue, title, tip] = earTip(id), en = lines[id].en;
+      const phrase = id === anchor ? focus : soundCue;
       const pos = en.toLowerCase().indexOf(phrase.toLowerCase());
       const text = pos < 0 ? en : en.slice(0, pos) + "<mark>" + en.slice(pos, pos + phrase.length) + "</mark>" + en.slice(pos + phrase.length);
-      return `<article class="${id === anchor ? "decisive" : ""}"><button data-source-id="${id}">▶ ${seq(id % 3 + 1)} · ${who(id).name}</button>
-  <p>${duo(text, lines[id].zh)}</p><details><summary>${phrase} · ${dual(title)}</summary>${dual(tip)}</details></article>`;
+      return `<article class="${id === anchor ? "decisive" : ""}"><button data-source-id="${id}">▶ ${seq(id % 3 + 1)} · ${i === index ? sceneGuest(id).name : who(id).name}</button>
+  <p>${duo(text, lines[id].zh)}</p><details><summary>${soundCue} · ${dual(title)}</summary>${dual(tip)}</details></article>`;
     }).join("")}
  <details class="resolution"><summary>${dual("Check the answer/核对答案")}</summary><b>✓ ${abc[s.correct]}　${answerLabel(i, s.correct)}</b>${i < 12 ? "<p>" + s.note + "</p>" : ""}</details>
  <button class="primary" data-return>${dual(i === index && !answered ? "Try again/再答一次" : "Back/返回")}</button></section>`);
@@ -5210,7 +5223,96 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
         clear();
       } else play2(n, false);
     });
-    d.querySelector("[data-return]").onclick = () => d.close();
+    d.querySelector("[data-return]").onclick = () => {
+      d.close();
+      if (i === index && !answered && !root.querySelector("dialog[open]")) {
+        root.querySelector(".answers")?.scrollIntoView({ block: "nearest" });
+      }
+    };
+  }
+  const listeningTargets = [
+    ["black suitcase", "Which noun comes right after the color?/颜色后面紧跟着哪个名词？"],
+    ["Start with", "Which words tell you where to begin?/哪几个词在指示你从哪里开始？"],
+    ["All of it", "What does “it” refer to in the last three words?/最后三个词中的 it 指什么？"],
+    ["picked up his black suitcase", "What comes after the verb? That tells you which meaning fits./动词后面接了什么？用宾语判断动词的意思。"],
+    ["blue cord", "What was tied to the handle of the returned bag?/交还的箱子把手上系着什么？"],
+    ["a quarter past seven", "Emma corrects one word. Does it move the time forward or back?/Emma 纠正了一个词。时间该往后加还是往前减？"],
+    ["ended up booking", "Listen for the final decision after the earlier offers./前面是提议，听最后敲定的预订。"],
+    ["took the elevator", "Which verb describes how he traveled upstairs?/哪个动词描述了他上楼的方式？"],
+    ["Take two minutes off", "Do you add or subtract when you hear “take … off”?/听到 take … off，时间要加还是减？"],
+    ["right past the door", "Listen for movement after he takes out his phone./拿出手机后，他接着怎么走？"],
+    ["on the right", "Match the direction of his turn to the route./把他转弯的方向和路线对应起来。"],
+    ["actually see him board", "Which part still needs an eyewitness?/哪一步还缺目击证据？"],
+    ["Ben's voice", "Whose voice is it? Separate the speaker from the sender./区分说话人和发送人，听清是谁的声音。"],
+    ["seven forty", "Count from departure to the next hour, then add the remaining minutes./从发车算到下一个整点，再加剩下的分钟数。"],
+    ["instead of", "Which platform comes before the change word? Which comes after?/表示替换的短语前后各是哪个站台？"],
+    ["came down the stairs", "Follow the movement. Where did he come from?/跟着动作听，他从哪里下来？"],
+    ["blue canvas bag", "Listen past the color for the material and object./颜色之后，接着听材质和物品。"],
+    ["see her off", "Who is leaving, and who might stay behind?/谁要走，谁可能留下？"],
+    ["by the photo booth", "What landmark follows the word “by”?/by 后面接了哪个地标？"],
+    ["or it could be", "What second possibility does “or” introduce?/or 引出了哪一种可能？"],
+    ["yellow column", "Which object stays still between the two pictures?/两张照片里什么东西的位置不变？"],
+    ["relief fund's logo", "What does the symbol stand for?/这个图案代表什么？"],
+    ["across the street", "Where is the sign in relation to the station?/招牌在车站的哪一边？"],
+    ["followed the man", "Who comes directly after the verb?/动词后面直接提到了谁？"],
+    ["Six", "Catch the number just before the empty chair is mentioned./留意提到空椅子前的数字。"],
+    ["sponsor", "Which verb describes what Daniel does for the show?/哪个动词说明 Daniel 和节目的关系？"],
+    ["already halfway", "Whose coffee was half gone when the other person arrived?/另一个人到场时，谁的咖啡已经喝了一半？"],
+    ["run into him", "What happened that Daniel wanted to keep quiet?/Daniel 不想让人知道发生了什么？"],
+    ["another five hundred", "Does the second amount replace the first or add to it?/第二笔钱是替代第一笔，还是另加？"],
+    ["this envelope across the table", "What changed hands after Ben refused the money?/Ben 拒绝收钱后递出了什么？"],
+    ["only gave me a copy", "Contrast what he asked for with what he received./分清他要的和拿到的东西。"],
+    ["Barely two seconds", "Compare the length of the clip with the full interview./对比片段和完整采访的时长。"],
+    ["pickup slip", "Which item did Ben leave at the counter?/Ben 在柜台留下了什么？"],
+    ["haven't signed", "Which step is still unfinished?/哪一步还没有完成？"],
+    ["side alley", "Listen for the route after you go outside./听清出门之后怎么走。"],
+    ["Lucy Chen. Seven thirty-one", "Pair the name with the time immediately after it./把人名和紧随其后的时间配对。"],
+    ["as soon as I hang up", "What stops at the exact moment the call ends?/电话挂断的瞬间，什么停了？"],
+    ["She's safe", "Which new fact changes what Lucy can share?/什么新消息让 Lucy 可以继续说了？"],
+    ["seven twenty-eight", "Which time belongs to the private message?/哪个时间对应私信？"],
+    ["I'm leaving", "What plan do the opening words seem to announce?/开头听起来像在宣布什么计划？"],
+    ["tell them", "Which words introduce what someone else should say?/哪几个词引出要别人转述的话？"],
+    ["asked me to", "Whose request was Lucy following?/Lucy 是应谁的要求这样做的？"],
+    ["never actually saw", "Separate what Lucy saw from what she inferred./分清 Lucy 亲眼看到的和推断的。"],
+    ["beside the headphones", "Which object is the phone next to?/手机旁边是什么物品？"],
+    ["Four minutes before eight", "Which side of the hour does “before” put you on?/before 表示在整点之前还是之后？"],
+    ["restore the original interview", "Which action does the written permission cover?/书面许可具体允许做什么？"],
+    ["four oh seven at half past eight", "Listen for the room number, then the meeting time./先听房间号，再听见面时间。"],
+    ["the beginning", "Which part of the recording comes first in the comparison?/要先对照录音的哪个部分？"],
+    ["eight minutes before", "Work backward from the broadcast time by the stated interval./听清间隔，从播出时间往前推。"],
+    ["R, two, one, eight", "Keep the letter and digits in the order you hear them./按听到的顺序记下字母和数字。"],
+    ["Length alone", "What can the length of a recording actually prove?/仅凭录音时长能证明什么？"],
+    ["I saw", "Does the speaker sound like an eyewitness in this cut?/只听这个剪辑，说话人像是目击者吗？"],
+    ["People keep saying", "Who is making the claim in the opening words?/开头是谁在提出这个说法？"],
+    ["verb just before", "Which earlier action does “didn’t” refer back to?/didn’t 指代前面的哪个动作？"],
+    ["don't have the bank records", "Which evidence is still missing?/还缺哪一项证据？"],
+    ["finish the sentence", "What does Nora want the witness to be able to do?/Nora 希望证人能做什么？"],
+    ["keep my location private", "What limit comes after the permission?/同意之后又附加了什么限制？"],
+    ["actually denied", "Which claim can the correction safely make?/更正声明可以确认哪件事？"],
+    ["followed by", "Which item comes before the sequencing phrase?/表示顺序的短语前面是哪一项？"],
+    ["in the lining", "Where is the matching ribbon tied?/相同的丝带系在哪里？"]
+  ];
+  const retryOverrides = {
+    "0:2": [2, "a black suitcase", "Is the elevator a landmark or the object in the photo?/电梯是位置参照，还是照片里的物件？"],
+    "1:0": [0, "Leave the bag where it is", "Does James ask you to move the bag or leave it alone?/James 让你动箱子，还是让它留在原地？"],
+    "1:2": [2, "I'll check", "Who takes the camera assignment? Listen for the pronoun./谁负责查监控？留意代词。"],
+    "1:3": [2, "Stay inside", "Emma suggests going outside. How does James respond?/Emma 提议出去。James 怎么回应？"],
+    "2:0": [2, "belongs to another guest", "Who owns the envelope?/信封属于谁？"],
+    "4:0": [2, "signature isn't Ben's", "Whose signature can you rule out?/听签名那句，能排除谁？"],
+    "6:0": [0, "fully booked", "Was there a vacancy on the requested day?/最初想订的那天还有空房吗？"],
+    "6:2": [1, "turned it down", "Did he accept the offer or refuse it?/他接受了提议，还是拒绝了？"],
+    "7:3": [1, "No", "How does the reply to the taxi question begin?/关于出租车的提问，回答的第一个词是什么？"],
+    "8:2": [0, "runs two minutes fast", "Is the displayed time ahead or behind?/监控上的钟偏快还是偏慢？"],
+    "9:1": [2, "when I knocked", "Who is “I” in the last sentence?/最后一句里的 I 是谁？"],
+    "10:0": [2, "turns right", "Which way did he actually turn?/他实际往哪边转了？"],
+    "13:1": [2, "five past eight", "Is that the current time or the elapsed time?/这里说的是当前时刻还是经过的时长？"],
+    "14:2": [2, "airport only", "Which destination does “only” limit this train to?/only 限定了这班车的目的地，听清是哪儿。"]
+  };
+  function retryTarget(i, k) {
+    const override = retryOverrides[i + ":" + k];
+    const id = override ? 3 * i + override[0] : anchorId(i);
+    const [phrase, prompt] = listeningTargets[i] || [lines[id].word, ""];
+    return { id, phrase: override?.[1] || phrase, hint: prompt ? dual(override?.[2] || prompt) : scenes[i].hint };
   }
   ;
   function openGame() {
@@ -5625,7 +5727,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     chime(ok, ok && !replaying && !focused.length && milestonesByLead.has(index));
     const response = $("response");
     const name = s.answers ? s.answers[answer] : duo(objects[answer][0], objects[answer][1]);
-    const title = ok ? replaying ? dual("Correct/答对了") : duo("Correct", "答对了") : duo("Not quite · Try again", "答错了，再试一次");
+    const title = ok ? replaying ? dual("Correct/答对了") : duo("Correct", "答对了") : duo("Try again", "再试一次");
     const header = `<div class="verdict ${ok ? "win" : "loss"}"><strong>${ok ? "✓" : "×"}</strong><div><b>${title}</b><div>${abc[answer]} · ${name}</div></div></div>`;
     root.querySelectorAll('[data-answer="' + answer + '"],[data-option="' + answer + '"]').forEach((btn) => {
       btn.classList.add(ok ? "hit" : "miss");
@@ -5636,7 +5738,12 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
       if (!replaying && index >= marks.length) (_a = stats[index] ?? (stats[index] = {})).firstWrong ?? (_a.firstWrong = answer + 1);
       feedback = true;
       recordEvent(index, "miss");
-      response.innerHTML = header + "<div>" + s.hint + "</div>" + listenLink(index, answer) + anchorButton(index) + '<button class="retryLine" data-act="replay">' + duo("↺ Listen again", "再听一遍") + "</button>";
+      const target = retryTarget(index, answer);
+      response.innerHTML = header + `<section class="retryCoach">
+   <div class="retryPrompt">${target.hint}</div>
+   ${anchorButton(index, target.id)}
+   <div class="retryActions">${listenLink(index, answer)}<button class="retryLine" data-act="replay">${duo("Replay all", "重听全部")}</button></div>
+  </section>`;
     } else {
       answered = true;
       if (trio(index).includes(stationMessage)) {
@@ -5987,7 +6094,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
         explainChoice(+btn.dataset.roundId, +btn.dataset.wrong);
         break;
       case "anchor":
-        playAnchor();
+        playAnchor(Number(btn.dataset.turn));
         break;
       case "evidence":
         evidenceRoom();
