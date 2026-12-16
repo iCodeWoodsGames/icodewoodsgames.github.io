@@ -660,7 +660,7 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
  #casefile .brief>h2{font-size:19px}
 }
 #casefile .rainControl{font-size:12px;color:#acd1d8;min-height:32px;padding:4px}
-#casefile .cover .rainControl{margin-left:auto}
+#casefile .casebar .rainControl{margin-left:auto;min-height:44px;white-space:nowrap}
 #casefile .rainControl+.language{margin-left:8px}
 #casefile .rainControl[aria-pressed=true]{color:#ffd184}
 #casefile .chatHead{flex-wrap:wrap;gap:3px 8px}
@@ -837,7 +837,7 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
 }
 
 /* Chapter navigation and case resumption */
-#casefile .edition91 .titleblock{padding-block:12px;max-width:470px}
+#casefile .edition91 .titleblock{padding-block:12px;max-width:470px;container-type:inline-size}
 #casefile .edition91 .wordmark{font-size:min(6.5vw,10svh,86px);line-height:.98;white-space:nowrap;margin:0 0 6px}
 .edition91 .wordmark span{margin-left:.13em}
 #casefile .edition91 .cnmark{font-size:17px;letter-spacing:.24em;color:#e4ded1}
@@ -1025,22 +1025,17 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
 #casefile .sceneMixer{position:absolute;inset:auto 0 0;padding:26px 6% 10px;color:#fff2d9;background:linear-gradient(transparent,#041219e8 32%,#041219f7);font-size:15px}
 .sceneMixer>div,.sceneMixer label{display:flex;gap:12px;align-items:center;justify-content:space-between}
 .sceneMixer>div>span{font:600 20px Georgia,serif}
-#casefile .sceneMixer .rainControl{background:#0b2028bd;border:1px solid #547278;border-radius:5px;min-height:42px;padding:5px 10px}
-#casefile .sceneMixer .rainControl[aria-pressed=true]{border-color:#dda859}
 .sceneMixer label{font-size:13px;color:#c0d6d4}
 .sceneMixer input[type=range]{flex:1;min-width:0;max-width:100%;width:0;height:42px;accent-color:#ffc175;cursor:pointer}
 .sceneMixer output{font:13px monospace;min-width:4ch;text-align:right;color:#ffce91}
-.bilingual #casefile .sceneMixer label .cn{display:inline!important;margin-left:5px}
+.bilingual #casefile .sceneMixer .cn{display:inline!important;margin:0 0 0 7px;font-size:13px}
+#casefile .genre .cn{margin:0 0 0 10px}
 @media(max-width:900px){
  #casefile .sceneMixer{padding:16px 4% 1px}
- #casefile .sceneMixer .rainControl{min-height:40px;padding:4px 8px}
- .sceneMixer>div>span{font-size:16px}
+ .sceneMixer>div>span{font-size:16px;line-height:24px}
  .sceneMixer input[type=range]{height:34px}
  .sceneMixer>div,.sceneMixer label{gap:7px}
- #casefile .chatHead .rainControl{padding-inline:1px}
 }
-#casefile .sceneMixer:has([aria-pressed=false]) label{display:none}
-#casefile .sceneMixer:has([aria-pressed=false]){padding-bottom:10px}
 
 /* Place both portraits over a single continuous case illustration. */
 #casefile .witness :is(#portrait,#filePhoto,.counterpart){background:transparent;border:0}
@@ -1405,6 +1400,21 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
  #casefile .chatHead button{padding:4px 5px;min-height:44px}
  #casefile .chatHead{gap:4px}
  #casefile .chatHead .goldline{letter-spacing:0;font-size:11px}
+}
+
+#casefile .edition91 .wordmark{font-size:min(15cqw,10svh,78px);letter-spacing:-.045em}
+#casefile .edition91 .switcher{margin-block:14px}
+.chapterLabel{display:flex;align-items:center;gap:10px;margin:0 0 5px;color:var(--gold);font:600 12px/1.35 monospace;letter-spacing:2px;text-transform:uppercase}
+.chapterLabel::before{content:"";width:24px;height:1px;background:currentColor}
+.bilingual #casefile .chapterLabel .cn{margin:0;letter-spacing:0;font-size:12px}
+#casefile .casebar .rainControl+.language{margin-left:4px}
+@media(max-width:600px){
+ #casefile .casebar:has(.rainControl){padding-inline:10px;gap:5px}
+ #casefile .casebar .rainControl+.language{margin:0;padding-inline:7px}
+ #casefile .casebar .rainControl{padding-inline:3px}
+ #casefile .casebar .rainControl .cn{line-height:1.15}
+ #casefile .edition91 .wordmark{font-size:min(14vw,68px)}
+ #casefile .edition91 .switcher{margin-block:10px}
 }
 </style>
 <div id="studio"><header><div class="brand"><svg width="42" height="36" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 15v6m6-12v18m6-23v28m6-20v12m6-18v24m6-20v16m6-11v6"/></svg>ECHO FILES</div><button id="enterGame">Play →<span class="cn" lang="zh-CN">进入游戏</span></button><div class="actions"><button class="language" data-lang></button><span id="count"></span><input hidden id="source" type="file" accept=".json,application/json"><button id="importBtn">Import<span class="cn">导入</span></button><button id="exportBtn">Export ↓<span class="cn">导出</span></button></div></header>
@@ -3736,9 +3746,10 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     syncShot();
   }
   ;
-  let ambienceOn = false, bedLevel = 60, bedTrack = null, bedPending = "", bedRequest = 0, recoverTimer;
+  let ambienceOn = true, bedLevel = 60, bedTrack = null, bedPending = "", bedRequest = 0, recoverTimer;
   const bedCache = /* @__PURE__ */ new Map(), fadingBeds = /* @__PURE__ */ new Set();
   try {
+    ambienceOn = localStorage.getItem("echo.music.enabled") !== "off";
     const n = Number(localStorage.getItem("echo.ambience.level"));
     if (Number.isInteger(n) && n >= 1 && n <= 100) bedLevel = n;
   } catch {
@@ -3750,7 +3761,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     return dual(ambienceOn ? "Music · On/音乐开" : "Music · Off/音乐关");
   }
   function sceneMixer() {
-    return '<div class="sceneMixer"><div><span>' + dual("Last Light/最后一束光") + "</span>" + ambienceButton() + "</div><label><span>" + dual("Volume/音量") + '</span><input aria-label="Music volume" type="range" min="0" max="100" value="' + (ambienceOn ? bedLevel : 0) + '"><output>' + (ambienceOn ? bedLevel : 0) + "%</output></label></div>";
+    return '<div class="sceneMixer"><div><span>' + dual("Last Light/最后一束光") + "</span></div><label><span>" + dual("Volume/音量") + '</span><input aria-label="Music volume" type="range" min="0" max="100" value="' + (ambienceOn ? bedLevel : 0) + '"><output>' + (ambienceOn ? bedLevel : 0) + "%</output></label></div>";
   }
   function showMix(failed2 = false) {
     const button = root.querySelector(".rainControl");
@@ -3763,7 +3774,11 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
       root.querySelector(".sceneMixer output").textContent = slider.value + "%";
     }
   }
-  function enableBed(on) {
+  function enableBed(on, remember = true) {
+    if (remember) try {
+      localStorage.setItem("echo.music.enabled", on ? "on" : "off");
+    } catch {
+    }
     try {
       if (on) {
         context ?? (context = new AudioContext());
@@ -3838,7 +3853,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     return bedCache.get(name);
   }
   function quietScene() {
-    return document.hidden || root.hidden || !!root.querySelector("dialog[open]") || !root.querySelector(".cover,.arrival,.investigate");
+    return document.hidden || root.hidden || !!root.querySelector("dialog[open]") || !root.querySelector(".cover,.arrival,.investigate,.workbench,.recap");
   }
   function bedGain(duck) {
     if (!bedTrack) return;
@@ -3848,6 +3863,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     gain.linearRampToValueAtTime(level, now + (duck ? 0.035 : 0.36));
   }
   function updateBed() {
+    if (!context) return;
     if (!ambienceOn || quietScene()) {
       silenceBed(quietScene());
       return;
@@ -3883,6 +3899,10 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     });
   }
   function initAmbience() {
+    root.addEventListener("click", (e) => {
+      if (!ambienceOn || e.target.closest('[data-act="rain"]')) return;
+      if (!context || context.state !== "running") enableBed(true, false);
+    }, true);
     root.addEventListener("input", (e) => {
       if (!e.target.matches(".sceneMixer input")) return;
       const n = +e.target.value;
@@ -5203,6 +5223,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
  <div class="cnmark cn">回 声 档 案</div>
  <div class="switcher"><button data-act="chapters">${dual("Chapters ▾/章节目录")}</button>
  <div class="books">${volumes.map((t, n) => `<button data-act="book" data-id="${n}" aria-pressed="${book === n}" title="${t.split("/")[0]}" aria-label="${seq(n + 1)} ${t.split("/")[0]}${locked(n) ? ", locked" : ""}">${seq(n + 1)}${locked(n) ? '<i class="tinyLock"></i>' : ""}</button>`).join("")}</div></div>
+ <div class="chapterLabel">${duo("Chapter " + seq(book + 1), "第 " + seq(book + 1) + " 章")}</div>
  <h1>${dual(volumes[book])}</h1>
  <p>${book === 5 ? dual("Two witnesses. One last chance to set the record straight./两位证人，最后一次还原真相的机会。") : book === 4 ? dual("A witness, two signatures and a call Emma never made./一名证人，两处签名，一通艾玛从没打过的电话。") : book === 3 ? dual("London kept both tracks. Why does only one appear under the interview title?/伦敦保留了两条声道。为什么访谈名下只有一条？") : book === 2 ? dual("A stamp says “Approved.” Who used it?/文件上盖着“已批准”。谁盖的章？") : book ? dual("Two calls, four minutes apart. What was torn from Emma’s note?/两通电话，相隔四分钟。Emma 的纸条被撕去了什么？") : duo("A suitcase stands by the elevator.<br>Its owner has vanished.", "雨夜，一只行李箱留在电梯前。箱主却不见了。")}</p>
  <div class="trail"><div>${activity}</div><small>${leads} / 60 ${dual("leads/线索")}</small></div>
@@ -5216,7 +5237,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     return duo("Notes · " + Math.min(12, Math.max(0, marks.length - startOf())), "侦探笔记");
   }
   function topbar() {
-    return '<div class="casebar"><button data-act="home">' + duo("‹ Home", "首页") + "</button><span>" + seq(current + 1) + " · " + dual(chapter()[3]) + "</span>" + languageButton() + '<button data-act="notes">' + count() + "</button></div>";
+    return '<div class="casebar"><button data-act="home">' + duo("‹ Home", "首页") + "</button><span>" + seq(current + 1) + " · " + dual(chapter()[3]) + "</span>" + ambienceButton() + languageButton() + '<button data-act="notes">' + count() + "</button></div>";
   }
   const abc = "ABCD";
   let context, answerBus;
@@ -5329,7 +5350,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
  ${answers ? stage : '<div class="mapStage">' + stage + map() + "</div>"}
  <div class="brief" tabindex="0">
  <div class="leadMeter" aria-hidden="true">${evidenceMeter()}</div>
- <div class="chatHead">${leadNavigation()}<div class="goldline">${focused.length ? "★ " + (focused.indexOf(index) + 1) + " / " + focused.length : "LEAD　" + seq(index % 12 + 1) + " / 12"}</div>${ambienceButton()}</div>
+ <div class="chatHead">${leadNavigation()}<div class="goldline">${focused.length ? "★ " + (focused.indexOf(index) + 1) + " / " + focused.length : "LEAD　" + seq(index % 12 + 1) + " / 12"}</div></div>
  ${sceneBeat(index)}${mobileTransport()}<div class="pickNotice" role="status"></div><button class="resumeAudio" data-act="resumeLine" hidden></button><div class="cues">${trio(index).map(bubble).join("")}</div>
  <div class="tools listenKeys"><button data-act="replay">${duo("Play all", "连播")}</button><button data-act="backTwo" aria-label="Back two seconds">${playbackIcon("back")}</button><button data-act="slow" id="rate" aria-pressed="false">1.0×</button><button data-act="captions" aria-pressed="false">${duo("Subs", "字幕")}</button>${modeButton()}</div>
  <button id="reveal" data-act="reveal" hidden><span id="heardCount">0 / 3</span>　${dual("Reveal question/提前揭题")}</button>
