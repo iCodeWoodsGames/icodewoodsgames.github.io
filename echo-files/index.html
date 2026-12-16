@@ -1394,6 +1394,10 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
 #casefile .speakerSettings legend{padding:0 0 8px}
 #casefile .speakerSettings button{min-height:44px;padding:7px}
 #casefile .speakerSettings [aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#233638}
+
+#casefile .brief .sceneBeat{margin:8px 0 10px;padding:1px 0 1px 11px;border-left:2px solid #d3a463;color:#e7e1d1;font:italic 15px/1.38 Georgia,serif}
+#casefile .sceneBeat .cn{font:normal 13px/1.5 system-ui,sans-serif;color:#b4caca}
+#casefile .earOnly .sceneBeat{display:none}
 </style>
 <div id="studio"><header><div class="brand"><svg width="42" height="36" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 15v6m6-12v18m6-23v28m6-20v12m6-18v24m6-20v16m6-11v6"/></svg>ECHO FILES</div><button id="enterGame">Play →<span class="cn" lang="zh-CN">进入游戏</span></button><div class="actions"><button class="language" data-lang></button><span id="count"></span><input hidden id="source" type="file" accept=".json,application/json"><button id="importBtn">Import<span class="cn">导入</span></button><button id="exportBtn">Export ↓<span class="cn">导出</span></button></div></header>
 <main>
@@ -2174,11 +2178,11 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     return duo(en, cn);
   }
   const chapters = [
-    ["lobby", "20:00", "The Missing Suitcase/消失的行李箱", "Grand Hotel/格兰特酒店", "You’re a detective. Emma Bennett is your partner. Ben Hall hired you both to check an old interview before tonight’s broadcast. It’s 8 PM. You’re at the hotel, but Ben hasn’t shown up./你是一名侦探，Emma Bennett 是你的搭档。Ben Hall 委托你们在今晚播出前核查一段旧采访。到了约定的晚上八点，你们在酒店等着，Ben 却没来。", "Two bags, one entry/两只箱子，一条登记", "Another guest claimed the bag with the blue cord. Ben left his suitcase behind and took the walkway. Emma asks Daniel Scott, the sponsor named on the program, if he has seen Ben./另一位旅客领走蓝绳箱。本留下行李走向连廊。Emma 联系了节目单上的赞助人 Daniel Scott，问他是否见过本。"],
-    ["station", "20:05", "The Last Train/最后一班地铁", "Harbor Point line/港湾支线", "Daniel sends a voice message. With the line closed for repairs, the attendant lets you replay the final departure announcements. Did Ben board?/Daniel 转来一段语音。支线停运检修，工作人员让你重听最后的发车广播。本上车了吗？", "A face in the glass/玻璃上的脸", "The blue bag left on the train. Ben stayed on the platform. Lucy’s photos put him on the street across from the station. Why does his message say otherwise?/蓝包随车远去，本却留在站台。Lucy 拍到他走向车站对街。留言里为何另有说法？"],
-    ["cafe", "20:10", "The Man at Table Six/六号桌的陌生人", "Crescent Café/新月咖啡馆", "A man in gray is still at the café. Find out what changed hands and where the original recording went./灰西装男人还在咖啡馆。弄清他和本交换了什么，找到录音原件的去向。", "A copy for sale?/交易的是副本吗？", "Daniel tried to buy the master. He got a short copy instead. The studio upstairs signed for the reel. Daniel shows you the sender of Ben’s message. Lucy looks away./Daniel 求购母带，却只得到短版副本。楼上录音室已签收母带。Daniel 亮出消息来源，Lucy 移开了目光。"],
-    ["studio", "20:16", "The Missing Seconds/消失的几秒", "Sound studio/录音室", "Behind the café, the stairs lead to a closed door. Call Ben and ask Lucy for the uncut message. Listen for who is telling whom to say what./咖啡馆后门的楼梯通向一扇紧闭的门。拨通本的电话，向 Lucy 索取完整留言，听清谁让谁说什么。", "Found behind the glass/隔音玻璃后的人", "Ben is safe. Lucy cropped his message to protect Nora. Ben wants you to test the same trick on the broadcast that cost Nora her reputation./本平安无事。Lucy 为保护诺拉截短了留言。本想请你核查让诺拉名誉受损的那次广播里有没有同样的剪辑。"],
-    ["room", "20:30", "Room 407/407 号房间", "Grand Hotel · 407/格兰特酒店 · 407", "The reel, the broadcast copy and the archive log are on the table. Before airtime, decide what the station can honestly tell its listeners./母带、播出副本和档案记录都在桌上。赶在播出前决定电台能向听众证实什么。", "Let her finish/让她说完", "The station airs the correction. The witness denied being there. The clip can no longer be used against Nora. The missing funds are still unaccounted for./电台播出了更正。证人否认在场，旧片段不能再用来指控诺拉。资金下落仍然不明。"]
+    ["lobby", "20:00", "The Missing Suitcase/消失的行李箱", "Grand Hotel/格兰特酒店", "You’re a detective. Emma Bennett is your partner. Ben Hall, a sound archivist, hired you both to check an old interview before tonight’s broadcast. It’s eight. You’re at the hotel. Where’s Ben?/你是一名侦探，Emma Bennett 是你的搭档。录音档案员 Ben Hall 委托你们在今晚播出前核查一段旧采访。约好的八点到了，你们已经在酒店，Ben 却没来。", "Two bags, one entry/两只箱子，一条登记", "Another guest claimed the bag with the blue cord. Ben left his suitcase behind and took the walkway. Emma asks Daniel Scott, the sponsor named on the program, if he has seen Ben./另一位旅客领走蓝绳箱。本留下行李走向连廊。Emma 联系了节目单上的赞助人 Daniel Scott，问他是否见过本。"],
+    ["station", "20:05", "The Last Train/最后一班地铁", "Harbor Point line/港湾支线", "The hotel walkway leads to the station. As you arrive, Daniel Scott replies to Emma’s text with a voice message. The line is closed for repairs. Did Ben catch the last train?/沿着酒店连廊来到车站，Daniel Scott 给 Emma 回了一条语音。支线已停运检修。Ben 赶上末班车了吗？", "A face in the glass/玻璃上的脸", "The blue bag left on the train. Ben stayed on the platform. Lucy’s photos put him on the street across from the station. Why does his message say otherwise?/蓝包随车远去，本却留在站台。Lucy 拍到他走向车站对街。留言里为何另有说法？"],
+    ["cafe", "20:10", "The Man at Table Six/六号桌的陌生人", "Crescent Café/新月咖啡馆", "Lucy leads you across the street to the café. She followed a man in gray here after he trailed Ben. Now she points through the window. He’s still inside./Lucy 带你们穿过马路来到咖啡馆。她看到一个灰西装男人跟着 Ben，就一路跟到了这里。她朝窗里一指，那人还在。", "A copy for sale?/交易的是副本吗？", "Daniel tried to buy the master. He got a short copy instead. The studio upstairs signed for the reel. Daniel shows you the sender of Ben’s message. Lucy looks away./Daniel 求购母带，却只得到短版副本。楼上录音室已签收母带。Daniel 亮出消息来源，Lucy 移开了目光。"],
+    ["studio", "20:16", "The Missing Seconds/消失的几秒", "Sound studio/录音室", "The studio upstairs signed for Ben’s tape. On the way up, Emma asks Lucy why she sent Daniel that message. Lucy stops at a closed door./楼上的录音室签收了 Ben 的母带。上楼时，Emma 问 Lucy 为什么把那条语音发给 Daniel。Lucy 在一扇紧闭的门前停了下来。", "Found behind the glass/隔音玻璃后的人", "Ben is safe. Lucy cropped his message to protect Nora. Ben wants you to test the same trick on the broadcast that cost Nora her reputation./本平安无事。Lucy 为保护诺拉截短了留言。本想请你核查让诺拉名誉受损的那次广播里有没有同样的剪辑。"],
+    ["room", "20:30", "Room 407/407 号房间", "Grand Hotel · 407/格兰特酒店 · 407", "In Ben’s hotel room, James joins you and Emma. Three years ago, a broadcast ruined Nora Reed’s reputation. Tonight the station plans to air it again. What can you prove before it does?/你和 Emma 回到酒店，在 Ben 的房间和 James 会合。三年前，一次广播让 Nora Reed 名誉扫地。今晚电台准备重播。播出前，你们能证实什么？", "Let her finish/让她说完", "The station airs the correction. The witness denied being there. The clip can no longer be used against Nora. The missing funds are still unaccounted for./电台播出了更正。证人否认在场，旧片段不能再用来指控诺拉。资金下落仍然不明。"]
   ];
   const maps = [
     objects,
@@ -2193,6 +2197,22 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     { name: "Witness E", key: "archive", symbol: "E", label: "Archive tape/档案录音" },
     { name: "Nora Reed", key: "call", symbol: "☎", label: "Phone call/来电" }
   ];
+  const sceneBeats = {
+    1: "Worried about Ben, Emma calls Captain James Walker. They’ve solved cases together./Emma 担心 Ben 出事，便打给 James Walker 警长。两人以前一起破过案。",
+    2: "Olivia White, the hotel manager, recognizes Ben’s name. She’s been expecting you./酒店经理 Olivia White 一听到 Ben 的名字就点了点头。她一直在等你们。",
+    8: "James calls back from the hotel security office./James 从酒店监控室打来电话。",
+    15: "A cab pulls up. Emma shows the driver, Mike Torres, a photo of Ben./一辆出租车停下来。Emma 把 Ben 的照片拿给司机 Mike Torres 看。",
+    18: "A young reporter waves you over, camera in hand. She was here when the train left./一名年轻记者拿着相机向你们招手。列车驶离时，她就在现场。",
+    25: "The man in gray introduces himself. You’ve seen his name on Emma’s phone./灰西装男人报出了自己的名字。你在 Emma 的手机上见过这个名字。",
+    37: "Lucy checks her phone. A text has just come in./Lucy 低头看手机，刚收到一条短信。",
+    43: "The booth door opens. At last, you’re face to face with Ben./录音间的门开了。今晚，你们终于见到了 Ben 本人。",
+    51: "Ben cues up the old broadcast. The witness is known only as E./Ben 调出当年的广播。录音里的证人只有一个代号 E。",
+    55: "A call comes through. The woman at the center of the story wants to speak to you./电话接通了。事件的当事人想亲自和你们谈谈。"
+  };
+  function sceneBeat(lead) {
+    const beat = sceneBeats[lead];
+    return beat ? '<p class="sceneBeat">' + dual(beat) + "</p>" : "";
+  }
   const volumes = ["The Missing Guest/消失的旅客", "Midnight Call/午夜来电", "Office Secrets/办公室的秘密", "Across Borders/跨越国境", "The Perfect Lie/完美谎言", "The Last Witness/最后的证人"];
   ;
   ;
@@ -3616,11 +3636,11 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     producer: "Radio producer/电台制作人"
   };
   function speakerRole(n) {
-    const person = who(n);
+    const person = sceneGuest(n);
     return speakerRoles[person.key] || person.label || "";
   }
   function stageLabel(n) {
-    const person = who(n);
+    const person = sceneGuest(n);
     if (sourceTag(n)) return sourceTag(n);
     if (person.key === "archive") return "Identity withheld/身份保密";
     if (person.key === "call" && n >= 648 && n < 720) return "Booth tape/控制间录音";
@@ -3631,11 +3651,11 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     return pairedView && !!performanceCues[n]?.includes(r);
   }
   function signalPortrait(n) {
-    const guest = who(n);
+    const guest = sceneGuest(n);
     return '<div class="signalFace" aria-hidden="true"><span>' + guest.symbol + "</span><div>" + Array.from({ length: 35 }, (_, k) => '<i style="height:' + Math.max(4, clipFor(n).peaks[k] * 0.65) + 'px"></i>').join("") + "</div></div>";
   }
   function panelName(n, main) {
-    const guest = who(n), tag = stageLabel(n);
+    const guest = sceneGuest(n), tag = stageLabel(n);
     const glyph = main ? '<span class="liveBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' : "";
     return '<div class="shotName">' + (tag ? "<small>" + dual(tag) + "</small>" : "") + "<b>" + glyph + guest.name + "</b></div>";
   }
@@ -3655,7 +3675,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     const frame = root.querySelector(".witness");
     if (!frame) return;
     const [side, other] = stagePair(i), dualShot = pairedView && other !== null;
-    const r = lines[i].r, guest = who(i), onTape = r >= 6;
+    const r = lines[i].r, guest = sceneGuest(i), onTape = r >= 6;
     const active = $("actor"), file = $("filePhoto");
     active.hidden = onTape;
     file.hidden = !onTape;
@@ -3676,7 +3696,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     placePortrait(main.querySelector("img"), guest.key + (reactsAt(i, r) ? "-reaction" : ""));
     main.insertAdjacentHTML("beforeend", panelName(i, true));
     if (dualShot) {
-      const partner = who(other), reacts = reactsAt(i, lines[other].r);
+      const partner = sceneGuest(other), reacts = reactsAt(i, lines[other].r);
       const threshold = reacts && reactionBeats[i];
       const pose = reacts && !threshold ? "-reaction" : "";
       const img = partner.symbol ? signalPortrait(other) : '<img src="' + media("art/" + partner.key + pose + ".png") + '" alt="">';
@@ -4233,7 +4253,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     const btn = dock.querySelector(".playLine");
     paintPlayback(btn, !sound.paused, sound.ended);
     btn.setAttribute("aria-label", sound.paused ? "Play current line" : "Pause");
-    const speaker = who(index * 3 + part).name;
+    const speaker = sceneGuest(index * 3 + part).name;
     const name = dock.querySelector("b");
     name.textContent = speaker;
     name.title = speaker;
@@ -5210,6 +5230,9 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     save();
   }
   const who = (i) => cast[lines[i].r] || castExtra[lines[i].r - 6];
+  const stationMessage = 37;
+  const unknownVoice = { name: "Voice message", key: "unknown", symbol: "?", label: "Unknown speaker/说话人待确认" };
+  const sceneGuest = (i) => i === stationMessage && !answered ? unknownVoice : who(i);
   const clipFor = (i) => lines[i].clips[chosen[who(i).key]] || Object.values(lines[i].clips)[0];
   function practice(i) {
     if (!ready) return;
@@ -5371,7 +5394,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
   function bubble(i, j) {
     const first = trio(index).find((n) => lines[n].r === lines[i].r) === i;
     const labels = [first ? speakerRole(i) : "", sourceTag(i)].filter((v, k, a) => v && a.indexOf(v) === k);
-    const p = who(i), clip = clipFor(i), right = stagePair(i)[0] === 1;
+    const p = sceneGuest(i), clip = clipFor(i), right = stagePair(i)[0] === 1;
     const image = p.symbol ? '<span class="caller">' + p.symbol + "</span>" : '<img src="' + media("art/" + p.key + ".png") + '" alt="">';
     return `<div class="turn ${right ? "other" : ""}">${image}<div class="messageBody">
   <button class="voiceNote" data-act="cue" data-j="${j}" aria-label="${j + 1}. ${p.name}${labels.map((label) => ", " + label.split("/")[0]).join("")}, play or pause">
@@ -5410,7 +5433,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
  <div class="brief" tabindex="0">
  <div class="leadMeter" aria-hidden="true">${evidenceMeter()}</div>
  <div class="chatHead"><div class="goldline">${focused.length ? "★ " + (focused.indexOf(index) + 1) + " / " + focused.length : "LEAD　" + seq(index % 12 + 1) + " / 12"}</div>${ambienceButton()}<button data-act="effects" aria-pressed="${effects}">${effectLabel()}</button></div>
- ${mobileTransport()}<div class="pickNotice" role="status"></div><button class="resumeAudio" data-act="resumeLine" hidden></button><div class="cues">${trio(index).map(bubble).join("")}</div>
+ ${sceneBeat(index)}${mobileTransport()}<div class="pickNotice" role="status"></div><button class="resumeAudio" data-act="resumeLine" hidden></button><div class="cues">${trio(index).map(bubble).join("")}</div>
  <div class="tools listenKeys"><button data-act="replay">${duo("Play all", "连播")}</button><button data-act="backTwo" aria-label="Back two seconds">${playbackIcon("back")}</button><button data-act="slow" id="rate" aria-pressed="false">1.0×</button><button data-act="captions" aria-pressed="false">${duo("Subs", "字幕")}</button>${modeButton()}</div>
  <button id="reveal" data-act="reveal" hidden><span id="heardCount">0 / 3</span>　${dual("Reveal question/提前揭题")}</button>
  <div id="prompt">${answers ? duo("Listen, then choose one answer.", "听对话，选择一个答案。") : duo("Listen, then choose ONE letter on the scene or below.", "听完对话，从场景或下方选项中选一个字母。")}</div>
@@ -5474,6 +5497,16 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
       response.innerHTML = header + "<div>" + s.hint + "</div>" + listenLink(index, answer) + anchorButton(index) + '<button class="retryLine" data-act="replay">' + duo("↺ Listen again", "再听一遍") + "</button>";
     } else {
       answered = true;
+      if (trio(index).includes(stationMessage)) {
+        const j = stationMessage % 3;
+        const turn = root.querySelector('[data-j="' + j + '"]').closest(".turn");
+        turn.outerHTML = bubble(stationMessage, j);
+        const message = root.querySelector('[data-j="' + j + '"]');
+        message.setAttribute("aria-pressed", String(part === j));
+        message.parentElement.querySelector(".transcript").hidden = !caption;
+        drawShot(index * 3 + part);
+        update();
+      }
       if (!replaying) marks[index] = !feedback;
       save();
       root.querySelectorAll("[data-act=pick]").forEach((b) => b.disabled = true);
