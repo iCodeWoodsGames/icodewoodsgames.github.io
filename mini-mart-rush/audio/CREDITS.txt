@@ -1,0 +1,11 @@
+Mini Mart Rush sound and music (#296, #303): every web build plays these recorded clips.
+All files are CC0 1.0 (public domain): https://creativecommons.org/publicdomain/zero/1.0/
+
+music.mp3   "Furniture Shop" (furniture_shop_loop.ogg) by skylethefrench, https://opengameart.org/content/furniture-shop
+SFX         Kenney "Interface Sounds" (www.kenney.nl), https://opengameart.org/content/interface-sounds
+              pickup=pluck_001 deliver=drop_002 tick=tick_001 unlock=maximize_006 wake=select_002 vip=confirmation_003
+              trash=drop_004 bonk=bong_001 clean=scratch_002 claim=confirmation_002 angry=error_006 chime=glass_001
+              bell=glass_005 fanfare=confirmation_004 down=minimize_003
+            Kenney "RPG Sounds" (www.kenney.nl), https://opengameart.org/content/rpg-sound-pack
+              checkout=handleCoins2 cash=handleCoins
+Converted from OGG to MP3 (SFX mono 64 kbps, music stereo 80 kbps) with ffmpeg.
