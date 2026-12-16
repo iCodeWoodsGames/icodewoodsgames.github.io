@@ -803,8 +803,8 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
 /* Listening controls */
 #casefile .noteStrip{display:flex;align-items:stretch;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
 #casefile .noteStrip button{margin:0;min-height:40px;padding:6px 12px;font-size:14px;border-radius:7px}
-#casefile #playDispatch{flex:1 1 auto;text-align:left;color:#ffe0a7;background:linear-gradient(90deg,#275357 var(--listened,0%),#112c34 var(--listened,0%));border-color:#397077}
-#playDispatch b{display:inline-grid;place-items:center;background:#ffcf83;color:#11242d;border-radius:50%;height:25px;width:25px;margin-right:9px;font-size:12px}
+#casefile #playDispatch{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;color:#ffe0a7;background:linear-gradient(90deg,#275357 var(--listened,0%),#112c34 var(--listened,0%));border-color:#397077}
+#playDispatch b{display:inline-grid;place-items:center;background:#ffcf83;color:#11242d;border-radius:50%;height:25px;width:25px;flex:none;font-size:12px}
 #casefile .dispatchText{line-height:1.5;color:#e4eeeb;font-size:15px}
 #casefile .dispatchText summary{cursor:pointer;color:#a8cccd;padding:5px 0;font-size:14px}
 #casefile .paceBtn{color:var(--gold)}
@@ -828,7 +828,6 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
 #casefile .listenKeys button:disabled{opacity:.55}
 #casefile .noteStrip{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin:10px 0 0}
 #casefile .noteStrip button{font-size:14px;line-height:1.25;padding:5px 7px}
-#casefile #playDispatch b{float:left;margin:4px 8px 0 0}
 .bilingual #casefile .mission .noteStrip button .cn{display:block!important;margin:0}
 .bilingual #casefile .dispatchText summary .cn{display:inline!important;margin-left:8px}
 #casefile .brief #prompt{margin-top:5px}
@@ -991,9 +990,6 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
 .signalFace>span{font:600 clamp(35px,6vw,94px) Georgia;color:#eedab7}
 .signalFace>div{display:flex;align-items:center;justify-content:center;gap:2px;width:80%;max-height:35px;overflow:hidden}
 .signalFace i{background:#84c2bd;width:3px;min-height:2px}
-#casefile .witness .viewSwitch{position:absolute;z-index:3;left:50%;transform:translateX(-50%);top:12px;color:#c4dad8;border:1px solid #657a80;background:#08181de8;width:44px;height:44px;border-radius:7px;display:grid;place-items:center;padding:0}
-#casefile .witness .viewSwitch[aria-pressed=true]{color:#ffcb86;border-color:#ba9457}
-.viewSwitch svg{width:23px}
 .liveBars{display:inline-flex;align-items:center;gap:2px;height:20px;flex:none}
 .liveBars i{height:3px;width:3px;background:#f7be75;border-radius:2px}
 .talking .liveBars i{height:10px}
@@ -1010,7 +1006,6 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
  #casefile .witness .shotName{padding:24px 7px 7px}
  #casefile .witness .shotName b,#casefile .counterpart .shotName b{font-size:clamp(13px,3.5vw,18px);gap:5px}
  .shotName small{font-size:11px;margin-bottom:2px}
- #casefile .witness .viewSwitch{top:4px}
  #casefile .witness .tapeTag{font-size:9px;top:4px;left:4px;padding:4px;letter-spacing:0}
  .liveBars i{width:2px}
  .signalFace{padding-bottom:30px!important}
@@ -1192,7 +1187,6 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
 }
 @media(max-width:900px){
  #casefile .pocket{top:env(safe-area-inset-top)}
- #casefile .witness .viewSwitch{width:44px;height:44px;min-width:44px;top:5px}
  #casefile .brief .listenKeys{grid-template-columns:1fr .9fr .85fr .85fr 1.29fr}
 }
 @media(max-height:520px) and (min-width:620px){
@@ -1390,6 +1384,16 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
  #casefile .brief .listenKeys{grid-template-columns:1fr .85fr .9fr 1.32fr}
  #casefile .playingLine b{font:600 14px Georgia,serif}
 }
+
+#casefile .transportIcon{display:block;width:18px;height:18px;flex:none;margin:auto;pointer-events:none}
+#casefile .playGlyph{flex:none}
+#casefile .transportIcon.replay{width:21px;height:21px}
+#casefile .playLine .transportIcon{width:23px;height:23px}
+#casefile .transportIcon.back{width:26px;height:26px}
+#casefile .speakerSettings{border:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#casefile .speakerSettings legend{padding:0 0 8px}
+#casefile .speakerSettings button{min-height:44px;padding:7px}
+#casefile .speakerSettings [aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#233638}
 </style>
 <div id="studio"><header><div class="brand"><svg width="42" height="36" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 15v6m6-12v18m6-23v28m6-20v12m6-18v24m6-20v16m6-11v6"/></svg>ECHO FILES</div><button id="enterGame">Play →<span class="cn" lang="zh-CN">进入游戏</span></button><div class="actions"><button class="language" data-lang></button><span id="count"></span><input hidden id="source" type="file" accept=".json,application/json"><button id="importBtn">Import<span class="cn">导入</span></button><button id="exportBtn">Export ↓<span class="cn">导出</span></button></div></header>
 <main>
@@ -2170,7 +2174,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     return duo(en, cn);
   }
   const chapters = [
-    ["lobby", "20:00", "The Missing Suitcase/消失的行李箱", "Grand Hotel/格兰特酒店", "Ben hired you and your partner, Detective Emma Bennett, to check an old interview before tonight’s broadcast. It’s 8 PM. You’re at the hotel, but Ben hasn’t shown up./Ben 委托你和你的搭档 Emma Bennett 侦探在今晚播出前核查一段旧采访。到了约定的晚上八点，你们在酒店等着，Ben 却没来。", "Two bags, one entry/两只箱子，一条登记", "Another guest claimed the bag with the blue cord. Ben left his suitcase behind and took the walkway. Emma asks Daniel Scott, the sponsor named on the program, if he has seen Ben./另一位旅客领走蓝绳箱。本留下行李走向连廊。Emma 联系了节目单上的赞助人 Daniel Scott，问他是否见过本。"],
+    ["lobby", "20:00", "The Missing Suitcase/消失的行李箱", "Grand Hotel/格兰特酒店", "You’re a detective. Emma Bennett is your partner. Ben Hall hired you both to check an old interview before tonight’s broadcast. It’s 8 PM. You’re at the hotel, but Ben hasn’t shown up./你是一名侦探，Emma Bennett 是你的搭档。Ben Hall 委托你们在今晚播出前核查一段旧采访。到了约定的晚上八点，你们在酒店等着，Ben 却没来。", "Two bags, one entry/两只箱子，一条登记", "Another guest claimed the bag with the blue cord. Ben left his suitcase behind and took the walkway. Emma asks Daniel Scott, the sponsor named on the program, if he has seen Ben./另一位旅客领走蓝绳箱。本留下行李走向连廊。Emma 联系了节目单上的赞助人 Daniel Scott，问他是否见过本。"],
     ["station", "20:05", "The Last Train/最后一班地铁", "Harbor Point line/港湾支线", "Daniel sends a voice message. With the line closed for repairs, the attendant lets you replay the final departure announcements. Did Ben board?/Daniel 转来一段语音。支线停运检修，工作人员让你重听最后的发车广播。本上车了吗？", "A face in the glass/玻璃上的脸", "The blue bag left on the train. Ben stayed on the platform. Lucy’s photos put him on the street across from the station. Why does his message say otherwise?/蓝包随车远去，本却留在站台。Lucy 拍到他走向车站对街。留言里为何另有说法？"],
     ["cafe", "20:10", "The Man at Table Six/六号桌的陌生人", "Crescent Café/新月咖啡馆", "A man in gray is still at the café. Find out what changed hands and where the original recording went./灰西装男人还在咖啡馆。弄清他和本交换了什么，找到录音原件的去向。", "A copy for sale?/交易的是副本吗？", "Daniel tried to buy the master. He got a short copy instead. The studio upstairs signed for the reel. Daniel shows you the sender of Ben’s message. Lucy looks away./Daniel 求购母带，却只得到短版副本。楼上录音室已签收母带。Daniel 亮出消息来源，Lucy 移开了目光。"],
     ["studio", "20:16", "The Missing Seconds/消失的几秒", "Sound studio/录音室", "Behind the café, the stairs lead to a closed door. Call Ben and ask Lucy for the uncut message. Listen for who is telling whom to say what./咖啡馆后门的楼梯通向一扇紧闭的门。拨通本的电话，向 Lucy 索取完整留言，听清谁让谁说什么。", "Found behind the glass/隔音玻璃后的人", "Ben is safe. Lucy cropped his message to protect Nora. Ben wants you to test the same trick on the broadcast that cost Nora her reputation./本平安无事。Lucy 为保护诺拉截短了留言。本想请你核查让诺拉名誉受损的那次广播里有没有同样的剪辑。"],
@@ -3114,6 +3118,17 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     });
   }
   ;
+  function playbackIcon(kind) {
+    const arrow = '<path fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" d="M3.5 3.5V9h5.6M4 9a8.6 8.6 0 1 1-.2 5.5"/>';
+    const shape = kind === "play" ? '<path d="M6.5 3.5 20 12 6.5 20.5Z"/>' : kind === "pause" ? '<path d="M5 4h5v16H5zm9 0h5v16h-5z"/>' : kind === "back" ? arrow + '<path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M10 10.7c0-3.1 5-3.1 4.3.1-.3 1.3-3.6 3.4-4.5 5h4.8"/>' : arrow;
+    return '<svg class="transportIcon ' + kind + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">' + shape + "</svg>";
+  }
+  function paintPlayback(node, playing, ended) {
+    const state = playing ? "pause" : ended ? "replay" : "play";
+    if (node.dataset.icon === state) return;
+    node.innerHTML = playbackIcon(state);
+    node.dataset.icon = state;
+  }
   let pace = "standard", gapTimer, heardParts, covered = false, briefingPlaying = false;
   const paceNames = { guided: "Guided/渐进", standard: "Standard/标准", blind: "Blind/盲听" };
   try {
@@ -3135,7 +3150,8 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     const resumeAudio = !sound.paused || !!gapTimer;
     const queued = !!gapTimer;
     let changed = false;
-    const d = modal("<h2>" + dual("Listening mode/听力模式") + "</h2><p>" + dual("Remembered on this device./在本机记住选择。") + "</p>" + Object.keys(tips).map((k) => '<button class="paceOption" aria-pressed="' + (pace === k) + '" data-mode="' + k + '"><b>' + dual(paceNames[k]) + "</b><small>" + tips[k] + "</small></button>").join(""));
+    const viewSettings = !sceneOpen || stagePair(index * 3 + part)[1] !== null ? '<fieldset class="speakerSettings"><legend>' + dual("Speaker view/对话画面") + '</legend><button data-speakers="both" aria-pressed="' + pairedView + '">' + dual("Both speakers/双人同屏") + '</button><button data-speakers="solo" aria-pressed="' + !pairedView + '">' + dual("Active speaker/仅发言者") + "</button></fieldset>" : "";
+    const d = modal("<h2>" + dual("Listening mode/听力模式") + "</h2><p>" + dual("Remembered on this device./在本机记住选择。") + "</p>" + Object.keys(tips).map((k) => '<button class="paceOption" aria-pressed="' + (pace === k) + '" data-mode="' + k + '"><b>' + dual(paceNames[k]) + "</b><small>" + tips[k] + "</small></button>").join("") + viewSettings);
     d.addEventListener("close", () => {
       if (!changed && resumeAudio && !document.hidden) {
         if (queued) cue(part + 1, true);
@@ -3143,6 +3159,12 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
       }
     }, { once: true });
     d.onclick = (e) => {
+      const view = e.target.closest("[data-speakers]");
+      if (view) {
+        if (view.dataset.speakers === "both" !== pairedView) switchShot();
+        d.close();
+        return;
+      }
       const next = e.target.closest("[data-mode]")?.dataset.mode;
       if (!next) return;
       d.close();
@@ -3230,12 +3252,12 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     if (!btn) return;
     const playing = !sound.paused;
     btn.setAttribute("aria-pressed", String(playing));
-    btn.querySelector("b").textContent = playing ? "Ⅱ" : sound.ended ? "↺" : "▶";
+    paintPlayback(btn.querySelector("b"), playing, sound.ended);
     btn.style.setProperty("--listened", (100 * sound.currentTime / sound.duration || 0) + "%");
   }
   function dispatchCard() {
     const note = introNotes[current];
-    return '<div class="noteStrip"><button id="playDispatch" data-act="dispatch" aria-pressed="false"><b>▶</b>' + dual(current === 0 ? "Emma’s hint (optional)/Emma 的提示（选听）" : "Emma’s note/Emma 的语音") + "</button>" + modeButton() + '</div><details class="dispatchText"><summary>' + dual("Transcript/查看原文") + "</summary>" + duo(note.en, note.zh) + "</details>";
+    return '<div class="noteStrip"><button id="playDispatch" data-act="dispatch" aria-pressed="false"><b>' + playbackIcon("play") + "</b><span>" + dual("Emma’s note/Emma 的语音") + "</span></button>" + modeButton() + '</div><details class="dispatchText"><summary>' + dual("Transcript/查看原文") + "</summary>" + duo(note.en, note.zh) + "</details>";
   }
   ;
   function rehearsal() {
@@ -3581,13 +3603,29 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     }
     return [side, slots[1 - side]];
   }
+  const speakerRoles = {
+    emma: "Your partner/你的搭档",
+    james: "Police captain/警长",
+    olivia: "Hotel manager/酒店经理",
+    mike: "Taxi driver/出租车司机",
+    lucy: "Trainee reporter/实习记者",
+    adrian: "Businessman/商人",
+    ben: "Your client/委托人",
+    archive: "Identity withheld/身份保密",
+    call: "Interviewee/受访者",
+    producer: "Radio producer/电台制作人"
+  };
+  function speakerRole(n) {
+    const person = who(n);
+    return speakerRoles[person.key] || person.label || "";
+  }
   function stageLabel(n) {
     const person = who(n);
     if (sourceTag(n)) return sourceTag(n);
     if (person.key === "archive") return "Identity withheld/身份保密";
     if (person.key === "call" && n >= 648 && n < 720) return "Booth tape/控制间录音";
     if (person.key === "ben" && n < 129) return "Recorded message/预录留言";
-    return person.label || "";
+    return speakerRole(n);
   }
   function reactsAt(n, r) {
     return pairedView && !!performanceCues[n]?.includes(r);
@@ -3622,7 +3660,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     active.hidden = onTape;
     file.hidden = !onTape;
     const main = onTape ? file : active;
-    frame.querySelectorAll(".counterpart,.shotName,.viewSwitch").forEach((el) => el.remove());
+    frame.querySelectorAll(".counterpart,.shotName").forEach((el) => el.remove());
     frame.classList.toggle("pairedShot", dualShot);
     frame.classList.toggle("rightVoice", dualShot && side === 1);
     frame.classList.toggle("pastTape", sourceTag(i).startsWith("Archive"));
@@ -3654,9 +3692,6 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
         listeningFace = { image, key: who(other).key, threshold: reactionBeats[i], normal: image.src, alternate, shown: false, preload };
       }
     }
-    if (other !== null) {
-      frame.insertAdjacentHTML("beforeend", '<button class="viewSwitch" data-act="viewSwitch" aria-pressed="' + pairedView + '" title="' + (pairedView ? "Show one speaker" : "Show both speakers") + '"  aria-label="Show both speakers"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="M12 1v16"/><path d="M4 13q2.5-5 5 0M15 13q2.5-5 5 0"/><circle cx="6.5" cy="6" r="1.5"/><circle cx="17.5" cy="6" r="1.5"/></svg></button>');
-    }
     if (sourceTag(i).startsWith("Archive")) main.querySelector(".shotName").insertAdjacentHTML("afterbegin", '<span class="tapeTag">' + dual("THREE YEARS AGO/三年前") + "</span>");
   }
   function syncShot() {
@@ -3671,7 +3706,6 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     }
     drawShot(index * 3 + part);
     syncShot();
-    root.querySelector(".viewSwitch")?.focus({ preventScroll: true });
   }
   ;
   const roomBeds = {
@@ -4187,8 +4221,8 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
   ;
   function mobileTransport() {
     return `<div class="pocket" role="group" aria-label="Dialogue controls">
- <button data-act="toggleLine" class="playLine">▶</button>
- <button data-act="pocketBack" aria-label="Replay last two seconds">↶ 2s</button>
+ <button data-act="toggleLine" class="playLine">${playbackIcon("play")}</button>
+ <button data-act="pocketBack" aria-label="Replay last two seconds">${playbackIcon("back")}</button>
  <div class="playingLine"><b></b><progress aria-label="Line playback" value="0" max="1"></progress></div>
  ${[1, 2, 3].map((n) => `<button data-act="jumpLine" data-line="${n - 1}" aria-label="Play line ${n}">${seq(n)}</button>`).join("")}
  </div>`;
@@ -4197,7 +4231,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     const dock = root.querySelector(".pocket");
     if (!dock) return;
     const btn = dock.querySelector(".playLine");
-    btn.textContent = sound.paused ? sound.ended ? "↺" : "▶" : "Ⅱ";
+    paintPlayback(btn, !sound.paused, sound.ended);
     btn.setAttribute("aria-label", sound.paused ? "Play current line" : "Pause");
     const speaker = who(index * 3 + part).name;
     const name = dock.querySelector("b");
@@ -5335,13 +5369,15 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     return "";
   }
   function bubble(i, j) {
+    const first = trio(index).find((n) => lines[n].r === lines[i].r) === i;
+    const labels = [first ? speakerRole(i) : "", sourceTag(i)].filter((v, k, a) => v && a.indexOf(v) === k);
     const p = who(i), clip = clipFor(i), right = stagePair(i)[0] === 1;
     const image = p.symbol ? '<span class="caller">' + p.symbol + "</span>" : '<img src="' + media("art/" + p.key + ".png") + '" alt="">';
     return `<div class="turn ${right ? "other" : ""}">${image}<div class="messageBody">
-  <button class="voiceNote" data-act="cue" data-j="${j}" aria-label="${j + 1}. ${p.name}, play or pause">
+  <button class="voiceNote" data-act="cue" data-j="${j}" aria-label="${j + 1}. ${p.name}${labels.map((label) => ", " + label.split("/")[0]).join("")}, play or pause">
   <span class="byline">${p.name}<small>${clip.duration.toFixed(1)}s</small></span>
-  ${sourceTag(i) ? '<span class="recorded">' + dual(sourceTag(i)) + "</span>" : ""}
-  <span class="audioLine"><span class="playGlyph">▶</span><span class="bars">${clip.peaks.map((v) => '<i style="height:' + Math.max(3, v * 0.33) + 'px"></i>').join("")}</span></span></button>
+  ${labels.length ? '<span class="recorded">' + labels.map(dual).join(" · ") + "</span>" : ""}
+  <span class="audioLine"><span class="playGlyph">${playbackIcon("play")}</span><span class="bars">${clip.peaks.map((v) => '<i style="height:' + Math.max(3, v * 0.33) + 'px"></i>').join("")}</span></span></button>
   <div class="transcript" hidden>${duo(lines[i].en, lines[i].zh)}</div></div>${starLine(i)}</div>`;
   }
   function cue(j, all) {
@@ -5352,7 +5388,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     drawShot(i);
     root.querySelectorAll("[data-act=cue]").forEach((b, n) => {
       b.setAttribute("aria-pressed", String(j === n));
-      b.querySelector(".playGlyph").textContent = "▶";
+      paintPlayback(b.querySelector(".playGlyph"), false, false);
       b.querySelectorAll("i").forEach((bar) => bar.classList.remove("past"));
     });
     sound.src = media(clip.file);
@@ -5375,7 +5411,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
  <div class="leadMeter" aria-hidden="true">${evidenceMeter()}</div>
  <div class="chatHead"><div class="goldline">${focused.length ? "★ " + (focused.indexOf(index) + 1) + " / " + focused.length : "LEAD　" + seq(index % 12 + 1) + " / 12"}</div>${ambienceButton()}<button data-act="effects" aria-pressed="${effects}">${effectLabel()}</button></div>
  ${mobileTransport()}<div class="pickNotice" role="status"></div><button class="resumeAudio" data-act="resumeLine" hidden></button><div class="cues">${trio(index).map(bubble).join("")}</div>
- <div class="tools listenKeys"><button data-act="replay">${duo("Play all", "连播")}</button><button data-act="backTwo" aria-label="Back two seconds">${dual("↶ 2s/回退")}</button><button data-act="slow" id="rate" aria-pressed="false">1.0×</button><button data-act="captions" aria-pressed="false">${duo("Subs", "字幕")}</button>${modeButton()}</div>
+ <div class="tools listenKeys"><button data-act="replay">${duo("Play all", "连播")}</button><button data-act="backTwo" aria-label="Back two seconds">${playbackIcon("back")}</button><button data-act="slow" id="rate" aria-pressed="false">1.0×</button><button data-act="captions" aria-pressed="false">${duo("Subs", "字幕")}</button>${modeButton()}</div>
  <button id="reveal" data-act="reveal" hidden><span id="heardCount">0 / 3</span>　${dual("Reveal question/提前揭题")}</button>
  <div id="prompt">${answers ? duo("Listen, then choose one answer.", "听对话，选择一个答案。") : duo("Listen, then choose ONE letter on the scene or below.", "听完对话，从场景或下方选项中选一个字母。")}</div>
  <h2>${q}</h2><div class="answers ${answers ? "" : "four"}">${choices2.map((a, i) => '<button data-act="pick" data-option="' + i + '"><b>' + abc[i] + "</b><span>" + a + "</span></button>").join("")}</div>
@@ -5396,7 +5432,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     paintAnchor();
     const current2 = root.querySelector(".voiceNote[aria-pressed=true]");
     if (!current2) return;
-    current2.querySelector(".playGlyph").textContent = sound.paused ? sound.ended ? "↺" : "▶" : "Ⅱ";
+    paintPlayback(current2.querySelector(".playGlyph"), !sound.paused, sound.ended);
     current2.querySelectorAll(".bars i").forEach((bar, i) => bar.classList.toggle("past", i / 64 < sound.currentTime / sound.duration));
   }
   sound.onplay = sound.onpause = sound.ontimeupdate = update;
@@ -5565,9 +5601,6 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
           localStorage.setItem("echo.sfx", effects ? "on" : "off");
         } catch {
         }
-        break;
-      case "viewSwitch":
-        switchShot();
         break;
       case "resumeLine":
         resumeLine();
