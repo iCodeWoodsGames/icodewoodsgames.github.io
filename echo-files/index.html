@@ -1507,6 +1507,28 @@ footer #status,footer #status .cn{white-space:normal;overflow-wrap:anywhere;min-
  .bilingual #casefile .retryCoach .hearAnchor span.cn{display:block!important;margin:0}
  .retryCoach .hearAnchor small{max-width:36%}
 }
+
+/* The notebook follows the player from briefing to deduction. */
+.detectiveMark{width:18px;height:18px;flex:none;vertical-align:middle;color:#ffcc82}
+.partnership,.partnership>div,#prompt,.myReply b{display:flex;align-items:center;gap:8px}
+.partnership{margin:14px 0;border-block:1px solid #54737a88;padding-block:12px;gap:12px}
+.partnership>div{flex:1;min-width:0;line-height:1.25}
+.partnership :is(img,svg){width:38px;height:38px;border:1px solid #809ca1;border-radius:50%;flex:none;object-fit:cover}
+.partnership svg{background:#362d22;border-color:#c99c59;padding:8px;box-sizing:border-box}
+.partnership b{display:block;font:700 17px Georgia,serif;color:#ffe1ab}
+.partnership small{display:block;letter-spacing:0;color:#b8d4d5;font:13px/1.35 system-ui}
+.bilingual #casefile :is(.partnership,.myReply) b .cn{display:inline!important;margin-left:5px}
+#prompt{line-height:1.4}
+.myReply{margin:6px 0 10px 12px;padding:8px 11px;background:#18383c;border-right:2px solid #8dcaba;line-height:1.45;color:#e3f5ee}
+.myReply b{font:600 13px system-ui;gap:4px;margin-bottom:3px;color:#a7e7d7}
+.myReply .detectiveMark{height:15px;width:15px}
+@media(max-width:380px){
+ .partnership,.partnership>div{gap:5px}
+ .partnership :is(img,svg){width:30px;height:30px}
+ .partnership svg{padding:6px}
+ #casefile .partnership small{font-size:12px;letter-spacing:0}
+ .partnership{align-items:flex-start}
+}
 </style>
 <div id="studio"><header><div class="brand"><svg width="42" height="36" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 15v6m6-12v18m6-23v28m6-20v12m6-18v24m6-20v16m6-11v6"/></svg>ECHO FILES</div><button id="enterGame">Play →<span class="cn" lang="zh-CN">进入游戏</span></button><div class="actions"><button class="language" data-lang></button><span id="count"></span><input hidden id="source" type="file" accept=".json,application/json"><button id="importBtn">Import<span class="cn">导入</span></button><button id="exportBtn">Export ↓<span class="cn">导出</span></button></div></header>
 <main>
@@ -2265,18 +2287,18 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     ["Taxi", "出租车", 14, 59, "0% 60%"]
   ];
   const hotelQuestions = [
-    ["What matches Ben’s photo?|什么物件与本的照片吻合？", null, 0, "A black suitcase with a red double knot. Ben missed our eight o’clock meeting.|黑箱系红带双结。本八点失约。", "Listen for the color and the knot.|留意颜色和绳结。"],
-    ["Where should you start?|你应该先查哪里？", null, 1, "James will check the cameras. We’ll question the hotel manager.|James 查监控，我们询问酒店经理。", "Separate your job from James’s.|分清你和 James 的任务。"],
+    ["What matches Ben’s photo?|什么物件与本的照片吻合？", null, 0, "I found the suitcase in Ben’s photo. The red ribbon has the same double knot.|我找到了 Ben 照片里的黑箱子。红丝带打的双结也对得上。", "Listen for the color and the knot.|留意颜色和绳结。"],
+    ["Where should you start?|你应该先查哪里？", null, 1, "I’ll take Emma to the front desk. James can check the cameras.|我带 Emma 去前台，监控交给 James 查。", "Separate your job from James’s.|分清你和 James 的任务。"],
     ["It’s 8 PM. What can you collect?|现在是晚上八点。能领走什么？", ["The envelope|信封", "Both items|两样都拿", "The entire red folder|整份红色文件夹"], 2, "Ben left the red folder for us in case he didn’t return.|本没回来，按约定我们拿到了红色文件夹。", "Listen for “if” and “by”. Who owns the envelope?|留意 if 和 by，信封是谁的？"],
-    ["What does the log say happened at 7:30?|登记簿记录七点半发生了什么？", ["A bag was collected|有人领走箱子", "Ben called|本打来电话", "A guest checked in|客人入住"], 0, "The log says a black bag was collected, yet Ben’s bag is still here.|登记显示有人领走黑箱，可本的箱子还在。", "What does “picked up” mean here?|这里 picked up 是什么意思？"],
+    ["What does the log say happened at 7:30?|登记簿记录七点半发生了什么？", ["A bag was collected|有人领走箱子", "Ben called|本打来电话", "A guest checked in|客人入住"], 0, "I can still see Ben’s bag. Whose bag did they hand over at 7:30?|我还看得见 Ben 的箱子。七点半交出去的又是谁的？", "What does “picked up” mean here?|这里 picked up 是什么意思？"],
     ["Which detail resolves the contradiction?|哪条细节解释了矛盾？", ["Ben signed twice|本签了两次", "The claimed bag had a blue cord|领走的箱子系着蓝绳", "The ribbon was removed|红丝带被拆了"], 1, "Two bags shared one entry. Someone else collected the blue one. Ben’s red ribbon is still tied.|两箱共用一条记录。别人领走了蓝绳箱，本的红带还在。", "Compare the handle on the slip with Ben’s photo.|对照领取单和照片上的把手。"],
     ["When did Ben call Emma?|本几点打给 Emma？", ["6:45 PM", "7:45 PM", "7:15 PM"], 2, "7:15 PM · The call came fifteen minutes before pickup.|19:15 来电，比领箱早十五分钟。", "“Past” adds minutes. “To” counts down.|past 往后加，to 往前减。"],
     ["Which reservation did he accept?|他接受了哪份预订？", ["Tuesday · 407|周二", "Thursday · 407|周四", "Wednesday · 408|周三"], 1, "Thursday · Room 407. A booking alone doesn’t put him in the room.|周四 407。预订不代表进过房间。", "“Turned it down” means he declined.|turned it down 表示拒绝。"],
     ["How did Ben leave the lobby?|本怎样离开大堂？", null, 2, "Olivia saw Ben take the elevator to the fourth floor.|Olivia 看见本乘电梯上了四楼。", "He passed the stairs. What lit up?|他走过楼梯。什么亮了？"],
-    ["What time did Ben reach the fourth floor?|本实际几点到达四楼？", ["7:21 PM", "7:23 PM", "7:25 PM"], 0, "7:21 PM · The camera was two minutes fast.|19:21 到达，监控快了两分钟。", "A fast clock shows a later time.|快钟显示的时间偏晚。"],
+    ["What time did Ben reach the fourth floor?|本实际几点到达四楼？", ["7:21 PM", "7:23 PM", "7:25 PM"], 0, "I’ll put 7:21 in my report. The camera was two minutes fast.|我在报告里记下 19:21。监控快了两分钟。", "A fast clock shows a later time.|快钟显示的时间偏晚。"],
     ["What did the camera actually show?|监控实际拍到了什么？", ["He unlocked 407|他打开了 407", "He knocked twice|他敲了两次门", "He walked past 407|他走过了 407"], 2, "A phone, not a key. No card was used at 407.|手里是手机。407 没有刷卡记录。", "Who knocked? Listen to Olivia again.|敲门的是谁？重听 Olivia 的话。"],
     ["Where does the last confirmed turn lead?|最后确认的转弯通往哪里？", ["Garage|停车场", "Station walkway|车站连廊", "Lobby|大堂"], 1, "The right turn leads to the station. It matches the stamp on Ben’s photo.|右转通往车站，与照片背面的钢印吻合。", "Match Olivia’s directions to James’s last sighting.|把 Olivia 的指路和 James 看到的动作对应起来。"],
-    ["Which report can you defend?|哪份报告有证据支持？", ["7:15 call → 7:21 fourth floor → station walkway|来电 → 四楼 → 车站连廊", "6:45 call → 7:23 fourth floor → room 407|来电 → 四楼 → 407", "7:15 call → 7:21 fourth floor → boarded a train|来电 → 四楼 → 已上车"], 0, "Ben left the lobby, not the suitcase. We can trace him to the walkway, no further.|本离开时没带箱子。证据只能追到连廊。", "Do we have proof that he boarded?|有证据证明他上车了吗？"]
+    ["Which report can you defend?|哪份报告有证据支持？", ["7:15 call → 7:21 fourth floor → station walkway|来电 → 四楼 → 车站连廊", "6:45 call → 7:23 fourth floor → room 407|来电 → 四楼 → 407", "7:15 call → 7:21 fourth floor → boarded a train|来电 → 四楼 → 已上车"], 0, "I can place Ben on the walkway. I can’t put him on that train. Time to check the station.|我能确认 Ben 去了连廊。还没有证据说明他上了车。我得去车站查查。", "Do we have proof that he boarded?|有证据证明他上车了吗？"]
   ];
   const scenes = hotelQuestions.map(([q, a, correct, n, h]) => {
     const d = (t) => dual(t.replace("|", "/"));
@@ -2287,7 +2309,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     return duo(en, cn);
   }
   const chapters = [
-    ["lobby", "20:00", "The Missing Suitcase/消失的行李箱", "Grand Hotel/格兰特酒店", "You’re a detective. Emma Bennett is your partner. Ben Hall, a sound archivist, hired you both to check an old interview before tonight’s broadcast. It’s eight. You’re at the hotel. Where’s Ben?/你是一名侦探，Emma Bennett 是你的搭档。录音档案员 Ben Hall 委托你们在今晚播出前核查一段旧采访。约好的八点到了，你们已经在酒店，Ben 却没来。", "Two bags, one entry/两只箱子，一条登记", "Another guest claimed the bag with the blue cord. Ben left his suitcase behind and took the walkway. Emma asks Daniel Scott, the sponsor named on the program, if he has seen Ben./另一位旅客领走蓝绳箱。本留下行李走向连廊。Emma 联系了节目单上的赞助人 Daniel Scott，问他是否见过本。"],
+    ["lobby", "20:00", "The Missing Suitcase/消失的行李箱", "Grand Hotel/格兰特酒店", "Your client, Ben Hall, was due here at eight with an old interview tape. He’s missing. Emma looks at you. “Where do we start, Detective?”/委托人 Ben Hall 约好八点带旧采访录音来酒店，却没露面。Emma 望向你。“侦探，我们从哪儿查起？”", "Two bags, one entry/两只箱子，一条登记", "Another guest claimed the bag with the blue cord. Ben left his suitcase behind and took the walkway. Emma asks Daniel Scott, the sponsor named on the program, if he has seen Ben./另一位旅客领走蓝绳箱。本留下行李走向连廊。Emma 联系了节目单上的赞助人 Daniel Scott，问他是否见过本。"],
     ["station", "20:05", "The Last Train/最后一班地铁", "Harbor Point line/港湾支线", "The hotel walkway leads to the station. As you arrive, Daniel Scott replies to Emma’s text with a voice message. The line is closed for repairs. Did Ben catch the last train?/沿着酒店连廊来到车站，Daniel Scott 给 Emma 回了一条语音。支线已停运检修。Ben 赶上末班车了吗？", "A face in the glass/玻璃上的脸", "The blue bag left on the train. Ben stayed on the platform. Lucy’s photos put him on the street across from the station. Why does his message say otherwise?/蓝包随车远去，本却留在站台。Lucy 拍到他走向车站对街。留言里为何另有说法？"],
     ["cafe", "20:10", "The Man at Table Six/六号桌的陌生人", "Crescent Café/新月咖啡馆", "Lucy leads you across the street to the café. She followed a man in gray here after he trailed Ben. Now she points through the window. He’s still inside./Lucy 带你们穿过马路来到咖啡馆。她看到一个灰西装男人跟着 Ben，就一路跟到了这里。她朝窗里一指，那人还在。", "A copy for sale?/交易的是副本吗？", "Daniel tried to buy the master. He got a short copy instead. The studio upstairs signed for the reel. Daniel shows you the sender of Ben’s message. Lucy looks away./Daniel 求购母带，却只得到短版副本。楼上录音室已签收母带。Daniel 亮出消息来源，Lucy 移开了目光。"],
     ["studio", "20:16", "The Missing Seconds/消失的几秒", "Sound studio/录音室", "The studio upstairs signed for Ben’s tape. On the way up, Emma asks Lucy why she sent Daniel that message. Lucy stops at a closed door./楼上的录音室签收了 Ben 的母带。上楼时，Emma 问 Lucy 为什么把那条语音发给 Daniel。Lucy 在一扇紧闭的门前停了下来。", "Found behind the glass/隔音玻璃后的人", "Ben is safe. Lucy cropped his message to protect Nora. Ben wants you to test the same trick on the broadcast that cost Nora her reputation./本平安无事。Lucy 为保护诺拉截短了留言。本想请你核查让诺拉名誉受损的那次广播里有没有同样的剪辑。"],
@@ -2393,13 +2415,20 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
  <path transform="rotate(${h % 12 * 30 + m / 2})" d="M0 2V-10"/><path transform="rotate(${6 * m})" d="M0 2V-15"/></g>
  <circle r="2" fill="currentColor"/></svg><div><time>${time}</time><strong>${dual(place)}</strong></div></div>`;
   }
+  const detectiveMark = '<svg class="detectiveMark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H5a1 1 0 0 0-1 1v15h15v-7M2 8h4m-4 4h4m-4 4h4M9 15l1-4 9-9 3 3-9 9zM17 4l3 3"/></svg>';
+  function partnership() {
+    return `<div class="partnership">
+ <div>${detectiveMark}<div><b>${dual("You/你")}</b><small>${dual("Lead detective/主办侦探")}</small></div></div>
+ <div><img src="${media("art/emma.png")}" alt=""><div><b>Emma</b><small>${dual("Your partner/你的搭档")}</small></div></div>
+ </div>`;
+  }
   function intro() {
     const [pic, time, title, place, opening] = chapter();
     root.innerHTML = `<div class="casebody">${topbar()}<section class="arrival">
  <div class="panorama" data-set="${pic}"><div class="establish" aria-hidden="true"></div>${locationSlate(time, place)}${sceneMixer()}</div><div class="mission"><div class="goldline">CASE ${seq(current + 1)}　/　${dual(volumes[book])}</div>
- <h2>${dual(title)}</h2>${priorLead()}<p class="caseOpening">${dual(opening)}</p>
+ <h2>${dual(title)}</h2>${partnership()}${priorLead()}<p class="caseOpening">${dual(opening)}</p>
  ${dispatchCard()}
- ${current % 5 === 0 ? "<p>" + dual("During the investigation, listen to three clips and choose one answer. Replay any line or use Subs./开始调查后，听三段对话，选出一个答案。可重听任意一句或点 Subs 查看字幕。") + "</p>" : ""}
+ ${current % 5 === 0 ? "<p>" + dual("Emma interviews witnesses. You weigh the evidence. Listen to three clips and choose one answer for your notes./Emma 负责问话，你来判断证词。听完三段录音，选出一项记入你的笔记。") + "</p>" : ""}
  <button class="primary" data-act="begin">${dual("Investigate →/开始调查")}</button>
  <button data-act="menu">${dual("Case files/案件目录")}</button></div></section></div>`;
   }
@@ -3550,9 +3579,9 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     let run = 0;
     if (!replaying) for (let i = index; i >= startOf() && marks[i] === true; i--) run++;
     const key = row && !replaying && !focused.length;
-    const label = replaying ? dual("Review/复盘") : row ? dual("Timeline updated/已加入时间线") : dual("Evidence filed/已归档");
+    const label = replaying ? dual("Review/复盘") : row ? dual("My timeline/我的时间线") : dual("My notes/我的笔记");
     const ribbon = run >= 3 ? '<span class="runBadge">' + duo(run + " first tries in a row", "连续 " + run + " 题首答正确") + "</span>" : "";
-    return '<section class="filedCard' + (key ? " discovery" : "") + '"><div class="fileLabel">' + label + "　" + seq(index % 12 + 1) + " / 12 " + ribbon + "</div>" + (key ? discovery(index) : row ? fileLine(index) : index < 12 ? "<div>" + scenes[index].note + "</div>" : "") + (key && openQuestions[index] ? '<div class="openQuestion"><b>Emma</b> ' + dual(openQuestions[index]) + "</div>" : "") + "<blockquote>" + phraseText(id) + '</blockquote><div class="listenAgain">' + anchorButton(index) + starLine(id) + "</div></section>";
+    return '<section class="filedCard' + (key ? " discovery" : "") + '"><div class="fileLabel">' + label + "　" + seq(index % 12 + 1) + " / 12 " + ribbon + "</div>" + (key ? discovery(index) : row ? fileLine(index) : index < 12 ? "<div>" + scenes[index].note + "</div>" : "") + "<blockquote>" + phraseText(id) + '</blockquote><div class="listenAgain">' + anchorButton(index) + starLine(id) + "</div>" + (key && openQuestions[index] ? caseExchange(index) : "") + "</section>";
   }
   function libraryEntry() {
     const ids = caseLeads();
@@ -3651,12 +3680,17 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     }, { once: true });
     filter(0);
   }
+  function caseExchange(i) {
+    const [question, reply] = openQuestions[i];
+    return `<div class="openQuestion"><b>Emma</b> ${dual(question)}</div>
+ <div class="myReply"><b>${detectiveMark}${dual("You/你")}</b> ${dual(reply)}</div>`;
+  }
   const openQuestions = {
-    2: "Why leave the folder behind?/为什么要留下文件夹？",
-    17: "Did Mike actually see Ben board?/Mike 亲眼看见 Ben 上车了吗？",
-    26: "Who was there before Daniel?/Daniel 到之前，谁已经在场了？",
-    38: "What did Lucy leave out?/Lucy 没有转发哪一段？",
-    49: "Does the recording match the label?/录音内容和标签一致吗？"
+    2: ["Why leave the folder behind?/为什么要留下文件夹？", "I’ll check the hotel log. What else did Ben leave here?/我来查酒店登记簿，看看 Ben 还留下了什么。"],
+    17: ["Did Mike actually see Ben board?/Mike 亲眼看见 Ben 上车了吗？", "He saw a goodbye. I want a second angle on that platform./他只看到有人道别。我想换个角度看看站台。"],
+    26: ["Who was there before Daniel?/Daniel 到之前，谁已经在场了？", "Ben was already drinking his coffee. I’ll ask Daniel why he kept quiet./Ben 那时已经喝上咖啡了。我得问问 Daniel 为什么没提。"],
+    38: ["What did Lucy leave out?/Lucy 没有转发哪一段？", "I’ll play the two messages side by side. Let’s start with the first word./我把两条留言放在一起听。先从第一个词开始。"],
+    49: ["Does the recording match the label?/录音内容和标签一致吗？", "The number matches. Now I want to hear the tape itself./编号对上了。接下来我要听听磁带本身。"]
   };
   const performanceCues = {
     10: [2, 0],
@@ -4627,15 +4661,15 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
     });
   }
   function roleEntry() {
-    return roleRounds().length ? '<button class="drill" data-act="roleplay">' + dual("Play Emma/扮演 Emma") + " · " + roleRounds().length + "</button>" : "";
+    return roleRounds().length ? '<button class="drill" data-act="roleplay">' + dual("Dub Emma’s lines/给 Emma 配音") + " · " + roleRounds().length + "</button>" : "";
   }
   function roleplay() {
     const rounds = roleRounds();
     if (!rounds.length) return;
     let round = rounds[0], at = -1, blend = false, urls = [];
     const d = modal(`<section class="desk roles">
- <div class="goldline">${dual("Play Emma/扮演 Emma")}　·　${dual(chapter()[2])}</div>
- <p>${dual("Listen to your partner. Speak as Emma when the dialogue pauses. Recording is optional./听搭档说话，轮到 Emma 时开口接话。录音可选。")}</p>
+ <div class="goldline">${dual("Dub Emma’s lines/给 Emma 配音")}　·　${dual(chapter()[2])}</div>
+ <p>${dual("Speaking practice · Fill in your partner’s lines when the audio pauses. Recording is optional./口语练习 · 音频暂停时，试着说出搭档 Emma 的台词。可选录音。")}</p>
  <div class="roster">${rounds.map((i) => '<button data-round="' + i + '">' + seq(i % 12 + 1) + "</button>").join("")}</div>
  <div class="tools"><button data-go>${dual("▶ Start scene/开始对话")}</button><button data-mix>${dual("▶ With my takes/播放合演")}</button></div>
  <div class="parts"></div><div role="status"></div></section>`);
@@ -4653,7 +4687,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
       d.querySelector("[data-mix]").disabled = !ids().some((id) => emma(id) && takes.has(id));
       parts.innerHTML = ids().map((id, k) => {
         const me = emma(id), live = at === k, mine = me && takes.has(id);
-        return `<article class="${live ? "onAir" : ""}"><small>${seq(k + 1)} · ${me ? dual("You · Emma/你 · Emma") : who(id).name}${mine ? " ✓" : ""}</small>
+        return `<article class="${live ? "onAir" : ""}"><small>${seq(k + 1)} · ${me ? dual("Emma · Your turn/Emma 的台词 · 轮到你") : who(id).name}${mine ? " ✓" : ""}</small>
     ${me && live && !blend ? "<p>" + duo(lines[id].en, lines[id].zh) + '</p><div class="tools"><button data-take>' + dual(mine ? "Review recording/查看录音" : "Record my line/录下台词") + '</button><button class="primary" data-next>' + dual("I said it →/说完了 →") + "</button></div>" : "<details><summary>" + dual("Show line/查看台词") + "</summary>" + duo(lines[id].en, lines[id].zh) + "</details>"}</article>`;
       }).join("");
     }
@@ -5333,8 +5367,8 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
  <div class="goldline">${dual("NEW YORK　·　7:59 PM/纽约　·　晚上七点五十九分")}</div>
  <h1>${dual("One minute to eight/离八点还有一分钟")}</h1>
  <p>${dual("At nine, a radio station will replay an interview that ruined a woman’s reputation./今晚九点，电台将重播一段曾让一名女子名誉扫地的采访。")}</p>
- <p>${dual("Ben Hall, a sound archivist, thinks something is missing from the tape. He’s asked you and your partner, Emma Bennett, to listen before it airs./录音档案员 Ben Hall 怀疑磁带里少了些什么。他请你和搭档 Emma Bennett 在播出前听一遍。")}</p>
- <p>${dual("You’re early. Emma checks her watch. “Ben’s never late.”/你们早到了一分钟。Emma 看了看表。“Ben 从来不迟到。”")}</p>
+ <p>${dual("You’re the lead detective. Ben Hall, the station’s archivist, hired you to find out what’s missing from the tape./你是这起案件的主办侦探。电台档案员 Ben Hall 委托你查清磁带里缺了什么。")}</p>
+ <p>${dual("Your partner, Emma Bennett, hands you an earpiece. “I’ll ask the questions. You listen for anything that doesn’t add up.”/搭档 Emma Bennett 递给你一只耳机。“我来问话，你听听哪儿对不上。”")}</p>
  <button class="primary" data-act="shelf">${dual("Choose chapter →/选择章节")}</button></div>`;
     const title = `<div class="titleLockup">
  <h1 class="wordmark" aria-label="Echo Files">ECHO <span>FILES</span></h1>
@@ -5680,7 +5714,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
  ${sceneBeat(index)}${mobileTransport()}<div class="pickNotice" role="status"></div><button class="resumeAudio" data-act="resumeLine" hidden></button><div class="cues">${trio(index).map(bubble).join("")}</div>
  <div class="tools listenKeys"><button data-act="replay">${duo("Play all", "连播")}</button><button data-act="backTwo" aria-label="Back two seconds">${playbackIcon("back")}</button><button data-act="slow" id="rate" aria-pressed="false">1.0×</button><button data-act="captions" aria-pressed="false">${duo("Subs", "字幕")}</button>${modeButton()}</div>
  <button id="reveal" data-act="reveal" hidden><span id="heardCount">0 / 3</span>　${dual("Reveal question/提前揭题")}</button>
- <div id="prompt">${answers ? duo("Listen, then choose one answer.", "听对话，选择一个答案。") : duo("Listen, then choose ONE letter on the scene or below.", "听完对话，从场景或下方选项中选一个字母。")}</div>
+ <div id="prompt">${detectiveMark}<span>${answers ? dual("Your call · Choose one answer/由你判断 · 选择一项") : dual("Your call · Pick one letter on the scene or below/由你判断 · 在场景或下方选一个字母")}</span></div>
  <h2>${q}</h2><div class="answers ${answers ? "" : "four"}">${choices2.map((a, i) => '<button data-act="pick" data-option="' + i + '"><b>' + abc[i] + "</b><span>" + a + "</span></button>").join("")}</div>
  <div id="response" role="status"></div></div></div></div>`;
     setCover(pace === "blind");
@@ -5777,7 +5811,7 @@ const trail={"line": "He didn't go outside. He took the elevator up to the fourt
   }
   function notes() {
     const groups = voiceIndex();
-    const d = modal("<h2>" + duo("Detective notes", "侦探笔记") + "</h2>" + voiceShelf(groups) + roleEntry() + wallEntry() + libraryEntry() + board() + storageUI() + "<ol>" + (list() || duo("Find your first clue in the lobby.", "在大堂找出第一条线索。")) + "</ol>");
+    const d = modal("<h2>" + duo("My case notes", "我的办案笔记") + "</h2>" + partnership() + voiceShelf(groups) + roleEntry() + wallEntry() + libraryEntry() + board() + storageUI() + "<ol>" + (list() || duo("Find your first clue in the lobby.", "在大堂找出第一条线索。")) + "</ol>");
     bindVoices(d, groups);
   }
   $("enterGame").onclick = () => showView("home");
