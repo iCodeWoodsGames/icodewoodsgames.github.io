@@ -2,21 +2,124 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="description" content="Fate Legion — Fantasy Roguelite Auto-Battler with a 5-card Tavern Shop, Spatial Star-Aura Tactics, Sacrifice Promotions, Artifact Forging, and a Rival Gauntlet Arena." />
     <meta property="og:title" content="Fate Legion · 命运军团 — Roguelite Auto-Battler" />
     <meta property="og:description" content="Draft from the 5-card Tavern Shop, align Star-Aura formations, sacrifice to promote & awaken 20 heroes across 40 branches, forge T2 artifacts, and conquer 15 waves or the Rival Gauntlet Arena." />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>命运军团 · FATE LEGION</title>
-    
-    <script>window.__PORTAL_TARGET__="itch";window.__APP_VERSION__="1.0.14";</script>
-    <script>window.__ANALYTICS_CONFIG__={"gaGameKey":"9e2ae410d3f13171b8baa0ca391037c2","gaSecretKey":"d49563ccfb498970e61d8a322d20ebe67b2313ef","gaSandbox":false};</script>
-<script type="module" crossorigin src="./assets/index-DMTrwmG0.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/vendor-phaser-DqkFKvsG.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-C6jhrcSC.css">
+    <!-- fate-legion#166: a Playgama wrap host (standalone mode), built by scripts/pack-site.mjs v1.0.15. The Playgama
+         pack in play/ runs unchanged in the frame; Playgama serves its ads and credits our partner clid. Keep this URL and
+         its ?ref= tags. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #0f0a1e;
+      }
+      #game-iframe {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <iframe
+      id="game-iframe"
+      title="Fate Legion"
+      allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer; clipboard-read; clipboard-write; encrypted-media; picture-in-picture; screen-wake-lock; pointer-lock"
+    ></iframe>
+    <script>
+/* fate-legion#166: the studio site's Playgama wrap counts the player funnel. The Playgama pack (no Umami of its own)
+   posts { source: 'fate-legion', name: 'fl_…', data } to this page (src/platform/siteRelay.ts); this page sends it
+   to Umami with the same rules as the game's own funnel (src/platform/funnel.ts): custom events only, never a page
+   view, nothing with Do Not Track / Global Privacy Control, in automated or ?e2e runs, or off the studio site;
+   ?testAnalytics=1 forces a deliberate test session. Inlined into each door page by scripts/pack-site.mjs. */
+function installFunnelRelay(win, frame, cfg) {
+  var NAME_RE = /^fl_[a-z0-9_]{1,24}$/;
+  var KEYS = ['portal', 'order'];
+  function blocked() {
+    var nav = win.navigator || {};
+    if (nav.globalPrivacyControl === true || nav.doNotTrack === '1' || win.doNotTrack === '1') return 'privacy-signal';
+    var qs = new win.URLSearchParams(win.location.search);
+    if (qs.get('testAnalytics') === '1') return null;
+    if (qs.has('e2e')) return 'e2e';
+    if (nav.webdriver === true) return 'automated';
+    if (win.location.hostname !== cfg.host) return 'host';
+    return null;
+  }
+  function clean(data) {
+    var out = {};
+    for (var i = 0; i < KEYS.length; i++) {
+      var v = data && data[KEYS[i]];
+      if (typeof v === 'string' && v.length > 0 && v.length <= 40) out[KEYS[i]] = v;
+    }
+    return out;
+  }
+  function onMessage(ev) {
+    var msg = ev.data;
+    if (ev.origin !== win.location.origin || ev.source !== frame.contentWindow) return false;
+    if (!msg || msg.source !== 'fate-legion' || typeof msg.name !== 'string' || !NAME_RE.test(msg.name)) return false;
+    if (blocked()) return false;
+    var screen = win.screen || {};
+    var body = {
+      type: 'event',
+      payload: {
+        website: cfg.website,
+        hostname: win.location.hostname,
+        screen: (screen.width || 0) + 'x' + (screen.height || 0),
+        url: win.location.pathname,
+        referrer: '',
+        name: msg.name,
+        data: clean(msg.data),
+      },
+    };
+    try {
+      win.fetch(cfg.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        keepalive: true,
+        credentials: 'omit',
+      }).catch(function () {});
+    } catch (e) {
+      // Counting never breaks the game.
+    }
+    return true;
+  }
+  win.addEventListener('message', onMessage);
+  return { onMessage: onMessage, blocked: blocked };
+}
+      (function () {
+        var frame = document.getElementById('game-iframe');
+        installFunnelRelay(window, frame, { host: 'icodewoodsgames.github.io', website: '0be078b4-5724-40d2-b13c-160a5840fa8a', endpoint: 'https://cloud.umami.is/api/send' });
+        // Every query tag (?ref=…, ?testAnalytics=1) rides along into the game; platform_id must stay standalone.
+        var qs = new URLSearchParams(location.search);
+        qs.set('platform_id', 'standalone');
+        frame.src = 'play/index.html?' + qs.toString();
+      })();
+    </script>
+    <!-- Playgama: the Ads SDK must load before wrap-host. -->
+    <script src="https://playgama.com/ads/common.v0.2.js"></script>
+    <script src="https://playgama.com/platform-sdk/wrap-host.v1.js"></script>
+    <script>
+      try {
+        window.PLAYGAMA_WRAP_HOST = window.PlaygamaWrapHost.init({
+          gameFrame: '#game-iframe',
+          clid: 'p_0e76b105-8cde-47e6-af44-2010b9b120fd',
+          gameId: 'fate-legion',
+          allowedGameOrigin: location.origin,
+        });
+      } catch (e) {
+        // A blocked SDK leaves the game to its own Bridge boot ceiling: play goes on without ads.
+      }
+    </script>
   </body>
 </html>
