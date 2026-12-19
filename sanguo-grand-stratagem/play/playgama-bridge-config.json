@@ -1,5 +1,6 @@
 {
   "advertisement": {
     "minimumDelayBetweenInterstitial": 60
-  }
+  },
+  "loadingScreenType": "none"
 }
