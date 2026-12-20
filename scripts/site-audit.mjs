@@ -28,6 +28,16 @@ const required = [
     pattern: /<strong>Umami<\/strong>[\s\S]*<strong>Umami<\/strong>/,
     why: 'the games send Umami funnel events (fate-legion#67, mini-mart-rush#146); both languages must name Umami',
   },
+  {
+    page: 'privacy.html',
+    pattern: /data-lang="en"[\s\S]*<strong>Playgama<\/strong>[\s\S]*data-lang="zh"[\s\S]*<strong>Playgama<\/strong>/,
+    why: 'Playgama builds and the site doors send feedback notes through Playgama Bridge analytics (sanguo-grand-stratagem#359); both languages must name Playgama',
+  },
+  {
+    page: 'privacy.html',
+    pattern: /browser and OS family, and up to two recent client error[\s\S]*浏览器\/系统大类，以及最近最多两条客户端报错/,
+    why: 'a sanguo note carries campaign, browser/OS and recent errors (feedbackDetailsData, FEEDBACK_DISCLOSED_FIELDS; sanguo-grand-stratagem#359); both languages must say so',
+  },
 ];
 
 const failures = [];
