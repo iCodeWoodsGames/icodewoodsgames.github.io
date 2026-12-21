@@ -9,7 +9,7 @@
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>命运军团 · FATE LEGION</title>
-    <!-- fate-legion#166: a Playgama wrap host (standalone mode), built by scripts/pack-site.mjs v1.0.16. The Playgama
+    <!-- fate-legion#166: a Playgama wrap host (standalone mode), built by scripts/pack-site.mjs v1.0.17. The Playgama
          pack in play/ runs unchanged in the frame; Playgama serves its ads and credits our partner clid. Keep this URL and
          its ?ref= tags. -->
     <style>
@@ -41,7 +41,11 @@
    posts { source: 'fate-legion', name: 'fl_…', data } to this page (src/platform/siteRelay.ts); this page sends it
    to Umami with the same rules as the game's own funnel (src/platform/funnel.ts): custom events only, never a page
    view, nothing with Do Not Track / Global Privacy Control, in automated or ?e2e runs, or off the studio site;
-   ?testAnalytics=1 forces a deliberate test session. Inlined into each door page by scripts/pack-site.mjs. */
+   ?testAnalytics=1 forces a deliberate test session. Inlined into each door page by scripts/pack-site.mjs.
+   fate-legion#167: a 🐞 note the player sent ({ name: 'feedback', id, data }) goes to Umami as the kit's `feedback`
+   event (web-game-kit feedback-send, the one agents read). The player pressed Send, so privacy signals do not stop it
+   (as in the kit); tests and other hosts still do. The page answers the frame with { source: 'fate-legion-host',
+   ack: id, ok } once Umami accepted it or not. */
 function installFunnelRelay(win, frame, cfg) {
   var NAME_RE = /^fl_[a-z0-9_]{1,24}$/;
   var KEYS = ['portal', 'order'];
@@ -63,13 +67,53 @@ function installFunnelRelay(win, frame, cfg) {
     }
     return out;
   }
-  function onMessage(ev) {
-    var msg = ev.data;
-    if (ev.origin !== win.location.origin || ev.source !== frame.contentWindow) return false;
-    if (!msg || msg.source !== 'fate-legion' || typeof msg.name !== 'string' || !NAME_RE.test(msg.name)) return false;
-    if (blocked()) return false;
+  var NOTE_KINDS = ['bug', 'idea', 'praise'];
+  function text(v, max) {
+    return typeof v === 'string' ? v.slice(0, max) : '';
+  }
+  function ack(id, ok) {
+    try {
+      frame.contentWindow.postMessage({ source: 'fate-legion-host', ack: id, ok: ok }, win.location.origin);
+    } catch (e) {
+      // The frame went away; nothing to answer.
+    }
+  }
+  function sendNote(msg) {
+    var d = msg.data || {};
+    var message = text(d.message, 300).trim();
+    var why = blocked();
+    if (typeof msg.id !== 'number' || !message || (why && why !== 'privacy-signal')) {
+      ack(msg.id, false);
+      return false;
+    }
+    var payload = event('feedback', {
+      kind: NOTE_KINDS.indexOf(d.kind) >= 0 ? d.kind : 'bug',
+      message: message,
+      game: 'fate-legion',
+      version: text(d.version, 64),
+      locale: text(d.locale, 16),
+      screen: text(d.screen, 16),
+      portal: 'site',
+    });
+    try {
+      win
+        .fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true, credentials: 'omit' })
+        .then(
+          function (res) {
+            ack(msg.id, !!res && res.ok === true);
+          },
+          function () {
+            ack(msg.id, false);
+          },
+        );
+    } catch (e) {
+      ack(msg.id, false);
+    }
+    return true;
+  }
+  function event(name, data) {
     var screen = win.screen || {};
-    var body = {
+    return {
       type: 'event',
       payload: {
         website: cfg.website,
@@ -77,10 +121,18 @@ function installFunnelRelay(win, frame, cfg) {
         screen: (screen.width || 0) + 'x' + (screen.height || 0),
         url: win.location.pathname,
         referrer: '',
-        name: msg.name,
-        data: clean(msg.data),
+        name: name,
+        data: data,
       },
     };
+  }
+  function onMessage(ev) {
+    var msg = ev.data;
+    if (ev.origin !== win.location.origin || ev.source !== frame.contentWindow) return false;
+    if (msg && msg.source === 'fate-legion' && msg.name === 'feedback') return sendNote(msg);
+    if (!msg || msg.source !== 'fate-legion' || typeof msg.name !== 'string' || !NAME_RE.test(msg.name)) return false;
+    if (blocked()) return false;
+    var body = event(msg.name, clean(msg.data));
     try {
       win.fetch(cfg.endpoint, {
         method: 'POST',
