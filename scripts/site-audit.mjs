@@ -64,6 +64,15 @@ for (const [, href] of wechat.matchAll(/<a class="play" href="([^"]+)"/g)) {
   if (!/[?&]ref=wechat\b/.test(href)) failures.push(`wechat/index.html: play link ${href} is missing ref=wechat`);
 }
 
+// #6: the landing page counts visits and card taps (D-036 reads them weekly) with events only, and the privacy page says so in both languages.
+for (const name of ['wechat_landing', 'wechat_play']) {
+  if (!wechat.includes(`'${name}'`)) failures.push(`wechat/index.html no longer sends ${name} — 阅读原文 visits go uncounted (#6)`);
+}
+if (/umami\.is\/script\.js|data-website-id/.test(wechat)) failures.push('wechat/index.html loads the Umami tracker, which sends page views into the games website (#6)');
+if (!/data-lang="en"[\s\S]*This site's WeChat page[\s\S]*data-lang="zh"[\s\S]*本站公众号页面/.test(read('privacy.html'))) {
+  failures.push('privacy.html must disclose the WeChat page events in both languages (#6)');
+}
+
 const portals = [['itch.io', 'icodewoods.itch.io/'], ['Game Jolt', 'gamejolt.com/'], ['GamePix', 'www.gamepix.com/'], ['CrazyGames', 'www.crazygames.com/'], ['Y8', 'www.y8.com/'], ['Playgama', 'playgama.ai/play/']];
 // Home page game cards: data-status follows portfolio.yaml (live once any portal lists the game) and must match what the card shows (#4).
 for (const [card] of read('index.html').matchAll(/<article class="game-card[\s\S]*?<\/article>/g)) {

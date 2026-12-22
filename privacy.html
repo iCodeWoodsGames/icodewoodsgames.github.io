@@ -93,6 +93,7 @@
       <ul>
         <li><strong>CrazyGames &amp; itch.io builds</strong>: May send cookieless, zero-PII gameplay funnel and client crash summaries to <strong>GameAnalytics</strong> (using a random anonymous browser UUID) strictly to fix bugs and improve game balance.</li>
         <li><strong>CrazyGames, itch.io &amp; Game Jolt builds</strong>: May send a few anonymous progress events (such as "opened the game", "started a battle", "watched a rewarded ad") to <strong>Umami</strong> (umami.is), a cookieless analytics service, so we can see where new players get stuck. Umami sets no cookies and stores no identifiers; we send no page views, names, emails or language settings with these events. These events are off when your browser sends Do Not Track or Global Privacy Control, or when you turn off the in-game anonymous stats switch. Y8 builds send no analytics at all. Playgama builds send none of these events either: there, the only thing we send is a note you choose to send (section 5).</li>
+        <li><strong>This site's WeChat page</strong> (<code>/wechat/</code>): sends two anonymous events to <strong>Umami</strong>, one when the page opens and one when you tap a game's play button, carrying only the link's source tag (such as <code>ref=wechat</code>) and which game was tapped, so we know how many readers come from our articles. No page view, cookie or identifier; nothing is sent when your browser sends Do Not Track or Global Privacy Control. The rest of this site sends nothing.</li>
       </ul>
 
       <h2>4. Optional Ads &amp; Portal SDKs</h2>
@@ -119,6 +120,7 @@
       <ul>
         <li><strong>CrazyGames 与 itch.io 版本</strong>：可能向 <strong>GameAnalytics</strong> 发送不含任何个人隐私的匿名玩法漏斗与客户端崩溃摘要（仅使用随机生成的匿名 UUID），仅用于修复 Bug 与优化平衡。</li>
         <li><strong>CrazyGames、itch.io 与 Game Jolt 版本</strong>：可能向无 Cookie 的统计服务 <strong>Umami</strong>（umami.is）发送少量匿名进度事件（如「打开游戏」「开始战斗」「观看激励广告」），用于了解新玩家卡在哪一步。Umami 不写 Cookie、不保存任何标识符；这些事件不含页面浏览、姓名、邮箱或语言设置。浏览器开启「请勿追踪」（DNT）或「全球隐私控制」（GPC），或在游戏内关闭匿名统计开关后，这些事件即停止发送。Y8 版本不发送任何统计。Playgama 版本也不发送这些事件：在 Playgama 上，我们只会发出你主动点「发送」的留言（见第 5 条）。</li>
+        <li><strong>本站公众号页面</strong>（<code>/wechat/</code>）：向 <strong>Umami</strong> 发送两种匿名事件：页面打开时一条、点某款游戏的「玩」按钮时一条，只带链接的来源标记（如 <code>ref=wechat</code>）和点的是哪款游戏，用于了解有多少读者从文章来。不记录页面浏览，不写 Cookie，不保存标识符；浏览器开启「请勿追踪」（DNT）或「全球隐私控制」（GPC）时不发送。本站其他页面不发送任何统计。</li>
       </ul>
 
       <h2>4. 门户广告与平台 SDK</h2>
