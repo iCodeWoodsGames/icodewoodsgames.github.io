@@ -7,6 +7,8 @@ Disallow: /mini-mart-rush/
 Disallow: /sanguo-grand-stratagem/
 # The Fate Legion copy at /fate-legion/ (the itch build, fate-legion#109) is for mainland players: index.html from the studio card, wx.html from /wechat/, hb.html from the Heybox post (fate-legion#147), bili.html from the Bilibili video (fate-legion#149), so Umami's url tells the doors apart.
 Disallow: /fate-legion/
+# Echo Files: /echo-files/ is indexable; bili.html is the door from the Bilibili video (echo-files#52), a copy of index.html whose funnel channel is bilibili. Keep it out of search.
+Disallow: /echo-files/bili.html
 Disallow: /press/
 Disallow: /wechat/
 Sitemap: https://icodewoodsgames.github.io/sitemap.xml
