@@ -13,4 +13,6 @@ Disallow: /echo-files/bili.html
 Disallow: /echo-files/yt.html
 Disallow: /press/
 Disallow: /wechat/
+# /go/ pages count a click to a portal and forward there (sanguo#395).
+Disallow: /go/
 Sitemap: https://icodewoodsgames.github.io/sitemap.xml

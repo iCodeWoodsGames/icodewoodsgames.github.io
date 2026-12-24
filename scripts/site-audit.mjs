@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Static checks for the studio site (no network, no dependencies): `node scripts/site-audit.mjs`.
 // Keep the lists in step with ~/StudioHQ/portfolio.yaml whenever a listing goes live, dies or moves (L-0039).
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const pages = ['index.html', 'privacy.html', 'wechat/index.html'];
 const read = (page) => readFileSync(new URL(`../${page}`, import.meta.url), 'utf8');
@@ -73,6 +73,25 @@ if (!/data-lang="en"[\s\S]*This site's WeChat page[\s\S]*data-lang="zh"[\s\S]*�
   failures.push('privacy.html must disclose the WeChat page events in both languages (#6)');
 }
 
+// sanguo#395: our pages count clicks to a game's portal page (<prefix>out { to, from, link }) through assets/out.js, events
+// only; each /go/ page forwards to one listed portal page and counts the visit; the privacy page says so in both languages.
+const outJs = read('assets/out.js');
+for (const [page, from] of [['index.html', 'home'], ['wechat/index.html', 'wechat']]) {
+  if (!new RegExp(`<script src="[./]*assets/out\\.js" data-from="${from}"></script>`).test(read(page))) failures.push(`${page} must load assets/out.js with data-from="${from}" — its portal clicks go uncounted (sanguo-grand-stratagem#395)`);
+}
+if (/umami\.is\/script\.js|data-website-id|type: 'pageview'/.test(outJs) || !outJs.includes("type: 'event'")) failures.push('assets/out.js must send custom events only, never a page view (sanguo-grand-stratagem#395)');
+if (!/data-lang="en"[\s\S]*Links from this site to game portals[\s\S]*data-lang="zh"[\s\S]*本站通往游戏平台的链接/.test(read('privacy.html'))) {
+  failures.push('privacy.html must disclose the portal-click events in both languages (sanguo-grand-stratagem#395)');
+}
+const goPages = readdirSync(new URL('../go/', import.meta.url)).filter((f) => f.endsWith('.html')).map((f) => `go/${f}`);
+for (const page of goPages) {
+  const html = read(page);
+  const targets = [...html.matchAll(/href="(https:\/\/[^"]+)"/g)].map((m) => m[1]);
+  if (!/<script src="\.\.\/assets\/out\.js" data-from="go"><\/script>/.test(html)) failures.push(`${page} must load ../assets/out.js with data-from="go" (sanguo-grand-stratagem#395)`);
+  if (!/data-game="[a-z0-9-]+"/.test(html) || !/<meta name="robots" content="noindex"/.test(html)) failures.push(`${page} needs a data-game and a noindex meta`);
+  if (new Set(targets).size !== 1 || !['www.y8.com/', 'www.gamepix.com/', 'playgama.ai/play/', 'www.crazygames.com/'].some((h) => targets[0].startsWith(`https://${h}`))) failures.push(`${page} must forward to exactly one portal page, got ${targets.join(', ') || 'none'}`);
+}
+
 const portals = [['itch.io', 'icodewoods.itch.io/'], ['Game Jolt', 'gamejolt.com/'], ['GamePix', 'www.gamepix.com/'], ['CrazyGames', 'www.crazygames.com/'], ['Y8', 'www.y8.com/'], ['Playgama', 'playgama.ai/play/']];
 // Home page game cards: data-status follows portfolio.yaml (live once any portal lists the game) and must match what the card shows (#4).
 for (const [card] of read('index.html').matchAll(/<article class="game-card[\s\S]*?<\/article>/g)) {
@@ -103,7 +122,7 @@ const adFunded = [
   { game: 'fate-legion', adFree: ['fate-legion/', 'icodewoods.itch.io/fate-legion', 'gamejolt.com/games/fate-legion'] },
   { game: 'sanguo-grand-stratagem', adFree: ['sanguo-grand-stratagem/', 'icodewoods.itch.io/three-kingdoms-grand-stratagem', 'gamejolt.com/games/three-kingdoms-grand-stratagem'] },
 ];
-for (const page of pages) {
+for (const page of [...pages, ...goPages]) {
   for (const [, href] of read(page).matchAll(/href="([^"]+)"/g)) {
     const target = href.replace(/^(https?:\/\/icodewoodsgames\.github\.io\/|\.\.?\/)+/, '').replace(/^https?:\/\/(www\.)?/, '');
     for (const { game, adFree } of adFunded) {
