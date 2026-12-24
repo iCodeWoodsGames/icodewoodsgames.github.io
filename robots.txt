@@ -9,6 +9,8 @@ Disallow: /sanguo-grand-stratagem/
 Disallow: /fate-legion/
 # Echo Files: /echo-files/ is indexable; bili.html is the door from the Bilibili video (echo-files#52), a copy of index.html whose funnel channel is bilibili. Keep it out of search.
 Disallow: /echo-files/bili.html
+# yt.html is the door from the YouTube video (echo-files#55), a copy of index.html whose funnel channel is youtube.
+Disallow: /echo-files/yt.html
 Disallow: /press/
 Disallow: /wechat/
 Sitemap: https://icodewoodsgames.github.io/sitemap.xml
