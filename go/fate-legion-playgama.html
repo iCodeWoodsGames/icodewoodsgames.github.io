@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>命运军团 · 前往 Playgama</title>
+  <link rel="icon" href="../favicon.svg" />
+  <noscript><meta http-equiv="refresh" content="0; url=https://playgama.ai/play/bekt2bnfo3rbgc" /></noscript>
+  <style>body{font:16px/1.6 system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#111;color:#eee}a{color:#ffd27a}</style>
+</head>
+<body>
+  <!-- fate-legion#200: the door for posts linking Fate Legion's Playgama build (owner-approved for Chinese doors too, ?ref=<source>).
+       It counts the visit as one fl_out { to: playgama, from: <ref> } event (assets/out.js) and forwards. -->
+  <p data-game="fate-legion"><a id="go" href="https://playgama.ai/play/bekt2bnfo3rbgc">Opening Fate Legion on Playgama… / 正在前往 Playgama 玩《命运军团》…</a></p>
+  <script src="../assets/out.js" data-from="go"></script>
+  <script>
+    (function () {
+      var link = document.getElementById('go');
+      var sent = false;
+      try {
+        sent = !!(window.icwOut && window.icwOut.count(link));
+      } catch (e) {
+        // Forward regardless.
+      }
+      // keepalive lets the event finish after the page is gone; the short wait only covers browsers without it.
+      setTimeout(function () { window.location.replace(link.href); }, sent ? 250 : 0);
+    })();
+  </script>
+</body>
+</html>
