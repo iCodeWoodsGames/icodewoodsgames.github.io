@@ -38,6 +38,11 @@ const required = [
     pattern: /browser and OS family, and up to two recent client error[\s\S]*浏览器\/系统大类，以及最近最多两条客户端报错/,
     why: 'a sanguo note carries campaign, browser/OS and recent errors (feedbackDetailsData, FEEDBACK_DISCLOSED_FIELDS; sanguo-grand-stratagem#359); both languages must say so',
   },
+  {
+    page: 'privacy.html',
+    pattern: /Grand Stratagem \(event names start with <code>sg_<\/code>\)[^<]*"opened the game" event also carries where you came from[\s\S]*《三国·天下弈》的事件名以 <code>sg_<\/code> 开头；[^<]*「打开游戏」还带一个表示你从哪来的固定标记/,
+    why: 'sanguo sg_visit carries ref (src/platform/funnel.ts referral, sanguo-grand-stratagem#410); both languages must say so',
+  },
 ];
 
 const failures = [];
