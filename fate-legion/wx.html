@@ -9,7 +9,7 @@
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>命运军团 · FATE LEGION</title>
-    <!-- fate-legion#166: a Playgama wrap host (standalone mode), built by scripts/pack-site.mjs v1.0.20. The Playgama
+    <!-- fate-legion#166: a Playgama wrap host (standalone mode), built by scripts/pack-site.mjs v1.0.21. The Playgama
          pack in play/ runs unchanged in the frame; Playgama serves its ads and credits our partner clid. Keep this URL and
          its ?ref= tags. -->
     <style>
@@ -45,10 +45,22 @@
    fate-legion#167: a 🐞 note the player sent ({ name: 'feedback', id, data }) goes to Umami as the kit's `feedback`
    event (web-game-kit feedback-send, the one agents read). The player pressed Send, so privacy signals do not stop it
    (as in the kit); tests and other hosts still do. The page answers the frame with { source: 'fate-legion-host',
-   ack: id, ok } once Umami accepted it or not. */
+   ack: id, ok } once Umami accepted it or not.
+   fate-legion#206, #207: fl_visit, fl_battle and fl_wave3 (REF_EVENTS in src/platform/funnel.ts) also carry this page's
+   link tag (?ref=) when it is one of DOORS (the same list as FUNNEL_DOORS there), else 'other', or 'none' without one;
+   never the URL or the rest of the query, and never stored. */
 function installFunnelRelay(win, frame, cfg) {
   var NAME_RE = /^fl_[a-z0-9_]{1,24}$/;
   var KEYS = ['portal', 'order'];
+  var REF_EVENTS = ['fl_visit', 'fl_battle', 'fl_wave3'];
+  var DOORS = [
+    'heybox', 'zhihu', 'bilibili', 'wechat', 'juejin', 'sspai', 'site', 'itch', 'youtube',
+    'appinn', '1c7', 'indienova', 'foundplay', 'gamejolt', 'crazygames', 'playgama', 'daily',
+  ];
+  function referral() {
+    var ref = new win.URLSearchParams(win.location.search).get('ref');
+    return ref === null ? 'none' : DOORS.indexOf(ref) >= 0 ? ref : 'other';
+  }
   function blocked() {
     var nav = win.navigator || {};
     if (nav.globalPrivacyControl === true || nav.doNotTrack === '1' || win.doNotTrack === '1') return 'privacy-signal';
@@ -132,7 +144,9 @@ function installFunnelRelay(win, frame, cfg) {
     if (msg && msg.source === 'fate-legion' && msg.name === 'feedback') return sendNote(msg);
     if (!msg || msg.source !== 'fate-legion' || typeof msg.name !== 'string' || !NAME_RE.test(msg.name)) return false;
     if (blocked()) return false;
-    var body = event(msg.name, clean(msg.data));
+    var data = clean(msg.data);
+    if (REF_EVENTS.indexOf(msg.name) >= 0) data.ref = referral();
+    var body = event(msg.name, data);
     try {
       win.fetch(cfg.endpoint, {
         method: 'POST',
