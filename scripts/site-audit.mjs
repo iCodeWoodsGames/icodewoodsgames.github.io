@@ -43,6 +43,11 @@ const required = [
     pattern: /Grand Stratagem \(event names start with <code>sg_<\/code>\)[^<]*"opened the game" event also carries where you came from[\s\S]*《三国·天下弈》的事件名以 <code>sg_<\/code> 开头；[^<]*「打开游戏」还带一个表示你从哪来的固定标记/,
     why: 'sanguo sg_visit carries ref (src/platform/funnel.ts referral, sanguo-grand-stratagem#410); both languages must say so',
   },
+  {
+    page: 'privacy.html',
+    pattern: /came back and finished a battle on the day after your first finished battle[^<]*local storage and never sends it[\s\S]*第一次打完仗的第二天回来又打完一仗[^<]*本地存储里记下第一次打完仗的日期[^<]*从不发送/,
+    why: 'sanguo sends sg_return_d1 and keeps the first battle day locally (src/platform/funnel.ts checkReturn, sanguo-grand-stratagem#411); both languages must say so',
+  },
 ];
 
 const failures = [];
