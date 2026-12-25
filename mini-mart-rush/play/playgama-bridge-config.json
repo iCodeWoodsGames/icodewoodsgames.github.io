@@ -1,5 +1,10 @@
 {
   "advertisement": {
     "minimumDelayBetweenInterstitial": 60
-  }
+  },
+  "payments": [
+    {
+      "id": "remove_ads"
+    }
+  ]
 }
