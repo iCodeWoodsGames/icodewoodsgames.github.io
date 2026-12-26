@@ -1,191 +1,24 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <meta name="description" content="Fate Legion — Fantasy Roguelite Auto-Battler with a 5-card Tavern Shop, Spatial Star-Aura Tactics, Sacrifice Promotions, Artifact Forging, and a Rival Gauntlet Arena." />
-    <meta property="og:title" content="Fate Legion · 命运军团 — Roguelite Auto-Battler" />
-    <meta property="og:description" content="Draft from the 5-card Tavern Shop, align Star-Aura formations, sacrifice to promote & awaken 20 heroes across 40 branches, forge T2 artifacts, and conquer 15 waves or the Rival Gauntlet Arena." />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <title>命运军团 · FATE LEGION</title>
-    <!-- fate-legion#166: a Playgama wrap host (standalone mode), built by scripts/pack-site.mjs v1.0.21. The Playgama
-         pack in play/ runs unchanged in the frame; Playgama serves its ads and credits our partner clid. Keep this URL and
-         its ?ref= tags. -->
-    <style>
-      html,
-      body {
-        margin: 0;
-        height: 100%;
-        overflow: hidden;
-        background: #0f0a1e;
-      }
-      #game-iframe {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        border: 0;
-        display: block;
-      }
-    </style>
-  </head>
-  <body>
-    <iframe
-      id="game-iframe"
-      title="Fate Legion"
-      allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer; clipboard-read; clipboard-write; encrypted-media; picture-in-picture; screen-wake-lock; pointer-lock"
-    ></iframe>
-    <script>
-/* fate-legion#166: the studio site's Playgama wrap counts the player funnel. The Playgama pack (no Umami of its own)
-   posts { source: 'fate-legion', name: 'fl_…', data } to this page (src/platform/siteRelay.ts); this page sends it
-   to Umami with the same rules as the game's own funnel (src/platform/funnel.ts): custom events only, never a page
-   view, nothing with Do Not Track / Global Privacy Control, in automated or ?e2e runs, or off the studio site;
-   ?testAnalytics=1 forces a deliberate test session. Inlined into each door page by scripts/pack-site.mjs.
-   fate-legion#167: a 🐞 note the player sent ({ name: 'feedback', id, data }) goes to Umami as the kit's `feedback`
-   event (web-game-kit feedback-send, the one agents read). The player pressed Send, so privacy signals do not stop it
-   (as in the kit); tests and other hosts still do. The page answers the frame with { source: 'fate-legion-host',
-   ack: id, ok } once Umami accepted it or not.
-   fate-legion#206, #207: fl_visit, fl_battle and fl_wave3 (REF_EVENTS in src/platform/funnel.ts) also carry this page's
-   link tag (?ref=) when it is one of DOORS (the same list as FUNNEL_DOORS there), else 'other', or 'none' without one;
-   never the URL or the rest of the query, and never stored. */
-function installFunnelRelay(win, frame, cfg) {
-  var NAME_RE = /^fl_[a-z0-9_]{1,24}$/;
-  var KEYS = ['portal', 'order'];
-  var REF_EVENTS = ['fl_visit', 'fl_battle', 'fl_wave3'];
-  var DOORS = [
-    'heybox', 'zhihu', 'bilibili', 'wechat', 'juejin', 'sspai', 'site', 'itch', 'youtube',
-    'appinn', '1c7', 'indienova', 'foundplay', 'gamejolt', 'crazygames', 'playgama', 'daily',
-  ];
-  function referral() {
-    var ref = new win.URLSearchParams(win.location.search).get('ref');
-    return ref === null ? 'none' : DOORS.indexOf(ref) >= 0 ? ref : 'other';
-  }
-  function blocked() {
-    var nav = win.navigator || {};
-    if (nav.globalPrivacyControl === true || nav.doNotTrack === '1' || win.doNotTrack === '1') return 'privacy-signal';
-    var qs = new win.URLSearchParams(win.location.search);
-    if (qs.get('testAnalytics') === '1') return null;
-    if (qs.has('e2e')) return 'e2e';
-    if (nav.webdriver === true) return 'automated';
-    if (win.location.hostname !== cfg.host) return 'host';
-    return null;
-  }
-  function clean(data) {
-    var out = {};
-    for (var i = 0; i < KEYS.length; i++) {
-      var v = data && data[KEYS[i]];
-      if (typeof v === 'string' && v.length > 0 && v.length <= 40) out[KEYS[i]] = v;
-    }
-    return out;
-  }
-  var NOTE_KINDS = ['bug', 'idea', 'praise'];
-  function text(v, max) {
-    return typeof v === 'string' ? v.slice(0, max) : '';
-  }
-  function ack(id, ok) {
-    try {
-      frame.contentWindow.postMessage({ source: 'fate-legion-host', ack: id, ok: ok }, win.location.origin);
-    } catch (e) {
-      // The frame went away; nothing to answer.
-    }
-  }
-  function sendNote(msg) {
-    var d = msg.data || {};
-    var message = text(d.message, 300).trim();
-    var why = blocked();
-    if (typeof msg.id !== 'number' || !message || (why && why !== 'privacy-signal')) {
-      ack(msg.id, false);
-      return false;
-    }
-    var payload = event('feedback', {
-      kind: NOTE_KINDS.indexOf(d.kind) >= 0 ? d.kind : 'bug',
-      message: message,
-      game: 'fate-legion',
-      version: text(d.version, 64),
-      locale: text(d.locale, 16),
-      screen: text(d.screen, 16),
-      portal: 'site',
-    });
-    try {
-      win
-        .fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true, credentials: 'omit' })
-        .then(
-          function (res) {
-            ack(msg.id, !!res && res.ok === true);
-          },
-          function () {
-            ack(msg.id, false);
-          },
-        );
-    } catch (e) {
-      ack(msg.id, false);
-    }
-    return true;
-  }
-  function event(name, data) {
-    var screen = win.screen || {};
-    return {
-      type: 'event',
-      payload: {
-        website: cfg.website,
-        hostname: win.location.hostname,
-        screen: (screen.width || 0) + 'x' + (screen.height || 0),
-        url: win.location.pathname,
-        referrer: '',
-        name: name,
-        data: data,
-      },
-    };
-  }
-  function onMessage(ev) {
-    var msg = ev.data;
-    if (ev.origin !== win.location.origin || ev.source !== frame.contentWindow) return false;
-    if (msg && msg.source === 'fate-legion' && msg.name === 'feedback') return sendNote(msg);
-    if (!msg || msg.source !== 'fate-legion' || typeof msg.name !== 'string' || !NAME_RE.test(msg.name)) return false;
-    if (blocked()) return false;
-    var data = clean(msg.data);
-    if (REF_EVENTS.indexOf(msg.name) >= 0) data.ref = referral();
-    var body = event(msg.name, data);
-    try {
-      win.fetch(cfg.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        keepalive: true,
-        credentials: 'omit',
-      }).catch(function () {});
-    } catch (e) {
-      // Counting never breaks the game.
-    }
-    return true;
-  }
-  win.addEventListener('message', onMessage);
-  return { onMessage: onMessage, blocked: blocked };
-}
-      (function () {
-        var frame = document.getElementById('game-iframe');
-        installFunnelRelay(window, frame, { host: 'icodewoodsgames.github.io', website: '0be078b4-5724-40d2-b13c-160a5840fa8a', endpoint: 'https://cloud.umami.is/api/send' });
-        // Every query tag (?ref=…, ?testAnalytics=1) rides along into the game; platform_id must stay standalone.
-        var qs = new URLSearchParams(location.search);
-        qs.set('platform_id', 'standalone');
-        frame.src = 'play/index.html?' + qs.toString();
-      })();
-    </script>
-    <!-- Playgama: the Ads SDK must load before wrap-host. -->
-    <script src="https://playgama.com/ads/common.v0.2.js"></script>
-    <script src="https://playgama.com/platform-sdk/wrap-host.v1.js"></script>
-    <script>
-      try {
-        window.PLAYGAMA_WRAP_HOST = window.PlaygamaWrapHost.init({
-          gameFrame: '#game-iframe',
-          clid: 'p_0e76b105-8cde-47e6-af44-2010b9b120fd',
-          gameId: 'fate-legion',
-          allowedGameOrigin: location.origin,
-        });
-      } catch (e) {
-        // A blocked SDK leaves the game to its own Bridge boot ceiling: play goes on without ads.
-      }
-    </script>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>命运军团 Fate Legion · 前往 Playgama</title>
+  <link rel="icon" href="favicon.svg" />
+  <!-- fate-legion#208: during Playgama qualification this door forwards to /go/fate-legion-playgama.html, which counts fl_out and opens
+       the Playgama sandbox page. Built by scripts/pack-site.mjs (QUALIFYING). -->
+  <script>
+    (function () {
+      var ref = String(new URLSearchParams(window.location.search).get('ref') || '').toLowerCase();
+      if (!/^[a-z0-9_-]{1,24}$/.test(ref)) ref = 'heybox';
+      window.location.replace('/go/fate-legion-playgama.html?ref=' + ref);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/go/fate-legion-playgama.html?ref=heybox" /></noscript>
+  <style>body{font:16px/1.6 system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#111;color:#eee}a{color:#ffd27a}</style>
+</head>
+<body>
+  <p><a href="/go/fate-legion-playgama.html?ref=heybox">正在前往 Playgama 玩《命运军团》… / Opening Fate Legion on Playgama…</a></p>
+</body>
 </html>
