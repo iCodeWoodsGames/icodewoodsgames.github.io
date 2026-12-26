@@ -17,6 +17,9 @@
   <script>
     (function () {
       var link = document.getElementById('go');
+      // fate-legion#208: the door's ?ref= (same rule as out.js) goes on to Playgama, as the owner chose in #200.
+      var ref = String(new URLSearchParams(window.location.search).get('ref') || '').toLowerCase();
+      if (/^[a-z0-9_-]{1,24}$/.test(ref)) link.href = link.getAttribute('href') + '?ref=' + ref;
       var sent = false;
       try {
         sent = !!(window.icwOut && window.icwOut.count(link));
