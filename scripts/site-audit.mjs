@@ -130,7 +130,7 @@ for (const [card] of read('index.html').matchAll(/<article class="game-card[\s\S
 const adFunded = [
   { game: 'mini-mart-rush', adFree: ['mini-mart-rush/', 'icodewoods.itch.io/mini-mart-rush', 'gamejolt.com/games/mini-mart-rush'] },
   { game: 'fate-legion', adFree: ['fate-legion/', 'icodewoods.itch.io/fate-legion', 'gamejolt.com/games/fate-legion'] },
-  { game: 'sanguo-grand-stratagem', adFree: ['sanguo-grand-stratagem/', 'icodewoods.itch.io/three-kingdoms-grand-stratagem', 'gamejolt.com/games/three-kingdoms-grand-stratagem'] },
+  { game: 'sanguo-grand-stratagem', adFree: ['sanguo-grand-stratagem/', 'icodewoods.itch.io/three-kingdoms-grand-stratagem', 'gamejolt.com/games/three-kingdoms-grand-stratagem'] },  { game: 'sanguo-conquest-rush', adFree: ['icodewoods.itch.io/three-kingdoms-conquest-rush', 'gamejolt.com/games/three-kingdoms-conquest-rush'] },
 ];
 for (const page of [...pages, ...goPages]) {
   for (const [, href] of read(page).matchAll(/href="([^"]+)"/g)) {

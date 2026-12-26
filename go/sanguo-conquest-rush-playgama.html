@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Three Kingdoms: Conquest Rush · Play free on Playgama</title>
+  <meta name="description" content="Drag your armies from city to city and unite the Three Kingdoms in 15 fast battles." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Three Kingdoms: Conquest Rush · Play free on Playgama" />
+  <meta property="og:description" content="Drag your armies from city to city and unite the Three Kingdoms in 15 fast battles." />
+  <meta property="og:image" content="https://icodewoodsgames.github.io/assets/sanguo-conquest-rush-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../favicon.svg" />
+  <noscript><meta http-equiv="refresh" content="0; url=https://playgama.ai/play/zboi7dfqiupa6q" /></noscript>
+  <style>body{font:16px/1.6 system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#111;color:#eee}a{color:#ffd27a}</style>
+</head>
+<body>
+  <!-- sanguo-conquest-rush#60: the door for English posts and listings during the Playgama qualification (D-039 6a, ?ref=<source>).
+       It counts the visit as one scr_out { to: playgama, from: <ref> } event (assets/out.js) and forwards. -->
+  <p data-game="sanguo-conquest-rush"><a id="go" href="https://playgama.ai/play/zboi7dfqiupa6q">Opening Three Kingdoms: Conquest Rush on Playgama… / 正在前往 Playgama 玩《三国：攻城略地》…</a></p>
+  <script src="../assets/out.js" data-from="go"></script>
+  <script>
+    (function () {
+      var link = document.getElementById('go');
+      // fate-legion#208: the door's ?ref= (same rule as out.js) goes on to Playgama.
+      var ref = String(new URLSearchParams(window.location.search).get('ref') || '').toLowerCase();
+      if (/^[a-z0-9_-]{1,24}$/.test(ref)) link.href = link.getAttribute('href') + '?ref=' + ref;
+      var sent = false;
+      try {
+        sent = !!(window.icwOut && window.icwOut.count(link));
+      } catch (e) {
+        // Forward regardless.
+      }
+      // keepalive lets the event finish after the page is gone; the short wait only covers browsers without it.
+      setTimeout(function () { window.location.replace(link.href); }, sent ? 250 : 0);
+    })();
+  </script>
+</body>
+</html>

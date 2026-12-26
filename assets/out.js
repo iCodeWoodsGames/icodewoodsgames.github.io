@@ -1,13 +1,13 @@
 /* sanguo-grand-stratagem#395: count clicks from our own pages to a game's ad-funded portal page (Y8, GamePix, Playgama,
    CrazyGames), where no telemetry of ours runs. One custom event in the shared games Umami website, named with the game's
-   prefix (sg_out, fl_out, mm_out, ef_out) and carrying { to, from, link: "<from>><to>" }; never a page view, so the
+   prefix (sg_out, fl_out, mm_out, ef_out, scr_out) and carrying { to, from, link: "<from>><to>" }; never a page view, so the
    website's visitor numbers stay oops-only-guy's. `from` is the script tag's data-from (home, wechat) or, on a /go/
    forwarding page, its ?ref. Same silence rules as the games and the WeChat page: nothing with Do Not Track / Global
    Privacy Control, in automated or ?e2e runs, or off the studio site; ?testAnalytics=1 forces a test send, which is
    only ever done from localhost so the report leaves it out (its TEST_HOSTS). */
 (function (win, doc) {
   var cfg = { host: 'icodewoodsgames.github.io', website: '0be078b4-5724-40d2-b13c-160a5840fa8a', endpoint: 'https://cloud.umami.is/api/send' };
-  var PREFIX = { 'sanguo-grand-stratagem': 'sg_', 'fate-legion': 'fl_', 'mini-mart-rush': 'mm_', 'echo-files': 'ef_' };
+  var PREFIX = { 'sanguo-grand-stratagem': 'sg_', 'fate-legion': 'fl_', 'mini-mart-rush': 'mm_', 'echo-files': 'ef_', 'sanguo-conquest-rush': 'scr_' };
   var PORTALS = [[/(^|\.)y8\.com$/, 'y8'], [/(^|\.)gamepix\.com$/, 'gamepix'], [/(^|\.)playgama\.(ai|com)$/, 'playgama'], [/(^|\.)crazygames\.com$/, 'crazygames']];
   var nav = win.navigator || {};
   var qs = new URLSearchParams(win.location.search);
