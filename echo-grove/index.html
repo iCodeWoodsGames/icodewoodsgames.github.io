@@ -1077,6 +1077,7 @@ try{
 }catch{saveFailed=true}
 // This browser holds none of the current progress (#43): storage is off or full, or an unreadable save could not be set aside.
 const notKept=()=>saveBlocked||saveFailed
+const keptLine=kept=>notKept()?'这个浏览器没有保存进度，关掉页面后要重新开始。':kept
 function preserveUnreadable(raw=bootRaw){
  try{localStorage.setItem(key+'-unreadable',raw)}
  catch{saveBlocked=true}
@@ -1572,7 +1573,7 @@ function book(){
  const story='<div class="story-row"><span class="lamb"><span></span></span><div><strong>小羊绒绒</strong><p>'+(found?'谢谢你送我回家！':['它在森林里迷路了。','邮局附近传来了铃声。','树屋里藏着一封信。','渡口边有小脚印。','它就在小石桥边！'][journey.stage])+'</p></div><small>'+(found?'已到家':'寻找中')+'</small></div>'
  modal('声音图鉴',story+'<div class="notebook">'+ipa.map((a,k)=>btn(pet(k)+'<b class="ipa">'+tag(k)+'</b><small>'+friends[k]+'</small>'+(journey.stats[k][1]?'<small>练习答对 '+journey.stats[k].join(' / ')+'</small>':''),'lab('+k+')','card')).join('')+'</div><p>点一位精灵，听它的声音，跟着读一读。</p>'+(!savedJourney?btn('枫叶山谷图鉴','fallBook()','quiet')+btn('星潮海湾图鉴','bayBook()','quiet')+btn('辅音册','hillBook()','quiet'):'')+btn('录音来源与标音说明','credits()','quiet'))
 }
-function settings(){modal('森林设置','<div class="actions">'+btn('配乐和环境音 · '+(s.music===false?'关':'开'),'toggleMusic();settings()','mini')+btn('角色问候 · '+(s.dialogue===false?'关':'开'),'s.dialogue=s.dialogue===false;save();settings()','mini')+btn('场景动效 · '+(s.calm?'关':'跟随系统'),'changeCalm()','mini')+'</div><p>示范语速</p>'+[1,.8].map(v=>btn((v==s.speed?tickMark('已选')+' ':'')+v+'×','s.speed='+v+';save();settings()','mini')).join(' ')+'<p>进度仅保存在此浏览器。录音只在本次跟读时使用，离开后释放。</p><div class="actions">'+btn('反馈与隐私','support()')+btn('旅程存档','backupPage()')+btn('制作与录音来源','credits()')+btn('重置旅程','resetAsk()')+'</div>')}
+function settings(){modal('森林设置','<div class="actions">'+btn('配乐和环境音 · '+(s.music===false?'关':'开'),'toggleMusic();settings()','mini')+btn('角色问候 · '+(s.dialogue===false?'关':'开'),'s.dialogue=s.dialogue===false;save();settings()','mini')+btn('场景动效 · '+(s.calm?'关':'跟随系统'),'changeCalm()','mini')+'</div><p>示范语速</p>'+[1,.8].map(v=>btn((v==s.speed?tickMark('已选')+' ':'')+v+'×','s.speed='+v+';save();settings()','mini')).join(' ')+'<p>'+keptLine('进度仅保存在此浏览器。')+'录音只在本次跟读时使用，离开后释放。</p><div class="actions">'+btn('反馈与隐私','support()')+btn('旅程存档','backupPage()')+btn('制作与录音来源','credits()')+btn('重置旅程','resetAsk()')+'</div>')}
 function resetAsk(){modal('重新出发？','<p>将清除全部章节进度、家园布置、奖励、错词和学习记录。</p>'+btn('取消','dlg.close()')+' '+btn('清除并重来','s=fresh();s.heard=[];greeted.clear();try{localStorage.removeItem(spareKey)}catch{}save(true);dlg.close();home()','go'))}
 function credits(){
  modal('声音与绘本','<p>Echo Grove · 第一章<br>插画、角色问候、配乐与环境音由 AI 生成。六个单音使用真人示范。教学图片和听辨题使用相同的例词录音。单音用于比较舌位和音色，时长以实际例词为准。单音与真人词音来自 Wikimedia Commons，已统一响度，部分录音经降噪或裁去首尾杂音。U 标记英音词条，其余含美音及其他英语口音。教学采用宽式标音，/e/ 也常写作 /ɛ/，/iː uː/ 在美式词典中也写作 /i u/。以音色为主，时长会随语境改变。</p><div class="credits">'+ipa.map((v,k)=>{const [url,by,lic,link]=sources[k];return '<p><a target="_blank" rel="noopener" href="'+url+'">'+tag(k)+'</a> · '+by+' · <a target="_blank" rel="noopener" href="'+link+'">'+lic+'</a></p>'}).join('')+bank.map((a,i)=>{let [url,by,lic,link]=sources[a];return '<p><a target="_blank" rel="noopener" href="'+url+'">'+(a.startsWith('U')?'U · ':'')+word(i)+'</a> · '+(by||'Wikimedia Commons')+' · '+(link?'<a target="_blank" rel="noopener" href="'+link+'">'+lic+'</a>':lic)+'</p>'}).join('')+'</div>')
@@ -5568,7 +5569,7 @@ function support(){
 const openChapters=1,chapterDoors={}
 function chapterPreview(c){
  window.countStep?.('preview')
- modal(chapterDefs()[c-1][0],'<div class="eyebrow">CHAPTER '+String(c).padStart(2,'0')+' · '+courseLabels[c-1]+'</div><p>这一章还没开放。</p><p>网页版现在可以免费玩完整的第一章，陪芽芽把小羊绒绒带回家。</p><p>后面的章节怎么开放，定好后会写在这里。进度一直留在这个浏览器里。</p><div class="actions">'+btn('看看其他章节','chapterShelf()','mini')+go('回到第一章','pathGo(0)')+'</div>')
+ modal(chapterDefs()[c-1][0],'<div class="eyebrow">CHAPTER '+String(c).padStart(2,'0')+' · '+courseLabels[c-1]+'</div><p>这一章还没开放。</p><p>网页版现在可以免费玩完整的第一章，陪芽芽把小羊绒绒带回家。</p><p>后面的章节怎么开放，定好后会写在这里。'+keptLine('进度一直留在这个浏览器里。')+'</p><div class="actions">'+btn('看看其他章节','chapterShelf()','mini')+go('回到第一章','pathGo(0)')+'</div>')
 }
 // Daily rounds, accents, new-word checks and the album's mixed rounds draw on every chapter's clips, so they open with the later chapters.
 function practicePreview(){
