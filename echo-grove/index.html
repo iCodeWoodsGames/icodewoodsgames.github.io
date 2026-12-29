@@ -1065,7 +1065,7 @@ const sound=n=>Math.floor(n/20)*2+n%2,word=n=>bank[n].replace(/^[UV]/,''),trans=
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 $('#dust').innerHTML=Array.from({length:30},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:-${Math.random()*9}s"></i>`).join('')
 const key='echo-grove-1.0',fresh=()=>({stage:0,pos:0,mode:'intro',stats:ipa.map(()=>[0,0]),pre:[],post:[],errors:[],seen:[],speed:1})
-let s=fresh(),player=new Audio(),timer,review=null,active=false,loadWarning=false,bootRaw=null,saveBlocked=false,knownSave=null
+let s=fresh(),player=new Audio(),timer,review=null,active=false,loadWarning=false,bootRaw=null,saveBlocked=false,saveFailed=false,knownSave=null
 try{
  const raw=bootRaw=knownSave=localStorage.getItem(key)
  if(raw){
@@ -1074,7 +1074,9 @@ try{
    preserveUnreadable()
   }
  }
-}catch{loadWarning=true}
+}catch{saveFailed=true}
+// This browser holds none of the current progress (#43): storage is off or full, or an unreadable save could not be set aside.
+const notKept=()=>saveBlocked||saveFailed
 function preserveUnreadable(raw=bootRaw){
  try{localStorage.setItem(key+'-unreadable',raw)}
  catch{saveBlocked=true}
@@ -1150,9 +1152,9 @@ function save(replace=false){
  if(savedJourney)return
  if(!replace&&newerSave())return offerNewerSave()
  if(saveBlocked)return note('无法备份旧存档，请先导出本次进度。')
- try{writeSave(JSON.stringify(s))}catch{note('浏览器未允许保存进度')}
+ try{writeSave(JSON.stringify(s))}catch{saveFailed=true;note('浏览器未允许保存进度')}
  syncPrefetch()}
-function writeSave(raw){localStorage.setItem(key,raw);knownSave=raw}
+function writeSave(raw){localStorage.setItem(key,raw);knownSave=raw;saveFailed=false}
 // The stored save when this tab neither read nor wrote it, else null.
 function newerSave(){
  let raw
@@ -1560,7 +1562,7 @@ const score=a=>a.filter(t=>t[1]).length
 function end(){
  let days=Math.max(0,7-Math.floor((Date.now()-s.date)/86400000))
  const baseline=s.repeat&&s.firstPost
- sheet(s.repeat?'七日复测完成了！':'小羊绒绒到家了！',chapterFriends()+'<div class="grid">'+[baseline||s.pre,s.post].map((a,i)=>!i&&!a.length?'<div class="card"><small>森林新朋友</small><div class="stat">'+s.seen.length+' / 6</div><small>已结识的精灵</small><small>点上方精灵重温声音</small></div>':'<div class="card"><small>'+(i?s.repeat?'七日复测':'结业听辨':baseline?'首次结业':'出发前')+'</small><div class="stat">'+score(a)+' / 6</div>'+a.map(([n,b])=>'<small>'+word(n)+' '+tag(sound(n))+' '+(b?tickMark('听对了'):'· 再练')+'</small>').join('')+'</div>').join('')+'</div>'+postCard(1)+'<div class="actions">'+onwardChapter(1)+btn(s.errors.length?'重听错词 · '+s.errors.length:'混合练习','practice()')+'</div><details class="practice-more"><summary>重温故事与声音</summary><div class="actions">'+btn('回看小羊回家','world(true)')+btn('重温精灵初遇','book()')+btn('森林家园','den()')+'</div>'+(days?'<small>距离下一次记忆复测还有 '+days+' 天</small>':'')+'</details>'+chapterLetter()+(days?'':btn('开始七日复测','retest()'))+'<small>进度保存在本机</small>','CHAPTER 01 · 本章完成')
+ sheet(s.repeat?'七日复测完成了！':'小羊绒绒到家了！',chapterFriends()+'<div class="grid">'+[baseline||s.pre,s.post].map((a,i)=>!i&&!a.length?'<div class="card"><small>森林新朋友</small><div class="stat">'+s.seen.length+' / 6</div><small>已结识的精灵</small><small>点上方精灵重温声音</small></div>':'<div class="card"><small>'+(i?s.repeat?'七日复测':'结业听辨':baseline?'首次结业':'出发前')+'</small><div class="stat">'+score(a)+' / 6</div>'+a.map(([n,b])=>'<small>'+word(n)+' '+tag(sound(n))+' '+(b?tickMark('听对了'):'· 再练')+'</small>').join('')+'</div>').join('')+'</div>'+postCard(1)+'<div class="actions">'+onwardChapter(1)+btn(s.errors.length?'重听错词 · '+s.errors.length:'混合练习','practice()')+'</div><details class="practice-more"><summary>重温故事与声音</summary><div class="actions">'+btn('回看小羊回家','world(true)')+btn('重温精灵初遇','book()')+btn('森林家园','den()')+'</div>'+(days&&!notKept()?'<small>距离下一次记忆复测还有 '+days+' 天</small>':'')+'</details>'+chapterLetter()+(days?'':btn('开始七日复测','retest()'))+(notKept()?'<small><span class="whole">这个浏览器没有保存进度，</span><span class="whole">关掉页面后要重新开始</span></small>':'<small>进度保存在本机</small>'),'CHAPTER 01 · 本章完成')
 }
 function retest(){if(!s.repeat&&s.post.length===6)s.firstPost=s.post;s.post=[];s.repeat=true;startTest()}
 function practice(){dlg.close();review={queue:s.errors.length?shuffle([...s.errors]):shuffle(ipa.map((_,k)=>sample(k)+2*Math.floor(Math.random()*10))),pos:0};question()}
@@ -2790,7 +2792,7 @@ function shopMenu(){
   const label=current?'继续':rows?tickMark('已完成')+' '+rows.filter(row=>row.ok).length+' / '+rows.length:(i===3?6:4)+' 题'
   return btn('<small>0'+(i+1)+'</small><b>'+title+'</b><span>'+label+'</span>',current?'shopResume()':i===3?'forgeStart()':'shopStart('+i+')','card '+(current?'current':rows?'studied':''),state.run&&!current?'disabled':'')
  }).join('')
- const guide=state.run?'进度已保存，点「继续」接着练。':finished?'风铃装好了！再练一次，换一批词。':'帮松鼠果果串风铃，每组收集一枚铃铛。'
+ const guide=state.run?(notKept()?'':'进度已保存，')+'点「继续」接着练。':finished?'风铃装好了！再练一次，换一批词。':'帮松鼠果果串风铃，每组收集一枚铃铛。'
  main.innerHTML='<section class="sheet bench"><header>'+backBtn('home()','mini')+'<b>声音工坊</b>'+btn(icon('book')+'旅程','journeyAlbum()','mini')+'</header><div class="eyebrow">CHAPTER 08 · 音素拼读</div><div class="benchScene">'+bellChain()+'</div><p>'+guide+'</p><div class="benchDemo">'+shopLine(shopLexicon.get('peach'))+btn(icon('play')+'听 peach','popPlay(1,0,this,1)','listen')+'</div><small>三个音连成一拍。/tʃ/ 是一个音。</small><div class="hillList">'+sets+'</div>'+(finished?postCard(8)+onwardChapter(8):'')+'</section>'
  save();window.scrollTo(0,0)
  if(state.run)shopResume()
@@ -3236,6 +3238,7 @@ function mailStatus(){
 }
 // Until the first letter is read, chapter one's end screen says what tomorrow's letter is about.
 function chapterLetter(){
+ if(notKept()&&!dueCards().length)return ''
  const box=mailbox(),due=Object.entries(box.cards).filter(([id])=>openCard(id)).map(([,a])=>a.due)
  if(box.last||!due.length||Math.min(...due)!==groveDay()+1)return mailStatus()
  return '<div class="mailStatus"><small>明天芽芽会寄来一封信，听听今天的六个音还记不记得。</small></div>'
@@ -5585,4 +5588,5 @@ bootRaw=null
 if(chapterClips)watchArt()
 usage.open({lambHome:(savedJourney||s).mode==='end'||!!(savedJourney||s).repeat})
 if(loadWarning)note('存档读取异常，请在设置里检查或导入备份。')
+else if(notKept())note('浏览器未允许保存进度')
 </script></html>
