@@ -125,6 +125,40 @@ for (const [card] of read('index.html').matchAll(/<article class="game-card[\s\S
   }
 }
 
+// #7: the hero's title count, language maximum and device claims are derived from the cards. data-device: any (phone and
+// desktop), desktop (portfolio `screen: desktop`) or print (not a browser title, so not counted).
+const home = read('index.html');
+const homeCards = [...home.matchAll(/<article class="game-card[\s\S]*?<\/article>/g)].map(([card]) => ({
+  game: card.match(/data-game="([^"]+)"/)?.[1],
+  device: card.match(/^[^>]* data-device="(any|desktop|print)"/)?.[1],
+  live: /^[^>]* data-status="live"/.test(card),
+  marked: card.includes('Desktop Only</span>') && card.includes('仅限电脑</span>'),
+  languages: Math.max(0, ...[...card.matchAll(/<span class="tag">([^<]*)<\/span>/g)].map(([, tag]) => {
+    const count = tag.match(/^(\d+) Languages$/);
+    if (count) return Number(count[1]);
+    const names = tag.split(' / ');
+    return names.every((name) => /^([A-Z]{2}|中文|简体|繁體|简体中文)$/.test(name)) ? names.length : 0;
+  })),
+}));
+for (const { game, device, marked, languages } of homeCards) {
+  if (!device) failures.push(`index.html: ${game} needs data-device="any|desktop|print" (#7)`);
+  if ((device === 'desktop') !== marked) failures.push(`index.html: ${game} is data-device="${device}" but its card ${marked ? 'says' : 'does not say'} Desktop Only / 仅限电脑 (#7)`);
+  if (!languages) failures.push(`index.html: ${game} needs a language tag such as "EN / 中文" or "7 Languages" (#7)`);
+}
+const browserCards = homeCards.filter(({ device, live }) => live && device !== 'print');
+const maxLanguages = Math.max(...browserCards.map(({ languages }) => languages));
+const hero = home.match(/<header class="hero">[\s\S]*?<\/header>/)?.[0] ?? '';
+const heroClaims = [`>${browserCards.length} Browser Titles<`, `>${browserCards.length} 款原创网页游戏<`, `>Up to ${maxLanguages} Languages`, `>最多 ${maxLanguages} 种语言`];
+if (browserCards.some(({ device }) => device === 'desktop')) {
+  heroClaims.push('Some Desktop Only<', '部分仅限电脑<');
+  for (const [page, pattern] of [['index.html', /全端|所有设备|任何设备|(every|any|all) devices?\b/i], ['wechat/index.html', /[。，]手机打开就能玩/]]) {
+    if (pattern.test(read(page))) failures.push(`${page} matches ${pattern}, but some games are desktop only (#7)`);
+  }
+}
+for (const claim of heroClaims) {
+  if (!hero.includes(claim)) failures.push(`index.html: the hero must say "${claim.replace(/[<>]/g, '')}" to match the game cards (#7)`);
+}
+
 // D-039: an ad-funded game (portfolio archetype iaa-web-game) is promoted only through a build that shows ads, so no page
 // links its ad-free builds: the studio-site copy (it stays up only for links already out there), itch.io or Game Jolt.
 const adFunded = [
