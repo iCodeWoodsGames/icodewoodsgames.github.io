@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <!-- WeChat landing page (阅读原文). Each card: data-game = the id in ~/StudioHQ/portfolio.yaml, data-status playable|soon.
+       小工具 (#tools): the same cards for the studio's browser tools; an article about a tool points 阅读原文 at #tools.
        When a game becomes playable from mainland China, move its card to 现在就能玩 with a play link tagged ref=wechat (StudioHQ playbooks/archetypes/web-game.md, After launch). -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -109,6 +110,27 @@
         <p>奇幻肉鸽自走棋：酒馆招募英雄、凑阵营羁绊、打 Boss，一局十几分钟，手机电脑都能玩。</p>
         <a class="play" href="https://playgama.ai/play/bekt2bnfo3rbgc?ref=wechat">在 Playgama 直接玩，不用下载</a>
         <p class="play-note">游戏会自动显示中文，Playgama 网站本身是英文的</p>
+      </div>
+    </article>
+
+    <h2 id="tools">小工具（在电脑浏览器里用）</h2>
+    <article class="card" data-game="cleanprint" data-status="playable">
+      <img src="../assets/cleanprint-card.webp" alt="CleanPrint：直接打印只有 1 页，CleanPrint 完整 2 页" loading="lazy" />
+      <div class="card-body">
+        <h3>🖨️ CleanPrint</h3>
+        <p>把 ChatGPT、DeepSeek 等 6 个 AI 网站的对话和普通网页文章存成干净的 PDF：长代码自动换行，表格不缺列。免费版不限次数，内容不离开你的浏览器。</p>
+        <a class="play" href="https://microsoftedge.microsoft.com/addons/detail/niahhcohdbfbndndfabaffkojngfldag?ref=wechat">装到 Edge</a>
+        <a class="play" style="margin-top:10px" href="https://addons.mozilla.org/zh-CN/firefox/addon/cleanprint-ai-chat-to-pdf/?ref=wechat">装到 Firefox</a>
+        <p class="play-note">手机上看到这里的话，回到电脑后在扩展商店里搜 CleanPrint 就行</p>
+      </div>
+    </article>
+
+    <article class="card" data-game="redacstep" data-status="playable">
+      <img src="../assets/redacstep-card.webp" alt="RedacStep：左边是原来的页面，右边是自动打码后的截图" loading="lazy" />
+      <div class="card-body">
+        <h3>🛡️ RedacStep</h3>
+        <p>边操作边截图，自动写成步骤说明；截图前先把邮箱、电话、密钥糊掉，全程在你自己的电脑上完成。</p>
+        <a class="play" href="https://963239327.github.io/redacstep-web/?ref=wechat">看介绍和安装方法</a>
       </div>
     </article>
 
