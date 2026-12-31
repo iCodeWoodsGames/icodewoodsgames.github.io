@@ -1,0 +1,54 @@
+# Temporary (iCodeWoodsGames/echo-grove#63): install the published Store app on Windows, start it twice, keep screenshots.
+name: Store install test
+on:
+  push:
+    branches: [test/msstore-install]
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-11-arm, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Install from the Store and start
+        run: |
+          Add-Content C:\Windows\System32\drivers\etc\hosts "`n0.0.0.0 cloud.umami.is`n0.0.0.0 api-gateway.umami.dev"
+          ipconfig /flushdns | Out-Null
+          New-Item -ItemType Directory shots | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($n) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $i.Save("$PWD\shots\$n.png"); "shot $n $($b.Width)x$($b.Height)"
+          }
+          function Windows { Get-Process | Where-Object MainWindowTitle | Select-Object ProcessName, MainWindowTitle | Format-Table -AutoSize | Out-String }
+          winget --version
+          winget install --id 9NR7S3L853RS --source msstore --accept-package-agreements --accept-source-agreements --disable-interactivity
+          "winget exit $LASTEXITCODE"
+          $p = Get-AppxPackage iCodeWoods.EchoGrove
+          $p | Format-List Name, Version, Architecture, SignatureKind, Status, InstallLocation
+          if (-not $p) { Shot 'no-app'; exit 1 }
+          $id = "$($p.PackageFamilyName)!$((Get-AppxPackageManifest $p).Package.Applications.Application.Id)"
+          "app $id"
+          foreach ($n in 1, 2) {
+            Start-Process "shell:AppsFolder\$id"
+            Start-Sleep 30; Shot "start-$n-30s"; Windows
+            Start-Sleep 20; Shot "start-$n-50s"
+            Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object CommandLine -match 'app-id|app=' | ForEach-Object { $_.CommandLine.Substring(0, [Math]::Min(400, $_.CommandLine.Length)) }
+            Get-Process msedge, EchoGrove -ErrorAction SilentlyContinue | Stop-Process -Force
+            Start-Sleep 5
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.os }}
+          path: shots
+          retention-days: 7
