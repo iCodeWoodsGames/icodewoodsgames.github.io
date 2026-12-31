@@ -79,7 +79,8 @@ jobs:
               if ($r) { Press $r; Start-Sleep 4; Shot ('{0:d2}-mic' -f $i); "TEXT " + (Texts); "BUTTONS " + ((Buttons | ForEach-Object { $_.Current.Name }) -join ' | ') }
               break
             }
-            $go = $all | Where-Object { $_.Current.Name -match '进入森林|进邮局|下一|继续|读好了|口型|例词|认识|准备好|开始|听懂|试试|去' } | Select-Object -Last 1
+            $go = $all | Where-Object { $_.Current.Name -notmatch '旅程印章|插画|全部章节|每日练习|森林家园|图鉴|音乐|设置|反馈|家园|返回|关闭|慢速|再听|再看|学过音标|Minimize|Maximize|Close|Settings|^听' } | Select-Object -Last 1
+            if ($i -eq 1) { $go = $all | Where-Object { $_.Current.Name -match '进入森林' } | Select-Object -First 1 }
             if (-not $go) { $go = $all | Where-Object { $_.Current.Name -match '芽芽|麦粒' } | Select-Object -Last 1 }
             if (-not $go) { 'NOTHING TO PRESS'; break }
             Press $go; Shot ('{0:d2}-step' -f $i); "BUTTONS " + ((Buttons | ForEach-Object { $_.Current.Name }) -join ' | ')
