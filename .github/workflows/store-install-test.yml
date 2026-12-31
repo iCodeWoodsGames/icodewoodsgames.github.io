@@ -75,7 +75,7 @@ jobs:
             if ($rec -and -not $recorded) {
               $recorded = $true; Press $rec; Shot ('{0:d2}-record' -f $i); "TEXT " + (Texts)
               $all = @(Buttons); "BUTTONS " + (($all | ForEach-Object { $_.Current.Name }) -join ' | ')
-              $r = $all | Where-Object { $_.Current.Name -match '录音|开始录|录一' } | Select-Object -First 1
+              $r = $all | Where-Object { $_.Current.Name -match '录下跟读' } | Select-Object -First 1
               if ($r) { Press $r; Start-Sleep 4; Shot ('{0:d2}-mic' -f $i); "TEXT " + (Texts); "BUTTONS " + ((Buttons | ForEach-Object { $_.Current.Name }) -join ' | ') }
               break
             }
