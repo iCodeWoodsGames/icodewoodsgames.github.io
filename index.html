@@ -230,6 +230,8 @@
       gap: 8px;
       pointer-events: none;
     }
+    /* For covers with the title along the top edge. */
+    .badge-row.low { top: auto; bottom: 8px; }
     .chip {
       padding: 4px 10px;
       border-radius: 999px;
@@ -495,7 +497,7 @@
               <img src="./assets/fate-legion-cover.jpg" alt="Fate Legion — Fantasy Roguelite Auto-Battler" loading="lazy" />
             </picture>
             <video muted loop playsinline preload="none" poster="./assets/fate-legion-cover.jpg"></video>
-            <div class="badge-row">
+            <div class="badge-row low">
               <span class="chip live">● <span data-i18n-en>Live · Free in Browser</span><span data-i18n-zh>已上线 · 浏览器免费玩</span></span>
               <button type="button" class="chip vid" data-gallery="fate-legion">🎬 <span data-i18n-en>Preview &amp; Shots</span><span data-i18n-zh>视频 &amp; 截图</span></button>
             </div>
