@@ -1,6 +1,6 @@
-# A Microsoft Store package for an app on this site, for when PWABuilder's own service is down
-# (iCodeWoodsGames/echo-grove#63): PWABuilder's packager at a pinned commit, on a Windows runner. It runs here because
-# this repository is public, so its runners are free. The game's scripts/msstore-package.mjs --runner starts it.
+# A Microsoft Store package of an app on this site without PWABuilder's service, which can be down for days
+# (iCodeWoodsGames/echo-grove#63). It runs here because this repository is public, so its Windows runners are free.
+# The game's scripts/msstore-package.mjs --runner starts it and fetches the result.
 name: Store package
 run-name: Store package ${{ inputs.id }}
 on:
@@ -17,46 +17,39 @@ permissions:
 jobs:
   package:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     defaults:
       run:
         shell: pwsh
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: pwa-builder/PWABuilder
-          ref: 059265afcfce26ec7887c4d0b9619018e852d900
-          sparse-checkout: apps/pwabuilder-microsoft-store
+          sparse-checkout: scripts
           persist-credentials: false
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-node@v4
         with:
-          dotnet-version: 10.0.x
-      - name: Build the packager
-        working-directory: apps/pwabuilder-microsoft-store
-        run: dotnet build PWABuilder.MicrosoftStore.csproj -c Debug -v quiet
-      - name: Make the package
-        working-directory: apps/pwabuilder-microsoft-store
+          node-version: 24
+      - name: Pack
         env:
-          ASPNETCORE_ENVIRONMENT: Development
-          ASPNETCORE_URLS: http://localhost:5000
           OPTIONS: ${{ inputs.options }}
         run: |
-          $sdk = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makeappx.exe' | Sort-Object FullName | Select-Object -Last 1
-          $env:AppSettings__WindowsSdkDirectory = $sdk.DirectoryName
-          $env:AppSettings__OutputDirectory = $env:RUNNER_TEMP
-          $log = Join-Path $env:RUNNER_TEMP packager.log
-          $app = Start-Process dotnet -ArgumentList 'run', '--no-build', '--no-launch-profile', '-c', 'Debug' -RedirectStandardOutput $log -RedirectStandardError "$log.err" -PassThru
-          foreach ($i in 1..30) { if (Test-NetConnection localhost -Port 5000 -InformationLevel Quiet -WarningAction SilentlyContinue) { break }; Start-Sleep 2 }
-          $body = Join-Path $env:RUNNER_TEMP options.json
-          [IO.File]::WriteAllText($body, $env:OPTIONS)
-          $zip = Join-Path $env:RUNNER_TEMP pwabuilder.zip
-          $status = curl.exe -sS -o $zip -w '%{http_code}' --max-time 600 -H 'Content-Type: application/json' --data-binary "@$body" http://localhost:5000/msix/generatezip
-          Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
-          Get-Content $log, "$log.err" -Tail 80
-          if ($status -ne '200') { Write-Host "Packager answered ${status}:"; Get-Content $zip -TotalCount 40; exit 1 }
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          npm install --no-save --silent sharp@0.34.5
+          [IO.File]::WriteAllText("$PWD\options.json", $env:OPTIONS)
+          $o = $env:OPTIONS | ConvertFrom-Json
+          node scripts/store-package.mjs options.json app
+          $sdk = (Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makeappx.exe' | Sort-Object FullName | Select-Object -Last 1).DirectoryName
+          & "$sdk\makepri.exe" createconfig /cf priconfig.xml /dq $o.resourceLanguage.Split(',')[0] /pv 10.0.0 /o
+          (Get-Content priconfig.xml) | Where-Object { $_ -notmatch 'autoResourcePackage' } | Set-Content priconfig.xml
+          & "$sdk\makepri.exe" new /pr app /cf priconfig.xml /mn app\AppxManifest.xml /of app\resources.pri /o
+          New-Item -ItemType Directory bundle, out | Out-Null
+          & "$sdk\makeappx.exe" pack /d app /p bundle\App.msix /o
+          & "$sdk\makeappx.exe" bundle /bv "$($o.version).0" /d bundle /p "out\$($o.packageId).msixbundle" /o
+          Compress-Archive out\* pwabuilder.zip
       - uses: actions/upload-artifact@v4
         with:
           name: store-package
-          path: ${{ runner.temp }}/pwabuilder.zip
+          path: pwabuilder.zip
           if-no-files-found: error
           retention-days: 7
