@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-11-arm, windows-latest]
+        os: [windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     defaults:
@@ -35,6 +35,7 @@ jobs:
           function Windows { Get-Process | Where-Object MainWindowTitle | Select-Object ProcessName, MainWindowTitle | Format-Table -AutoSize | Out-String }
           reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock /v AllowDevelopmentWithoutDevLicense /t REG_DWORD /d 1 /f
           reg add HKLM\SOFTWARE\Policies\Microsoft\Edge /v HideFirstRunExperience /t REG_DWORD /d 1 /f
+          reg add HKLM\SOFTWARE\Policies\Microsoft\Edge /v TranslateEnabled /t REG_DWORD /d 0 /f
           gh run download 52925619029 -R $env:GITHUB_REPOSITORY -n store-package -D pkg
           Expand-Archive pkg\pwabuilder.zip pkg\z
           $bundle = (Get-ChildItem pkg\z -Recurse -Filter *.msixbundle)[0]
@@ -51,14 +52,44 @@ jobs:
           if (-not $p) { Shot 'no-app'; exit 1 }
           $id = "$($p.PackageFamilyName)!$(([xml](Get-Content C:\echo-app\AppxManifest.xml)).Package.Applications.Application.Id)"
           "app $id"
-          foreach ($n in 1, 2) {
-            Start-Process "shell:AppsFolder\$id"
-            Start-Sleep 30; Shot "start-$n-30s"; Windows
-            Start-Sleep 20; Shot "start-$n-50s"
-            Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object CommandLine -match 'app-id|app=' | ForEach-Object { $_.CommandLine.Substring(0, [Math]::Min(400, $_.CommandLine.Length)) }
-            Get-Process msedge, EchoGrove -ErrorAction SilentlyContinue | Stop-Process -Force
-            Start-Sleep 5
+          Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+          $A = [System.Windows.Automation.AutomationElement]; $T = [System.Windows.Automation.TreeScope]
+          function Win { $A::RootElement.FindAll($T::Children, [System.Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.ClassName -like 'Chrome_WidgetWin*' -and $_.Current.Name -match 'Echo Grove|回声森林' } | Select-Object -First 1 }
+          function Buttons {
+            $c = New-Object System.Windows.Automation.PropertyCondition $A::ControlTypeProperty, ([System.Windows.Automation.ControlType]::Button)
+            (Win).FindAll($T::Descendants, $c) | Where-Object { $_.Current.IsEnabled -and $_.Current.Name }
           }
+          function Texts {
+            $c = New-Object System.Windows.Automation.PropertyCondition $A::ControlTypeProperty, ([System.Windows.Automation.ControlType]::Text)
+            ((Win).FindAll($T::Descendants, $c) | ForEach-Object { $_.Current.Name }) -join ' / '
+          }
+          function Press($b) { "PRESS $($b.Current.Name)"; $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 3 }
+          function Start-App { Start-Process "shell:AppsFolder\$id"; Start-Sleep 25; $null = Buttons; Start-Sleep 4 }
+          Start-App
+          $no = Buttons | Where-Object { $_.Current.Name -match "Don.t allow" } | Select-Object -First 1
+          if ($no) { Press $no }
+          Shot '00-title'; "BUTTONS " + ((Buttons | ForEach-Object { $_.Current.Name }) -join ' | ')
+          $recorded = $false
+          foreach ($i in 1..14) {
+            $all = @(Buttons); $rec = $all | Where-Object { $_.Current.Name -match '录下对比' } | Select-Object -First 1
+            if ($rec -and -not $recorded) {
+              $recorded = $true; Press $rec; Shot ('{0:d2}-record' -f $i); "TEXT " + (Texts)
+              $all = @(Buttons); "BUTTONS " + (($all | ForEach-Object { $_.Current.Name }) -join ' | ')
+              $r = $all | Where-Object { $_.Current.Name -match '^(开始)?录(音|制)|按下录音|开始录' } | Select-Object -First 1
+              if ($r) { Press $r; Start-Sleep 4; Shot ('{0:d2}-mic' -f $i); "TEXT " + (Texts); "BUTTONS " + ((Buttons | ForEach-Object { $_.Current.Name }) -join ' | ') }
+              break
+            }
+            $go = $all | Where-Object { $_.Current.Name -match '进入森林|进邮局|下一|继续|读好了|口型|例词|认识|准备好|开始|听懂|试试|去' } | Select-Object -Last 1
+            if (-not $go) { $go = $all | Where-Object { $_.Current.Name -match '芽芽|麦粒' } | Select-Object -Last 1 }
+            if (-not $go) { 'NOTHING TO PRESS'; break }
+            Press $go; Shot ('{0:d2}-step' -f $i); "BUTTONS " + ((Buttons | ForEach-Object { $_.Current.Name }) -join ' | ')
+          }
+          Start-Sleep 5
+          "CLOSE"; (Win).GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close(); Start-Sleep 8
+          "still open: $([bool](Win))"
+          Start-App; Shot '90-reopened'; "BUTTONS " + ((Buttons | ForEach-Object { $_.Current.Name }) -join ' | '); "TEXT " + (Texts)
+          $go = Buttons | Where-Object { $_.Current.Name -match '进入森林|继续' } | Select-Object -First 1
+          if ($go) { Press $go; Shot '91-resumed'; "TEXT " + (Texts) }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
