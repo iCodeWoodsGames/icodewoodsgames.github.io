@@ -5,6 +5,7 @@ on:
     branches: [test/msstore-install]
 permissions:
   contents: read
+  actions: read
 jobs:
   install:
     strategy:
@@ -17,7 +18,9 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - name: Install from the Store and start
+      - name: Register the uploaded package and start
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           Add-Content C:\Windows\System32\drivers\etc\hosts "`n0.0.0.0 cloud.umami.is`n0.0.0.0 api-gateway.umami.dev"
           ipconfig /flushdns | Out-Null
@@ -30,13 +33,23 @@ jobs:
             $i.Save("$PWD\shots\$n.png"); "shot $n $($b.Width)x$($b.Height)"
           }
           function Windows { Get-Process | Where-Object MainWindowTitle | Select-Object ProcessName, MainWindowTitle | Format-Table -AutoSize | Out-String }
-          winget --version
-          winget install --id 9NR7S3L853RS --source msstore --accept-package-agreements --accept-source-agreements --disable-interactivity
-          "winget exit $LASTEXITCODE"
+          reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock /v AllowDevelopmentWithoutDevLicense /t REG_DWORD /d 1 /f
+          reg add HKLM\SOFTWARE\Policies\Microsoft\Edge /v HideFirstRunExperience /t REG_DWORD /d 1 /f
+          gh run download 52925619029 -R $env:GITHUB_REPOSITORY -n store-package -D pkg
+          Expand-Archive pkg\pwabuilder.zip pkg\z
+          $bundle = (Get-ChildItem pkg\z -Recurse -Filter *.msixbundle)[0]
+          Get-FileHash $bundle | Format-List Hash
+          Copy-Item $bundle pkg\b.zip; Expand-Archive pkg\b.zip pkg\b
+          Copy-Item (Get-ChildItem pkg\b -Filter *.msix)[0] pkg\a.zip; Expand-Archive pkg\a.zip C:\echo-app
+          Remove-Item C:\echo-app\AppxBlockMap.xml, 'C:\echo-app\[[]Content_Types[]].xml' -ErrorAction SilentlyContinue
+          (Get-Item 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe').VersionInfo.ProductVersion
+          Get-ChildItem C:\echo-app -Recurse -File | Select-Object -First 20 FullName | Format-Table -HideTableHeaders
+          powershell -NoProfile -Command "Add-AppxPackage -Register C:\echo-app\AppxManifest.xml"
+          Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue
           $p = Get-AppxPackage iCodeWoods.EchoGrove
           $p | Format-List Name, Version, Architecture, SignatureKind, Status, InstallLocation
           if (-not $p) { Shot 'no-app'; exit 1 }
-          $id = "$($p.PackageFamilyName)!$((Get-AppxPackageManifest $p).Package.Applications.Application.Id)"
+          $id = "$($p.PackageFamilyName)!$(([xml](Get-Content C:\echo-app\AppxManifest.xml)).Package.Applications.Application.Id)"
           "app $id"
           foreach ($n in 1, 2) {
             Start-Process "shell:AppsFolder\$id"
