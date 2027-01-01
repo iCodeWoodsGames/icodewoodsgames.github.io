@@ -25,6 +25,11 @@ const required = [
   },
   {
     page: 'privacy.html',
+    pattern: /^\s*header \{[^}]*flex-wrap: wrap/m,
+    why: 'the header must wrap, or the Home button runs off 360 px phones (#8)',
+  },
+  {
+    page: 'privacy.html',
     pattern: /<strong>Umami<\/strong>[\s\S]*<strong>Umami<\/strong>/,
     why: 'the games send Umami funnel events (fate-legion#67, mini-mart-rush#146); both languages must name Umami',
   },
