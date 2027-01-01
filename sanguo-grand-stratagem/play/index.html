@@ -7,8 +7,8 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Three Kingdoms: Grand Stratagem · 三国·天下弈</title>
     
-    <script async src="https://bridge.playgama.com/v2/stable/playgama-bridge.js"></script>
-    <script>window.__PORTAL_TARGET__="playgama";window.__APP_VERSION__="1.0.34";</script>
+    <script async src="https://bridge.playgama.com/v2/stable/playgama-bridge.js" onerror="window.bridge={initialize:function(){return Promise.reject(new Error('Playgama Bridge did not load'))}}"></script>
+    <script>window.__PORTAL_TARGET__="playgama";window.__APP_VERSION__="1.0.35";</script>
     <script>window.__ANALYTICS_CONFIG__={"gaGameKey":"668438283ba938985c7d62f461053c62","gaSecretKey":"1baedbb2c099bfcf3de779dbe8bea1ad6d18b86c","gaSandbox":false};</script>
 <script>
       try {
@@ -17,13 +17,23 @@
         if (localStorage.getItem('sg_colorblind_v1') === '1') document.documentElement.classList.add('sg-colorblind');
       } catch (e) {}
     </script>
-    <script type="module" crossorigin src="./assets/index-CdWGPcl6.js"></script>
+    <style>
+      .boot-loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; background: #0f141c; color: #e8c66a; text-align: center; font-family: 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif; }
+      .theme-sepia .boot-loader { background: #14100d; }
+      .boot-loader b { font-size: 34px; letter-spacing: 4px; }
+      .boot-loader span { font-size: 17px; }
+      .boot-loader i { width: 120px; height: 3px; margin-top: 12px; border-radius: 2px; background: #e8c66a; animation: boot-pulse 1.2s ease-in-out infinite alternate; }
+      @keyframes boot-pulse { from { transform: scaleX(0.2); opacity: 0.5; } }
+      @media (prefers-reduced-motion: reduce) { .boot-loader i { animation: none; } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DNqYcUOm.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/react-vendor-CEfoZQ0_.js">
-    <link rel="modulepreload" crossorigin href="./assets/game-data-CFb6Wbxx.js">
-    <link rel="modulepreload" crossorigin href="./assets/game-core-BB38bq9R.js">
+    <link rel="modulepreload" crossorigin href="./assets/game-data-CHjkWrkr.js">
+    <link rel="modulepreload" crossorigin href="./assets/game-core-BJpg95g0.js">
     <link rel="stylesheet" crossorigin href="./assets/index-C2gqYJiw.css">
   </head>
   <body>
-    <div id="root"></div>
+    <!-- #497 Shown until React's first render, which waits for the Bridge on Playgama; no words, so no language to pick. -->
+    <div id="root"><div class="boot-loader" data-testid="boot-loader"><b lang="zh-CN">三国·天下弈</b><span lang="en">Three Kingdoms: Grand Stratagem</span><i></i></div></div>
   </body>
 </html>

@@ -1,0 +1,55 @@
+# A Microsoft Store package of an app on this site without PWABuilder's service, which can be down for days
+# (iCodeWoodsGames/echo-grove#63). It runs here because this repository is public, so its Windows runners are free.
+# The game's scripts/msstore-package.mjs --runner starts it and fetches the result.
+name: Store package
+run-name: Store package ${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Any unique text, to find the run by
+        required: true
+      options:
+        description: The JSON body PWABuilder's /msix/generatezip takes
+        required: true
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Pack
+        env:
+          OPTIONS: ${{ inputs.options }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          npm install --no-save --silent sharp@0.34.5
+          [IO.File]::WriteAllText("$PWD\options.json", $env:OPTIONS)
+          $o = $env:OPTIONS | ConvertFrom-Json
+          node scripts/store-package.mjs options.json app
+          $sdk = (Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makeappx.exe' | Sort-Object FullName | Select-Object -Last 1).DirectoryName
+          & "$sdk\makepri.exe" createconfig /cf priconfig.xml /dq $o.resourceLanguage.Split(',')[0] /pv 10.0.0 /o
+          (Get-Content priconfig.xml) | Where-Object { $_ -notmatch 'autoResourcePackage' } | Set-Content priconfig.xml
+          & "$sdk\makepri.exe" new /pr app /cf priconfig.xml /mn app\AppxManifest.xml /of app\resources.pri /o
+          New-Item -ItemType Directory bundle, out | Out-Null
+          & "$sdk\makeappx.exe" pack /d app /p bundle\App.msix /o
+          & "$sdk\makeappx.exe" bundle /bv "$($o.version).0" /d bundle /p "out\$($o.packageId).msixbundle" /o
+          Compress-Archive out\* pwabuilder.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-package
+          path: pwabuilder.zip
+          if-no-files-found: error
+          retention-days: 7
