@@ -1,0 +1,19 @@
+{
+  "id": "/echo-grove/msstore/",
+  "name": "回声森林 Echo Grove",
+  "short_name": "回声森林",
+  "description": "从六个单元音开始学英语音标：听真人录音，分清 sheep 和 ship，跟兔子芽芽把小羊带回家。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./?ref=msstore",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff6d9",
+  "theme_color": "#fff6d9",
+  "categories": ["games", "education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

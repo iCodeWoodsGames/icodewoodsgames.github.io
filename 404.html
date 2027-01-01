@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>iCodeWoods Games</title>
+  <link rel="icon" href="/favicon.svg" />
+  <style>body{font:16px/1.6 system-ui,sans-serif;margin:0;padding:0 20px;display:grid;place-items:center;min-height:100vh;background:#111;color:#eee;text-align:center}a{color:#ffd27a}</style>
+  <script>
+    // Heybox saves every "." of a link in a post as "。". Browsers repair that in the host name but not in the path,
+    // so "/go/<game>-playgama。html" lands here: put the dots back and go on. The origin stays fixed: never an open redirect.
+    (function () {
+      var path = window.location.pathname;
+      var fixed = path.replace(/%E3%80%82|%EF%BD%A1|%EF%BC%8E|[。｡．]/gi, '.');
+      if (fixed !== path) window.location.replace(window.location.origin + fixed + window.location.search + window.location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <p>这个页面不存在，<a href="/">去首页看看所有游戏</a>。<br />This page does not exist. <a href="/">See all our games</a>.</p>
+</body>
+</html>

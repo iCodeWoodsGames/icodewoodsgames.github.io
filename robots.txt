@@ -11,6 +11,8 @@ Disallow: /fate-legion/
 Disallow: /echo-files/bili.html
 # yt.html is the door from the YouTube video (echo-files#55), a copy of index.html whose funnel channel is youtube.
 Disallow: /echo-files/yt.html
+# /echo-grove/msstore/ is what the Echo Grove app from the Microsoft Store loads (echo-grove#63); search goes to /echo-grove/.
+Disallow: /echo-grove/msstore/
 Disallow: /press/
 Disallow: /wechat/
 # /go/ pages count a click to a portal and forward there (sanguo#395).
